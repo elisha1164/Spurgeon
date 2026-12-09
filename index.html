@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>司布真講道每週研習索引</title>
+<style>
+  :root {
+    --bg: #faf8f4; --card: #ffffff; --soft: #f3efe7; --ink: #1f2428;
+    --muted: #5b6470; --accent: #7c2d36; --accent-soft: #f6eaea;
+    --gold: #a37b2c; --gold-soft: #fbf4e2; --border: #e6e0d6;
+    --shadow: 0 2px 10px rgba(31,36,40,0.06);
+  }
+  html[data-theme="dark"] {
+    --bg: #171614; --card: #211f1c; --soft: #2a2723; --ink: #ece6dc;
+    --muted: #b0a89d; --accent: #d87b84; --accent-soft: #3a2326;
+    --gold: #dcb464; --gold-soft: #382f1b; --border: #3a3630;
+    --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.65;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
+  .header {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px; box-shadow: var(--shadow); margin-bottom: 18px;
+  }
+  .header-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  h1 {
+    margin: 0 0 6px; font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+    color: var(--accent); font-size: 1.75rem;
+  }
+  .sub { color: var(--muted); margin: 0 0 14px; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  input[type="search"] {
+    flex: 1 1 280px; min-height: 42px; padding: 8px 14px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg); color: var(--ink); font-size: 0.95rem;
+  }
+  button {
+    min-height: 42px; padding: 8px 14px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--soft); color: var(--ink);
+    cursor: pointer; font-weight: 600;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .pill {
+    display: inline-flex; align-items: center; padding: 2px 10px;
+    border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    background: var(--soft); border: 1px solid var(--border);
+  }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .pill.gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+  .card h2 {
+    margin: 4px 0 2px; font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+    font-size: 1.32rem; line-height: 1.35;
+  }
+  .en-title { color: var(--muted); font-family: Georgia, serif; font-size: 0.98rem; margin-bottom: 8px; }
+  .big-idea {
+    background: var(--soft); border-left: 3px solid var(--gold);
+    padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.92rem; margin: 10px 0;
+  }
+  .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn-link {
+    display: inline-flex; align-items: center; min-height: 38px;
+    padding: 4px 12px; border-radius: 8px; background: var(--soft);
+    border: 1px solid var(--border); font-size: 0.86rem; font-weight: 600;
+  }
+  .btn-link.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+  html[data-theme="dark"] .btn-link.primary { color: #171614; }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="header">
+      <div class="header-top">
+        <div>
+          <h1>司布真講道每週研習索引</h1>
+          <p class="sub">收錄每週翻譯、聽覺改寫與講道訓練之司布真講道，提供純繁體中文順讀、英中對照稿與互動式研習手冊。</p>
+        </div>
+        <button type="button" id="themeBtn">深色</button>
+      </div>
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="搜尋講題、經文、主題標籤或核心命題...">
+        <span id="countBadge" class="pill accent"></span>
+      </div>
+    </section>
+    <section id="cardsGrid" class="grid"></section>
+  </main>
+  <script id="index-data" type="application/json">{"generatedAt":"2026-12-09T18:29:14.8318840+08:00","sermons":[{"slug":"with-golden-band-girded","weekKey":"2026-12-03","sermonNumber":"3555","titleEn":"With Golden Band Girded","titleZh":"束著金帶","url":"https://www.spurgeon.org/sermons/with-golden-band-girded","scriptureRefZh":"啟示錄 1:13","scriptureRefEn":"Revelation 1:13 (KJV)","sermonTypeZh":"單節經文意象主題式講道","themesZh":["基督位格","基督三重職分","萬有主權","永不止息的愛","靈命富足","福音呼召"],"bigIdeaZh":"基督教的力量不在於信奉抽象教條，而在於緊緊跟隨那位胸間束著金帶、集五重榮美於一身的活救主——我們當欽佩祂、信靠祂、效法祂、愛祂並因祂喜樂，免得在拒絕祂信實警戒中滅亡。","bodyEnWords":4718,"estMinutesMin":34,"estMinutesMax":39,"studyHtmlRel":"./with-golden-band-girded_study.html","hasStudyHtml":true},{"slug":"woe-and-weal","weekKey":"2026-11-26","sermonNumber":"3239","titleEn":"Woe and Weal","titleZh":"患難與福祉","url":"https://www.spurgeon.org/sermons/woe-and-weal","scriptureRefZh":"彌迦書 7:9","scriptureRefEn":"Micah 7:9 (KJV)","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bodyEnWords":4980,"estMinutesMin":36,"estMinutesMax":42,"studyHtmlRel":"./woe-and-weal_study.html","hasStudyHtml":true},{"slug":"the-touch-2","weekKey":"2026-11-21","sermonNumber":"1382","titleEn":"The Touch","titleZh":"這輕輕一摸","url":"https://www.spurgeon.org/sermons/the-touch-2","scriptureRefZh":"馬可福音 5:28","scriptureRefEn":"Mark 5:28","sermonTypeZh":"敘事人物與單節經文信念剖析講道","themesZh":["因信得救","基督的大能與慈愛","唯獨仰望基督","公開認信與聖靈印證","信徒靈性復興","福音呼召"],"bigIdeaZh":"救恩與復興不在於人的功德、感受或信心有多完美，而在於主動放下自己、憑最微弱卻真實的信心伸手接觸活著的基督；凡與主接通的人，必在瞬間得著祂完全的醫治與拯救。","bodyEnWords":7096,"estMinutesMin":51,"estMinutesMax":59,"studyHtmlRel":"./the-touch-2_study.html","hasStudyHtml":true}]}</script>
+  <script>
+  (function () {
+    "use strict";
+    var DATA = JSON.parse(document.getElementById("index-data").textContent || "{}");
+    var SERMONS = DATA.sermons || [];
+    function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    }
+
+    var theme = lsGet("spurgeon_study_theme", "light");
+    document.documentElement.setAttribute("data-theme", theme);
+    var themeBtn = document.getElementById("themeBtn");
+    function syncTheme() {
+      var t = document.documentElement.getAttribute("data-theme");
+      themeBtn.textContent = t === "dark" ? "淺色" : "深色";
+    }
+    syncTheme();
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      lsSet("spurgeon_study_theme", next);
+      syncTheme();
+    });
+
+    function draw(query) {
+      var q = (query || "").trim().toLowerCase();
+      var html = [];
+      var shown = 0;
+      for (var i = 0; i < SERMONS.length; i++) {
+        var s = SERMONS[i];
+        var hay = [s.titleZh, s.titleEn, s.sermonNumber, s.scriptureRefZh, s.scriptureRefEn, s.sermonTypeZh, s.bigIdeaZh, (s.themesZh || []).join(" ")].join(" ").toLowerCase();
+        if (q && hay.indexOf(q) === -1) continue;
+        shown++;
+        var h = '<article class="card"><div>';
+        h += '<div class="pills">';
+        if (s.sermonNumber) h += '<span class="pill accent">No. ' + esc(s.sermonNumber) + '</span>';
+        if (s.weekKey) h += '<span class="pill">' + esc(s.weekKey) + '</span>';
+        if (s.sermonTypeZh) h += '<span class="pill gold">' + esc(s.sermonTypeZh) + '</span>';
+        h += '</div>';
+        h += '<h2>' + esc(s.titleZh || s.titleEn || s.slug) + '</h2>';
+        if (s.titleEn) h += '<div class="en-title">' + esc(s.titleEn) + '</div>';
+        var sc = [s.scriptureRefZh, s.scriptureRefEn].filter(Boolean).join(" / ");
+        if (sc) h += '<div style="font-size:0.9rem;font-weight:600;">' + esc(sc) + '</div>';
+        if (s.bodyEnWords) h += '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">' + esc(s.bodyEnWords) + ' EN words (~' + esc(s.estMinutesMin) + '-' + esc(s.estMinutesMax) + ' min)</div>';
+        if (s.themesZh && s.themesZh.length) {
+          h += '<div class="pills" style="margin-top:8px;">';
+          for (var t = 0; t < s.themesZh.length; t++) h += '<span class="pill">' + esc(s.themesZh[t]) + '</span>';
+          h += '</div>';
+        }
+        if (s.bigIdeaZh) h += '<div class="big-idea">' + esc(s.bigIdeaZh) + '</div>';
+        h += '</div><div class="links">';
+        if (s.hasStudyHtml) {
+          h += '<a class="btn-link primary" href="' + esc(s.studyHtmlRel) + '">互動研習手冊</a>';
+          h += '<a class="btn-link" href="' + esc(s.studyHtmlRel) + '#reader-bilingual">英中對照</a>';
+          h += '<a class="btn-link" href="' + esc(s.studyHtmlRel) + '#reader-zh">純中文</a>';
+        }
+        if (s.url) h += '<a class="btn-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">原文網頁 &nearr;</a>';
+        h += '</div></article>';
+        html.push(h);
+      }
+      document.getElementById("countBadge").textContent = "共收錄 " + shown + " 篇講道";
+      document.getElementById("cardsGrid").innerHTML = html.length ? html.join("") : '<p style="color:var(--muted);">找不到符合條件的講道。</p>';
+    }
+
+    draw("");
+    document.getElementById("searchInput").addEventListener("input", function () {
+      draw(this.value);
+    });
+  })();
+  </script>
+</body>
+</html>
