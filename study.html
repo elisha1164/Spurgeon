@@ -1,0 +1,2359 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>司布真講道研習手冊</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --soft: #f3efe7;
+    --soft-2: #ebe4d8;
+    --ink: #1f2428;
+    --muted: #5b6470;
+    --accent: #7c2d36;
+    --accent-soft: #f5e9ea;
+    --gold: #9b7326;
+    --gold-soft: #f9f2e1;
+    --ok: #256046;
+    --ok-soft: #e9f4ee;
+    --warn: #8a5216;
+    --warn-soft: #fbf0e0;
+    --border: #e6e0d6;
+    --shadow: 0 2px 10px rgba(31, 36, 40, 0.06);
+    --radius: 12px;
+    --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+    --font-sans: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --prose-size: 1.06rem;
+    --ui-size: 0.94rem;
+  }
+
+  html[data-font="sm"] { --prose-size: 0.96rem; --ui-size: 0.87rem; }
+  html[data-font="md"] { --prose-size: 1.06rem; --ui-size: 0.94rem; }
+  html[data-font="lg"] { --prose-size: 1.21rem; --ui-size: 1.02rem; }
+
+  html[data-theme="dark"] {
+    --bg: #171614;
+    --card: #211f1c;
+    --soft: #2a2723;
+    --soft-2: #35312c;
+    --ink: #ece6dc;
+    --muted: #b0a89d;
+    --accent: #d87b84;
+    --accent-soft: #382326;
+    --gold: #dcb464;
+    --gold-soft: #362d1b;
+    --ok: #6bc499;
+    --ok-soft: #1b3428;
+    --warn: #ebb26b;
+    --warn-soft: #3a2b17;
+    --border: #3a3630;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--ui-size);
+    line-height: 1.65;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Sticky Top Header (Minimal 2-control bar) */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .read-progress-track {
+    width: 100%;
+    height: 3px;
+    background: var(--soft-2);
+  }
+  .read-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width 0.08s linear;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 10px;
+    border-radius: 8px;
+    color: var(--muted);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .back-link:hover { background: var(--soft); color: var(--ink); text-decoration: none; }
+  .header-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.04rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .display-menu-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .display-popover {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 236px;
+    max-width: calc(100vw - 24px);
+    z-index: 60;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.16);
+    padding: 12px;
+    display: none;
+  }
+  .display-popover.open { display: block; }
+  .pop-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pop-row:last-child { margin-bottom: 0; }
+  .pop-label { font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+  /* Unified Button Grammar */
+  button, .btn-outline {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  button:hover:not(:disabled), .btn-outline:hover { background: var(--soft); text-decoration: none; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.ghost-btn {
+    background: transparent;
+    color: var(--muted);
+  }
+  button.ghost-btn:hover:not(:disabled) {
+    background: var(--soft);
+    color: var(--ink);
+  }
+  button.ghost-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  button.primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"] button.primary { color: #171614; font-weight: 700; }
+  button.primary:hover:not(:disabled) { filter: brightness(1.07); background: var(--accent); }
+
+  /* Segmented Controls (Single cohesive bar instead of loose buttons) */
+  .seg-control {
+    display: inline-flex;
+    align-items: center;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+    flex-wrap: wrap;
+  }
+  .seg-control button {
+    min-height: 36px;
+    padding: 4px 11px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+  .seg-control button:hover:not(:disabled) {
+    background: var(--soft-2);
+    color: var(--ink);
+  }
+  .seg-control button.active,
+  .seg-control button[aria-selected="true"] {
+    background: var(--card);
+    color: var(--accent);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Tabs Navigation */
+  .tabs-wrap {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 59px;
+    z-index: 35;
+  }
+  .tabs-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    white-space: nowrap;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--muted);
+  }
+  .tab-btn:hover { background: var(--soft); color: var(--ink); }
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #171614; }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 88px;
+  }
+  .container.wide-reader {
+    max-width: 1200px;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--soft-2);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Step Flow Footer */
+  .step-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+  }
+  .step-footer.step-footer-end {
+    justify-content: flex-end;
+  }
+
+  /* Non-clickable Badges (Borderless, low saturation) */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--soft);
+    color: var(--muted);
+  }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); }
+  .pill.gold { background: var(--gold-soft); color: var(--gold); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); }
+
+  /* Hero Metadata Card */
+  .hero-meta-line {
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .hero-title-zh {
+    font-family: var(--font-serif);
+    font-size: 1.82rem;
+    line-height: 1.3;
+    margin: 2px 0 2px;
+  }
+  .hero-title-en {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 0 8px;
+  }
+  .hero-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+
+  .scripture-box {
+    background: var(--soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .scripture-en {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.68;
+    font-style: italic;
+    margin: 0 0 6px;
+  }
+  .scripture-zh {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.75;
+    margin: 0 0 6px;
+  }
+  .scripture-note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-val {
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .big-idea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .big-idea-card {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .big-idea-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.88rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .big-idea-card p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.7;
+  }
+
+  /* Subtle Clickable Cross-Tab Paragraph Jump Link */
+  .p-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 7px;
+    margin: 1px 4px 1px 0;
+    border-radius: 5px;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: var(--soft);
+    color: var(--accent);
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .p-chip:hover {
+    background: var(--accent-soft);
+    text-decoration: underline;
+  }
+
+  /* Outline & Share Bar */
+  .outline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .outline-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+  }
+  .outline-item.lvl-1 {
+    border-left: 4px solid var(--accent);
+    background: var(--card);
+  }
+  .outline-item.lvl-2 {
+    margin-left: 20px;
+    border-left: 3px solid var(--gold);
+  }
+  .outline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .outline-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .outline-title-en {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-family: var(--font-serif);
+  }
+  .outline-summary { margin: 6px 0; }
+  .outline-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 4px 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+  }
+  .share-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .share-track {
+    flex: 1;
+    height: 8px;
+    background: var(--soft-2);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 80px;
+  }
+  .share-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 999px;
+  }
+
+  /* Two-column Comparison */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .subcard {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--bg);
+  }
+  .subcard.strengths { border-top: 4px solid var(--ok); }
+  .subcard.cautions { border-top: 4px solid var(--warn); }
+  .subcard h3 { margin: 0 0 10px; font-size: 1.02rem; }
+  .point-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .point-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--soft);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Filters & Inputs */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  input[type="search"], textarea, select {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+  input[type="search"] { flex: 1 1 220px; }
+  textarea {
+    width: 100%;
+    min-height: 86px;
+    resize: vertical;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* Sentence Patterns & Vocab Cards */
+  .pattern-card, .vocab-card, .drill-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--bg);
+  }
+  .pattern-orig {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.68;
+    margin: 8px 0;
+  }
+  .pattern-orig strong {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .pattern-template {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    background: var(--soft);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+  }
+  .training-demo {
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+    gap: 12px;
+  }
+  .colloc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .colloc-pill {
+    background: var(--soft);
+    border: none;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.81rem;
+    font-family: var(--font-mono);
+    color: var(--muted);
+  }
+
+  /* Oral Drills (Per-card 3-step switcher) */
+  .drill-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .drill-step-nav {
+    margin-bottom: 12px;
+  }
+  .drill-step-panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .drill-step-panel.active { display: block; }
+  .drill-step-panel h4 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .prose-en {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.72;
+  }
+  .prose-zh {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.78;
+  }
+  .pause-short {
+    display: inline-block;
+    padding: 0 5px;
+    margin: 0 2px;
+    border-radius: 4px;
+    background: var(--soft-2);
+    color: var(--gold);
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .pause-long {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 3px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .stress {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .tts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .tts-status {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  .cue-row {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .cue-row:last-child { border-bottom: none; }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-item.done { opacity: 0.72; }
+  .check-item.done .check-text { text-decoration: line-through; }
+
+  /* Reader Controls & Auto-Responsive Bilingual Layout */
+  .reader-meta-line {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: -4px 0 12px;
+  }
+  .reader-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .reader-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .reader-subrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .quick-jump {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+  }
+  .quick-jump summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.88rem;
+    min-height: 28px;
+    display: flex;
+    align-items: center;
+  }
+  .quick-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    padding-bottom: 4px;
+  }
+  .para-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--card);
+    scroll-margin-top: 132px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow-wrap: anywhere;
+  }
+  .para-block.is-meta {
+    background: var(--soft);
+  }
+  .para-block.highlight-jump {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .para-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .para-anchor {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 2px 4px;
+    min-height: 28px;
+    border-radius: 4px;
+  }
+  .para-anchor:hover {
+    color: var(--accent);
+    background: var(--soft);
+    text-decoration: underline;
+  }
+  .para-body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .para-body-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .para-en { margin-bottom: 0; }
+  .para-zh {
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .para-block.zh-only .para-en { display: none; }
+  .para-block.zh-only .para-zh { border-top: none; padding-top: 0; }
+
+  @media (min-width: 900px) {
+    .is-bilingual .para-body-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 22px;
+    }
+    .is-bilingual .para-zh {
+      padding-top: 0;
+      border-top: none;
+      padding-left: 20px;
+      border-left: 1px dashed var(--border);
+    }
+  }
+
+  .zh-paper-mode {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+  .zh-paper-mode .para-block {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    margin-bottom: 1.15em;
+    background: transparent;
+    box-shadow: none;
+  }
+  .zh-paper-mode .para-block.is-meta {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    background: transparent;
+  }
+  .zh-paper-mode .para-block.highlight-jump {
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .zh-paper-mode .para-meta {
+    display: none;
+    margin-bottom: 4px;
+  }
+  .zh-paper-mode.show-pids .para-meta {
+    display: flex;
+  }
+  .zh-paper-mode .para-zh {
+    line-height: 1.9;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .mask-curtain {
+    background: var(--soft);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  mark.hit {
+    background: var(--gold-soft);
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Floating Timer Drawer & Return Button */
+  .timer-drawer {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: min(320px, calc(100vw - 32px));
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    padding: 14px;
+    display: none;
+  }
+  .timer-drawer.open { display: block; }
+  .timer-drawer.alarm { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .timer-display {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .timer-sub {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .timer-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .return-pill {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 48;
+    display: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+  .return-pill.visible { display: inline-flex; }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .outline-item.lvl-2 { margin-left: 10px; }
+    .hero-title-zh { font-size: 1.45rem; }
+    .tabs-wrap { top: 0; position: static; }
+    .topbar { position: sticky; top: 0; }
+    .para-block { scroll-margin-top: 84px; }
+    .zh-paper-mode { padding: 16px 14px; }
+  }
+
+  body.state-pending .tabs-wrap,
+  body.state-pending .tab-panel,
+  body.state-error .tabs-wrap,
+  body.state-error .tab-panel {
+    display: none !important;
+  }
+  body.state-pending #loadStatusCard,
+  body.state-error #loadStatusCard {
+    display: block !important;
+  }
+
+  @media print {
+    .topbar, .tabs-wrap, .timer-drawer, .return-pill, .tts-bar, .filter-bar, .reader-controls, .step-footer, .drill-step-nav {
+      display: none !important;
+    }
+    .tab-panel, .drill-step-panel { display: block !important; }
+    body { background: #ffffff; color: #000000; }
+    .card, .subcard, .para-block { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body class="state-pending">
+  <header class="topbar">
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="readProgressBar"></div>
+    </div>
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="back-link" href="./index.html">&larr; 所有講道</a>
+        <div class="header-title" id="headerTitle">司布真講道研習手冊</div>
+      </div>
+      <div class="display-menu-wrap">
+        <button type="button" id="displayMenuBtn" class="ghost-btn" aria-expanded="false" aria-controls="displayPopover" aria-haspopup="true">Aa</button>
+        <div id="displayPopover" class="display-popover" role="dialog" aria-label="閱讀顯示設定">
+          <div class="pop-row">
+            <span class="pop-label">字體</span>
+            <div class="seg-control" role="group" aria-label="字體大小">
+              <button type="button" data-font-opt="sm" title="較小字體">A-</button>
+              <button type="button" data-font-opt="md" title="標準字體">A</button>
+              <button type="button" data-font-opt="lg" title="較大字體">A+</button>
+            </div>
+          </div>
+          <div class="pop-row">
+            <span class="pop-label">主題</span>
+            <div class="seg-control" role="group" aria-label="深淺色主題">
+              <button type="button" data-theme-opt="light">淺色</button>
+              <button type="button" data-theme-opt="dark">深色</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="研習步驟分頁">
+    <div class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-reader" aria-selected="true" aria-controls="panel-reader" data-tab="reader">1. 讀全文</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-overview" aria-selected="false" aria-controls="panel-overview" data-tab="overview">2. 總覽觀摩</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-english" aria-selected="false" aria-controls="panel-english" data-tab="english">3. 英文講道庫</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-drills" aria-selected="false" aria-controls="panel-drills" data-tab="drills">4. 口說演練</button>
+    </div>
+  </nav>
+
+  <main id="mainContainer" class="container">
+    <div id="loadStatusCard" class="card" role="status" style="display:none;text-align:center;padding:28px 20px;">
+      <p style="color:var(--muted);margin:0;">載入講道資料中...</p>
+    </div>
+    <!-- Tab 1: Full Reader -->
+    <section id="panel-reader" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtn-reader">
+      <div class="card">
+        <div class="section-head">
+          <h2>1. 講道全文閱讀</h2>
+          <span class="section-sub" id="readerCountInfo"></span>
+        </div>
+        <div id="readerMetaLine" class="reader-meta-line"></div>
+        <div class="reader-controls">
+          <div class="reader-mode-row">
+            <div class="seg-control" role="group" aria-label="閱讀顯示模式">
+              <button type="button" data-reader-mode="zh">純中文</button>
+              <button type="button" class="active" data-reader-mode="bilingual">雙語</button>
+              <button type="button" data-reader-mode="mask-en">回譯練習</button>
+            </div>
+            <button type="button" id="toggleZhPidsBtn" class="ghost-btn" style="display:none;">顯示段落編號</button>
+            <button type="button" id="toggleAllMaskBtn" class="ghost-btn" style="display:none;">全部展開</button>
+          </div>
+          <div class="reader-subrow">
+            <input type="search" id="readerSearchInput" placeholder="搜尋全文中英文...">
+            <details class="quick-jump">
+              <summary>大綱跳轉</summary>
+              <div id="quickJumpList" class="quick-jump-list"></div>
+            </details>
+          </div>
+        </div>
+        <div id="readerParagraphs"></div>
+        <div class="step-footer step-footer-end">
+          <button type="button" class="primary" data-goto-tab="overview">下一步：2. 總覽觀摩 &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2: Overview & Homiletics -->
+    <section id="panel-overview" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-overview">
+      <div id="heroCard" class="card"></div>
+      <div id="outlineCard" class="card"></div>
+      <div id="exegesisCard" class="card"></div>
+      <div id="illustrationsCard" class="card"></div>
+      <div id="engagementCard" class="card"></div>
+      <div id="reflectionCard" class="card"></div>
+      <div class="step-footer">
+        <button type="button" class="ghost-btn" data-goto-tab="reader">&larr; 1. 讀全文</button>
+        <button type="button" class="primary" data-goto-tab="english">下一步：3. 英文講道庫 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Tab 3: English Preaching Library -->
+    <section id="panel-english" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-english">
+      <div id="antiArchaismCard" class="card"></div>
+      <div id="patternsCard" class="card"></div>
+      <div id="vocabularyCard" class="card"></div>
+      <div id="scriptureIndexCard" class="card"></div>
+      <div class="step-footer">
+        <button type="button" class="ghost-btn" data-goto-tab="overview">&larr; 2. 總覽觀摩</button>
+        <button type="button" class="primary" data-goto-tab="drills">下一步：4. 口說演練 &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Tab 4: Oral Drills & Checklist -->
+    <section id="panel-drills" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-drills">
+      <div id="drillsCard" class="card"></div>
+      <div id="checklistCard" class="card"></div>
+      <div class="step-footer">
+        <button type="button" class="ghost-btn" data-goto-tab="english">&larr; 3. 英文講道庫</button>
+        <a class="btn-outline" href="./index.html">&larr; 返回所有講道</a>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="returnPrevBtn" class="return-pill primary">&larr; 返回前頁位置</button>
+
+  <aside id="timerDrawer" class="timer-drawer" aria-label="練習計時器">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="timerLabel">練習計時器</strong>
+      <button type="button" id="timerCloseBtn" class="ghost-btn" style="min-height:32px;padding:2px 8px;">關閉</button>
+    </div>
+    <div id="timerDisplay" class="timer-display">03:00</div>
+    <div id="timerSub" class="timer-sub">目標 03:00 ｜ 已經過 00:00</div>
+    <div class="timer-row">
+      <button type="button" class="ghost-btn" data-preset="60">1:00</button>
+      <button type="button" class="ghost-btn" data-preset="180">3:00</button>
+      <button type="button" class="ghost-btn" data-preset="300">5:00</button>
+    </div>
+    <div class="timer-row" style="margin-bottom:0;">
+      <button type="button" id="timerPlayPauseBtn" class="primary">開始</button>
+      <button type="button" id="timerResetBtn" class="ghost-btn">重設</button>
+    </div>
+  </aside>
+
+  <script>
+  (function () {
+    "use strict";
+
+    function lsGet(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function lsSet(key, val) {
+      try { window.localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatInlineMd(escapedText) {
+      var s = escapedText;
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_m, label, url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      });
+      s = s.replace(/`([^`\n]+?)`/g, "<code>$1</code>");
+      s = s.replace(/\*\*\*([^*\n]+?)\*\*\*/g, "<strong><em>$1</em></strong>");
+      s = s.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+      s = s.replace(/\*([^*\n]+?)\*/g, "<em>$1</em>");
+      return s;
+    }
+
+    function renderMarkdown(rawText) {
+      var escaped = esc(rawText);
+      var lines = escaped.split(/\r?\n/);
+      var out = [];
+      var inList = false;
+      function closeList() {
+        if (inList) { out.push("</ul>"); inList = false; }
+      }
+      for (var idx = 0; idx < lines.length; idx++) {
+        var line = lines[idx];
+        var hMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (hMatch) {
+          closeList();
+          var lvl = Math.min(6, Math.max(2, hMatch[1].length + 1));
+          out.push("<h" + lvl + ' style="margin:6px 0;">' + formatInlineMd(hMatch[2]) + "</h" + lvl + ">");
+          continue;
+        }
+        var qMatch = line.match(/^&gt;\s?(.*)$/);
+        if (qMatch) {
+          closeList();
+          out.push('<blockquote style="margin:6px 0;padding-left:12px;border-left:3px solid var(--gold);">' + formatInlineMd(qMatch[1]) + "</blockquote>");
+          continue;
+        }
+        var lMatch = line.match(/^-\s+(.*)$/);
+        if (lMatch) {
+          if (!inList) { out.push('<ul style="margin:6px 0;padding-left:20px;">'); inList = true; }
+          out.push("<li>" + formatInlineMd(lMatch[1]) + "</li>");
+          continue;
+        }
+        closeList();
+        if (line.trim() === "") {
+          out.push("<br>");
+        } else {
+          out.push("<span>" + formatInlineMd(line) + "</span>" + (idx < lines.length - 1 ? "<br>" : ""));
+        }
+      }
+      closeList();
+      return out.join("");
+    }
+
+    function renderPacedText(rawText) {
+      var s = esc(rawText);
+      s = s.replace(/(^|\s)\/\/(?=\s|$|[,.!?;:])/g, '$1<span class="pause-long" title="強調停頓">//</span>');
+      s = s.replace(/(^|\s)\/(?=\s|$|[,.!?;:])/g, '$1<span class="pause-short" title="短換氣">/</span>');
+      s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong class="stress">$1</strong>');
+      return s;
+    }
+
+    function pChipHtml(pid) {
+      if (!pid) return "";
+      return '<button type="button" class="p-chip" data-jump-para="' + esc(pid) + '">' + esc(pid) + " &nearr;</button>";
+    }
+    function pChipsHtml(arr) {
+      if (!arr || !arr.length) return "";
+      var h = "";
+      for (var k = 0; k < arr.length; k++) h += pChipHtml(arr[k]);
+      return h;
+    }
+
+    /* Display Settings Popover (Theme & Font) */
+    var savedTheme = lsGet("spurgeon_study_theme", "light");
+    var savedFont = lsGet("spurgeon_study_font", "md");
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.documentElement.setAttribute("data-font", savedFont);
+
+    var displayMenuBtn = document.getElementById("displayMenuBtn");
+    var displayPopover = document.getElementById("displayPopover");
+    var themeOptBtns = document.querySelectorAll("[data-theme-opt]");
+    var fontOptBtns = document.querySelectorAll("[data-font-opt]");
+
+    function syncDisplayControls() {
+      var curTheme = document.documentElement.getAttribute("data-theme");
+      var curFont = document.documentElement.getAttribute("data-font");
+      for (var i = 0; i < themeOptBtns.length; i++) {
+        themeOptBtns[i].classList.toggle("active", themeOptBtns[i].getAttribute("data-theme-opt") === curTheme);
+      }
+      for (var j = 0; j < fontOptBtns.length; j++) {
+        fontOptBtns[j].classList.toggle("active", fontOptBtns[j].getAttribute("data-font-opt") === curFont);
+      }
+    }
+    syncDisplayControls();
+
+    function setDisplayPopoverOpen(open) {
+      displayPopover.classList.toggle("open", !!open);
+      displayMenuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+
+    displayMenuBtn.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+      setDisplayPopoverOpen(!displayPopover.classList.contains("open"));
+    });
+    displayPopover.addEventListener("click", function (ev) {
+      ev.stopPropagation();
+    });
+    document.addEventListener("click", function () {
+      if (displayPopover.classList.contains("open")) {
+        setDisplayPopoverOpen(false);
+      }
+    });
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && displayPopover.classList.contains("open")) {
+        setDisplayPopoverOpen(false);
+        displayMenuBtn.focus();
+      }
+    });
+
+    for (var tiOpt = 0; tiOpt < themeOptBtns.length; tiOpt++) {
+      themeOptBtns[tiOpt].addEventListener("click", function () {
+        var next = this.getAttribute("data-theme-opt");
+        document.documentElement.setAttribute("data-theme", next);
+        lsSet("spurgeon_study_theme", next);
+        syncDisplayControls();
+      });
+    }
+    for (var fiOpt = 0; fiOpt < fontOptBtns.length; fiOpt++) {
+      fontOptBtns[fiOpt].addEventListener("click", function () {
+        var opt = this.getAttribute("data-font-opt");
+        document.documentElement.setAttribute("data-font", opt);
+        lsSet("spurgeon_study_font", opt);
+        syncDisplayControls();
+      });
+    }
+
+    function initApp(PAYLOAD, requestedSlug) {
+      var META = PAYLOAD.meta || {};
+      var STATS = PAYLOAD.stats || {};
+      var PARAS = PAYLOAD.paragraphs || [];
+      var STUDY = PAYLOAD.study || {};
+      var SLUG = META.slug || requestedSlug || "sermon";
+
+      var paraMap = {};
+      for (var i = 0; i < PARAS.length; i++) {
+        paraMap[PARAS[i].id] = PARAS[i];
+      }
+
+      var pageTitle = META.titleZh ? (META.titleZh + " | " + (META.titleEn || "")) : (META.titleEn || SLUG);
+      if (META.sermonNumber) pageTitle = "No. " + META.sermonNumber + " " + pageTitle;
+      document.title = pageTitle;
+
+    /* Header Title */
+    document.getElementById("headerTitle").textContent =
+      (META.titleZh || META.titleEn || SLUG) + (META.sermonNumber ? " (#" + META.sermonNumber + ")" : "");
+
+    /* Reading Progress & Container Width */
+    var mainContainerEl = document.getElementById("mainContainer");
+    var progressBar = document.getElementById("readProgressBar");
+    function updateProgress() {
+      var doc = document.documentElement;
+      var scrollTop = window.scrollY || doc.scrollTop || 0;
+      var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      var pct = maxScroll > 0 ? Math.min(100, Math.round((scrollTop / maxScroll) * 100)) : 0;
+      if (progressBar) progressBar.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    /* Tab Switching & Jump Back */
+    var activeTab = "reader";
+    var readerMode = "bilingual";
+    var prevReturnState = null;
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    var tabPanels = document.querySelectorAll(".tab-panel");
+    var returnPrevBtn = document.getElementById("returnPrevBtn");
+
+    function syncContainerWidth() {
+      if (!mainContainerEl) return;
+      mainContainerEl.classList.toggle("wide-reader", activeTab === "reader" && readerMode === "bilingual");
+    }
+
+    function switchTab(tabName, keepReturn) {
+      activeTab = tabName;
+      for (var i = 0; i < tabBtns.length; i++) {
+        var isTarget = tabBtns[i].getAttribute("data-tab") === tabName;
+        tabBtns[i].setAttribute("aria-selected", isTarget ? "true" : "false");
+      }
+      for (var j = 0; j < tabPanels.length; j++) {
+        tabPanels[j].classList.toggle("active", tabPanels[j].id === "panel-" + tabName);
+      }
+      if (!keepReturn) {
+        returnPrevBtn.classList.remove("visible");
+      }
+      syncContainerWidth();
+      updateProgress();
+    }
+
+    for (var ti = 0; ti < tabBtns.length; ti++) {
+      tabBtns[ti].addEventListener("click", function () {
+        switchTab(this.getAttribute("data-tab"), false);
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    returnPrevBtn.addEventListener("click", function () {
+      if (!prevReturnState) return;
+      switchTab(prevReturnState.tab, false);
+      try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+      var targetY = prevReturnState.scrollY || 0;
+      prevReturnState = null;
+      setTimeout(function () {
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }, 40);
+    });
+
+    /* Reader Compact Meta Line */
+    function renderReaderMetaLine() {
+      var parts = [];
+      if (META.sermonNumber) parts.push("No. " + esc(META.sermonNumber));
+      if (META.scriptureRefZh) parts.push(esc(META.scriptureRefZh));
+      else if (META.scriptureRefEn) parts.push(esc(META.scriptureRefEn));
+      if (STATS.bodyEnWords) {
+        parts.push(esc(STATS.bodyEnWords) + " 詞（約 " + esc(STATS.estMinutesMin || 0) + "&ndash;" + esc(STATS.estMinutesMax || 0) + " 分鐘）");
+      }
+      if (META.url) {
+        parts.push('<a href="' + esc(META.url) + '" target="_blank" rel="noopener noreferrer">原文 &nearr;</a>');
+      }
+      document.getElementById("readerMetaLine").innerHTML = parts.join(" &middot; ");
+    }
+
+    /* Render Module 0: Hero Card (Overview Tab) */
+    function renderHero() {
+      var metaParts = [];
+      if (META.sermonNumber) metaParts.push("No. " + esc(META.sermonNumber));
+      if (META.weekKey) metaParts.push("週次 " + esc(META.weekKey));
+      if (META.sermonTypeZh) metaParts.push(esc(META.sermonTypeZh));
+
+      var html = "";
+      if (metaParts.length) {
+        html += '<div class="hero-meta-line">' + metaParts.join(" &middot; ") + "</div>";
+      }
+      html += '<h1 class="hero-title-zh">' + esc(META.titleZh || "") + "</h1>";
+      html += '<div class="hero-title-en">' + esc(META.titleEn || "") + "</div>";
+      html += '<div class="section-sub">' + esc(META.dateInfoZh || "");
+      if (META.url) {
+        html += ' &middot; <a href="' + esc(META.url) + '" target="_blank" rel="noopener noreferrer">原文 &nearr;</a>';
+      }
+      html += "</div>";
+
+      var themes = META.themesZh || [];
+      if (themes.length) {
+        html += '<div class="hero-themes">';
+        for (var i = 0; i < themes.length; i++) {
+          html += "<span>#" + esc(themes[i]) + "</span>";
+        }
+        html += "</div>";
+      }
+
+      html += '<div class="scripture-box">';
+      html += '<div style="font-weight:700;margin-bottom:6px;">主題經文：' + esc(META.scriptureRefZh || "") + " / " + esc(META.scriptureRefEn || "") + "</div>";
+      if (META.scriptureTextEn) html += '<p class="scripture-en">“' + esc(META.scriptureTextEn) + '”</p>';
+      if (META.scriptureTextZh) html += '<p class="scripture-zh">' + esc(META.scriptureTextZh) + "</p>";
+      if (META.scriptureNoteZh) html += '<p class="scripture-note">經文提示：' + esc(META.scriptureNoteZh) + "</p>";
+      html += "</div>";
+      html += '<div class="stats-grid">';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.bodyEnWords || 0) + '</div><div class="stat-lbl">正文英文詞數 (含標題共 ' + esc(STATS.totalEnWords || 0) + ")</div></div>";
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.bodyZhChars || 0) + '</div><div class="stat-lbl">正文中文總字數</div></div>';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.estMinutesMin || 0) + "–" + esc(STATS.estMinutesMax || 0) + ' 分</div><div class="stat-lbl">英文講台預估時長 (120–140 WPM)</div></div>';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.totalRows || PARAS.length) + ' 段</div><div class="stat-lbl">原文分段數 (P01–P' + esc(String(PARAS.length).padStart(2, "0")) + ")</div></div>";
+      html += "</div>";
+      html += '<div class="big-idea-grid">';
+      html += '<div class="big-idea-card"><h3>核心命題 Big Idea（中文）</h3><p>' + esc(META.bigIdeaZh || "") + "</p></div>";
+      html += '<div class="big-idea-card"><h3>核心命題 Big Idea（現代講台英文）</h3><p>' + esc(META.bigIdeaEnModern || "") + "</p></div>";
+      html += "</div>";
+      document.getElementById("heroCard").innerHTML = html;
+    }
+
+    /* Render Module 1: Outline & Proportional Share */
+    function renderOutline() {
+      var items = STUDY.outline || [];
+      var bodyWords = STATS.bodyEnWords || 1;
+      var html = '<div class="section-head"><h2>一、講章結構藍圖與篇幅佔比</h2><span class="section-sub">點擊 Pxx &nearr; 可跳轉原文段落</span></div>';
+      html += '<div class="outline-list">';
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var pids = it.paragraphs || [];
+        var wCount = 0;
+        for (var j = 0; j < pids.length; j++) {
+          if (paraMap[pids[j]]) wCount += (paraMap[pids[j]].enWords || 0);
+        }
+        var pct = Math.min(100, Math.round((wCount / bodyWords) * 1000) / 10);
+        var lvlClass = it.level === 2 ? "lvl-2" : "lvl-1";
+        html += '<div class="outline-item ' + lvlClass + '">';
+        html += '<div class="outline-top"><div>';
+        html += '<span class="pill accent" style="margin-right:6px;">' + esc(it.role || "") + "</span>";
+        if (it.sharedParagraph) {
+          html += '<span class="pill warn" style="margin-right:6px;">共用段</span>';
+        }
+        html += '<span class="outline-title">' + esc(it.labelZh || "") + "</span>";
+        if (it.labelEn) html += '<div class="outline-title-en">' + esc(it.labelEn) + "</div>";
+        html += "</div><div>" + pChipsHtml(pids) + "</div></div>";
+        if (it.summaryZh) html += '<p class="outline-summary">' + esc(it.summaryZh) + "</p>";
+        if (it.highlightQuoteEn) html += '<div class="outline-quote">“' + esc(it.highlightQuoteEn) + '”</div>';
+        html += '<div class="share-bar-row">';
+        html += '<div class="share-track"><div class="share-fill" style="width:' + pct + '%;"></div></div>';
+        if (it.sharedParagraph) {
+          html += "<span>共用段落約 " + wCount + " 英文詞（未重複計入比例）</span>";
+        } else {
+          html += "<span>" + wCount + " 英文詞（佔正文 " + pct + "%）</span>";
+        }
+        html += "</div></div>";
+      }
+      html += "</div>";
+      document.getElementById("outlineCard").innerHTML = html;
+    }
+
+    /* Render Module 2: Exegesis & Homiletic Evaluation */
+    function renderExegesis() {
+      var ex = STUDY.exegesis || {};
+      var strengths = ex.strengths || [];
+      var cautions = ex.cautions || [];
+      var html = '<div class="section-head"><h2>二、解經與神學評析</h2><span class="section-sub">辨識講章推進脈絡、值得效法與宜謹慎之處</span></div>';
+      html += '<div style="margin-bottom:14px;">';
+      html += '<p><strong>講道類型與釋經進路：</strong>' + esc(ex.typeAnalysisZh || "") + "</p>";
+      html += '<p><strong>接回基督與福音轉折：</strong>' + esc(ex.christCenteredMoveZh || "") + "</p>";
+      html += "</div>";
+      html += '<div class="two-col">';
+      html += '<div class="subcard strengths"><h3>可借鏡（值得效法的講道手法）</h3>';
+      for (var i = 0; i < strengths.length; i++) {
+        html += '<div class="point-item"><strong>' + esc(strengths[i].titleZh || "") + "</strong> " + pChipsHtml(strengths[i].paragraphs) + "<p style=\"margin:6px 0 0;\">" + esc(strengths[i].detailZh || "") + "</p></div>";
+      }
+      html += "</div>";
+      html += '<div class="subcard cautions"><h3>宜謹慎（時代處境與釋經邊界）</h3>';
+      for (var j = 0; j < cautions.length; j++) {
+        html += '<div class="point-item"><strong>' + esc(cautions[j].titleZh || "") + "</strong> " + pChipsHtml(cautions[j].paragraphs) + "<p style=\"margin:6px 0 0;\">" + esc(cautions[j].detailZh || "") + "</p></div>";
+      }
+      html += "</div></div>";
+      document.getElementById("exegesisCard").innerHTML = html;
+    }
+
+    /* Render Module 3: Illustrations & Audience Engagement */
+    function renderIllustrationsAndEngagement() {
+      var ill = STUDY.illustrations || [];
+      var iHtml = '<div class="section-head"><h2>三、例證、意象與轉場拆解</h2><span class="section-sub">觀察司布真如何從故事切入並拉回真理</span></div>';
+      iHtml += '<div class="table-wrap"><table><thead><tr><th>類型與例證</th><th>段落</th><th>切入與鋪陳方式</th><th>拉回真理的轉折原句</th></tr></thead><tbody>';
+      for (var i = 0; i < ill.length; i++) {
+        var row = ill[i];
+        iHtml += "<tr>";
+        iHtml += '<td><span class="pill gold" style="margin-bottom:4px;">' + esc(row.categoryZh || "") + "</span><br><strong>" + esc(row.titleZh || "") + "</strong></td>";
+        iHtml += "<td>" + pChipHtml(row.paragraph) + "</td>";
+        iHtml += "<td>" + esc(row.entryAndDevelopmentZh || "") + "</td>";
+        iHtml += '<td><div class="prose-en" style="font-size:0.92rem;font-style:italic;">“' + esc(row.pivotQuoteEn || "") + '”</div><div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">' + esc(row.pivotQuoteZh || "") + "</div></td>";
+        iHtml += "</tr>";
+      }
+      iHtml += "</tbody></table></div>";
+      document.getElementById("illustrationsCard").innerHTML = iHtml;
+
+      var eng = STUDY.audienceEngagement || [];
+      var eHtml = '<div class="section-head"><h2>聽眾互動與牧養張力手法</h2><span class="section-sub">設問、反詰、牧者同理與呼召張力</span></div>';
+      eHtml += '<div class="table-wrap"><table><thead><tr><th>修辭／牧養手法</th><th>段落</th><th>原文示範</th><th>功能解析</th></tr></thead><tbody>';
+      for (var j = 0; j < eng.length; j++) {
+        var e = eng[j];
+        eHtml += "<tr>";
+        eHtml += '<td><span class="pill accent">' + esc(e.techniqueZh || "") + "</span></td>";
+        eHtml += "<td>" + pChipHtml(e.paragraph) + "</td>";
+        eHtml += '<td class="prose-en" style="font-size:0.92rem;font-style:italic;">“' + esc(e.quoteEn || "") + '”</td>';
+        eHtml += "<td>" + esc(e.analysisZh || "") + "</td>";
+        eHtml += "</tr>";
+      }
+      eHtml += "</tbody></table></div>";
+      document.getElementById("engagementCard").innerHTML = eHtml;
+    }
+
+    /* Render Module 4: Reflection Questions with LocalStorage Notes */
+    function renderReflections() {
+      var qs = STUDY.reflectionQuestions || [];
+      var html = '<div class="section-head"><h2>四、今日講台改編思考題（可儲存筆記）</h2><span class="section-sub">筆記自動儲存在此瀏覽器的本機空間</span></div>';
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i];
+        var noteKey = "spurgeon_notes_" + SLUG + "_" + i;
+        var savedNote = lsGet(noteKey, "");
+        html += '<div class="subcard" style="margin-bottom:12px;">';
+        html += '<span class="pill gold" style="margin-bottom:6px;">' + esc(q.focusZh || "") + "</span>";
+        html += '<div style="font-weight:700;margin-top:4px;">' + esc((i + 1) + ". " + (q.questionZh || "")) + "</div>";
+        html += '<textarea data-note-key="' + esc(noteKey) + '" placeholder="在此記下你的現代講台改編構想...">' + esc(savedNote) + "</textarea>";
+        html += "</div>";
+      }
+      document.getElementById("reflectionCard").innerHTML = html;
+
+      var tas = document.querySelectorAll("textarea[data-note-key]");
+      for (var j = 0; j < tas.length; j++) {
+        tas[j].addEventListener("input", function () {
+          lsSet(this.getAttribute("data-note-key"), this.value);
+        });
+      }
+    }
+
+    /* Render Module 5: Simplified Anti-Archaism Table (Sorted + 2-state toggle) */
+    var currentActionFilter = "all";
+    function renderAntiArchaism() {
+      var rawItems = STUDY.antiArchaism || [];
+      var rankMap = { "replace": 0, "adapt": 1, "read-only": 2 };
+      var sorted = [];
+      var replaceCount = 0;
+      for (var idx = 0; idx < rawItems.length; idx++) {
+        if (rawItems[idx].action === "replace") replaceCount++;
+        sorted.push({ item: rawItems[idx], origIdx: idx });
+      }
+      sorted.sort(function (a, b) {
+        var ra = rankMap.hasOwnProperty(a.item.action) ? rankMap[a.item.action] : 9;
+        var rb = rankMap.hasOwnProperty(b.item.action) ? rankMap[b.item.action] : 9;
+        if (ra !== rb) return ra - rb;
+        return a.origIdx - b.origIdx;
+      });
+
+      var html = '<div class="section-head"><h2>五、古英語 &rarr; 現代講台用語濾網</h2><span class="section-sub">依「必須替換」優先排序，避免誤用過時 KJV 詞彙</span></div>';
+      html += '<div class="filter-bar"><div class="seg-control" role="group" aria-label="古英語篩選">';
+      html += '<button type="button" class="' + (currentActionFilter === "all" ? "active" : "") + '" data-arch-filter="all">全部 (' + rawItems.length + ")</button>";
+      html += '<button type="button" class="' + (currentActionFilter === "replace" ? "active" : "") + '" data-arch-filter="replace">只看必須替換 (' + replaceCount + ")</button>";
+      html += "</div></div>";
+      html += '<div class="table-wrap"><table><thead><tr><th>原文段落</th><th>建議現代講台說法</th><th>處理建議</th><th>說明</th></tr></thead><tbody>';
+      var shown = 0;
+      for (var i = 0; i < sorted.length; i++) {
+        var it = sorted[i].item;
+        if (currentActionFilter === "replace" && it.action !== "replace") continue;
+        shown++;
+        var badgeClass = it.action === "replace" ? "warn" : (it.action === "adapt" ? "gold" : "ok");
+        html += "<tr>";
+        html += '<td class="prose-en" style="font-size:0.94rem;"><strong>' + esc(it.archaicEn || "") + "</strong><br>" + pChipHtml(it.paragraph) + "</td>";
+        html += '<td class="prose-en" style="font-size:0.94rem;">' + esc(it.modernEn || "") + "</td>";
+        html += '<td><span class="pill ' + badgeClass + '">' + esc(it.actionLabelZh || it.action || "") + "</span></td>";
+        html += "<td>" + esc(it.noteZh || "") + "</td>";
+        html += "</tr>";
+      }
+      if (shown === 0) {
+        html += '<tr><td colspan="4" style="text-align:center;color:var(--muted);">沒有符合篩選條件的詞條。</td></tr>';
+      }
+      html += "</tbody></table></div>";
+      document.getElementById("antiArchaismCard").innerHTML = html;
+
+      var fBtns = document.querySelectorAll("[data-arch-filter]");
+      for (var b = 0; b < fBtns.length; b++) {
+        fBtns[b].addEventListener("click", function () {
+          currentActionFilter = this.getAttribute("data-arch-filter");
+          renderAntiArchaism();
+        });
+      }
+    }
+
+    /* Render Module 6: Sentence Patterns */
+    function renderPatterns() {
+      var list = STUDY.sentencePatterns || [];
+      var html = '<div class="section-head"><h2>六、可遷移英文講台句型庫</h2><span class="section-sub">區分司布真原文與現代講台訓練改寫句</span></div>';
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        html += '<div class="pattern-card">';
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">';
+        html += '<span class="pill accent">' + esc(p.functionZh || "") + "</span>" + pChipHtml(p.paragraph);
+        html += "</div>";
+        html += '<div class="pattern-orig"><span class="section-sub">司布真原句：</span>' + formatInlineMd(esc(p.originalEn || "")) + "</div>";
+        html += '<div class="pattern-template"><strong>句型骨架：</strong>' + esc(p.templateEn || "") + "</div>";
+        html += '<div class="training-demo">';
+        html += '<span class="pill gold" style="margin-bottom:6px;">訓練示範句（非司布真原文）</span>';
+        html += '<div class="prose-en" style="margin-top:4px;">' + esc(p.modernExampleEn || "") + "</div>";
+        html += '<div style="color:var(--muted);margin-top:4px;">' + esc(p.modernExampleZh || "") + "</div>";
+        html += "</div>";
+        if (p.tipZh) html += '<div class="section-sub" style="margin-top:6px;">口說提示：' + esc(p.tipZh) + "</div>";
+        html += "</div>";
+      }
+      document.getElementById("patternsCard").innerHTML = html;
+    }
+
+    /* Render Module 7: Vocabulary & Scripture Index */
+    function renderVocabularyAndScripture() {
+      var vocs = STUDY.vocabulary || [];
+      var vHtml = '<div class="section-head"><h2>七、神學關鍵詞與白話講台釋義</h2><span class="section-sub">訓練用淺白英文向會眾與慕道友解釋核心教義</span></div>';
+      vHtml += '<div class="vocab-grid">';
+      for (var i = 0; i < vocs.length; i++) {
+        var v = vocs[i];
+        vHtml += '<div class="vocab-card">';
+        vHtml += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">';
+        vHtml += '<div><strong style="font-size:1.08rem;color:var(--accent);">' + esc(v.termEn || "") + '</strong> <span style="font-weight:700;">' + esc(v.termZh || "") + "</span>";
+        if (v.ipaOrStress) vHtml += '<div class="section-sub" style="font-family:var(--font-mono);">' + esc(v.ipaOrStress) + "</div>";
+        vHtml += "</div><div>" + pChipsHtml(v.paragraphs) + "</div></div>";
+        if (v.collocations && v.collocations.length) {
+          vHtml += '<div class="colloc-list">';
+          for (var c = 0; c < v.collocations.length; c++) {
+            vHtml += '<span class="colloc-pill">' + esc(v.collocations[c]) + "</span>";
+          }
+          vHtml += "</div>";
+        }
+        vHtml += '<p style="margin:8px 0 4px;"><strong>白話講台英文定義：</strong><span class="prose-en" style="font-size:0.94rem;">' + esc(v.plainEnglishDef || "") + "</span></p>";
+        if (v.usageNoteZh) vHtml += '<p class="section-sub" style="margin:4px 0 0;">' + esc(v.usageNoteZh) + "</p>";
+        vHtml += "</div>";
+      }
+      vHtml += "</div>";
+      document.getElementById("vocabularyCard").innerHTML = vHtml;
+
+      var refs = STUDY.scriptureIndex || [];
+      var sHtml = '<div class="section-head"><h2>經文與詩歌引用索引</h2><span class="section-sub">中文經文嚴格核對《和合本2010》，英文僅列本篇講道原句</span></div>';
+      sHtml += '<div class="table-wrap"><table><thead><tr><th>出處</th><th>性質</th><th>段落</th><th>和合本 2010</th><th>講道原句與說明</th></tr></thead><tbody>';
+      for (var j = 0; j < refs.length; j++) {
+        var r = refs[j];
+        var kindClass = r.kind === "明引" ? "accent" : (r.kind === "暗引" ? "gold" : "ok");
+        var rcuvDisplay = (r.rcuvZh && r.rcuvZh.trim() !== "") ? esc(r.rcuvZh) : '<span style="color:var(--muted);">—</span>';
+        sHtml += "<tr>";
+        sHtml += "<td><strong>" + esc(r.refZh || "") + '</strong><br><span class="section-sub">' + esc(r.refEn || "") + "</span></td>";
+        sHtml += '<td><span class="pill ' + kindClass + '">' + esc(r.kind || "") + "</span></td>";
+        sHtml += "<td>" + pChipsHtml(r.paragraphs) + "</td>";
+        sHtml += '<td class="prose-zh" style="font-size:0.92rem;">' + rcuvDisplay + "</td>";
+        sHtml += '<td><div class="prose-en" style="font-size:0.92rem;font-style:italic;">' + (r.spurgeonExcerptEn ? "“" + esc(r.spurgeonExcerptEn) + "”" : "—") + "</div>";
+        if (r.noteZh) sHtml += '<div class="section-sub" style="margin-top:4px;">' + esc(r.noteZh) + "</div>";
+        sHtml += "</td></tr>";
+      }
+      sHtml += "</tbody></table></div>";
+      document.getElementById("scriptureIndexCard").innerHTML = sHtml;
+    }
+
+    /* Render Module 8 & 9: Oral Drills (Per-Card 3-Step Switcher + Merged TTS) + Checklist */
+    var ttsSupported = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+    var activeTtsId = null;
+    var ttsState = "idle"; /* "idle" | "speaking" | "paused" */
+    var drillStepMap = {};
+
+    function syncTtsUi() {
+      var toggleBtns = document.querySelectorAll("[data-tts-toggle]");
+      for (var i = 0; i < toggleBtns.length; i++) {
+        var id = toggleBtns[i].getAttribute("data-tts-toggle");
+        var isCurrent = activeTtsId === id && ttsState !== "idle";
+        toggleBtns[i].textContent = isCurrent ? (ttsState === "paused" ? "繼續" : "暫停") : "播放";
+      }
+      var stopBtns = document.querySelectorAll("[data-tts-stop]");
+      for (var j = 0; j < stopBtns.length; j++) {
+        var sid = stopBtns[j].getAttribute("data-tts-stop");
+        var showStop = activeTtsId === sid && ttsState !== "idle";
+        stopBtns[j].style.display = showStop ? "inline-flex" : "none";
+      }
+    }
+
+    function stopTts() {
+      if (ttsSupported) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+      activeTtsId = null;
+      ttsState = "idle";
+      var stNodes = document.querySelectorAll("[data-tts-status]");
+      for (var i = 0; i < stNodes.length; i++) {
+        stNodes[i].textContent = "待命（朗讀現代口說版英文）";
+      }
+      syncTtsUi();
+    }
+
+    function pickEnglishVoice() {
+      if (!ttsSupported) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("en") === 0) return voices[i];
+      }
+      return null;
+    }
+
+    function renderDrills() {
+      var drills = STUDY.oralDrills || [];
+      var html = '<div class="section-head"><div><h2>八、精華選段「口說演練腳本」</h2><span class="section-sub">依序切換每張卡片的三個演練步驟</span></div><button type="button" id="openFreeTimerBtn" class="ghost-btn">自由計時</button></div>';
+      for (var i = 0; i < drills.length; i++) {
+        var d = drills[i];
+        var did = d.id || ("D" + (i + 1));
+        if (!drillStepMap[did]) drillStepMap[did] = "a";
+        var curStep = drillStepMap[did];
+        var tags = d.rhetoricTags || [];
+        var cues = d.backTranslationCues || [];
+
+        html += '<div class="drill-card" data-drill-card="' + esc(did) + '">';
+        html += '<div class="drill-head"><div>';
+        html += '<span class="pill accent" style="margin-right:6px;">' + esc(did) + " · " + esc(d.slotZh || "") + "</span>";
+        html += '<strong style="font-size:1.08rem;">' + esc(d.titleZh || "") + "</strong> ";
+        html += pChipHtml(d.paragraph);
+        html += '</div><button type="button" class="ghost-btn" data-launch-timer="' + esc(d.targetSeconds || 60) + '" data-timer-label="' + esc((d.slotZh || did) + " 試講") + '">計時 ' + esc(d.targetSeconds || 60) + " 秒</button></div>";
+
+        html += '<div class="seg-control drill-step-nav" role="tablist" aria-label="演練步驟">';
+        html += '<button type="button" role="tab" aria-selected="' + (curStep === "a" ? "true" : "false") + '" data-drill-id="' + esc(did) + '" data-drill-step="a">1. 看修辭</button>';
+        html += '<button type="button" role="tab" aria-selected="' + (curStep === "b" ? "true" : "false") + '" data-drill-id="' + esc(did) + '" data-drill-step="b">2. 跟讀節奏</button>';
+        html += '<button type="button" role="tab" aria-selected="' + (curStep === "c" ? "true" : "false") + '" data-drill-id="' + esc(did) + '" data-drill-step="c">3. 遮字回譯</button>';
+        html += "</div>";
+
+        /* Step A: Original + Rhetoric */
+        html += '<div class="drill-step-panel' + (curStep === "a" ? " active" : "") + '" data-step-panel="a">';
+        html += "<h4>原文修辭標註版（司布真原句）</h4>";
+        html += '<div class="prose-en">' + esc(d.originalMarkedEn || "") + "</div>";
+        if (tags.length) {
+          html += '<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">';
+          for (var t = 0; t < tags.length; t++) {
+            html += '<div style="font-size:0.88rem;background:var(--soft);padding:6px 10px;border-radius:8px;">';
+            html += '<span class="pill gold" style="margin-right:6px;">' + esc(tags[t].deviceZh || tags[t].deviceEn || "") + "</span>";
+            html += '<em>“' + esc(tags[t].excerptEn || "") + '”</em> &mdash; ' + esc(tags[t].effectZh || "");
+            html += "</div>";
+          }
+          html += "</div>";
+        }
+        html += "</div>";
+
+        /* Step B: Modern Paced + Merged TTS */
+        html += '<div class="drill-step-panel' + (curStep === "b" ? " active" : "") + '" data-step-panel="b">';
+        html += "<h4>現代化口說節奏版（演練講稿，非司布真原文）</h4>";
+        html += '<div class="section-sub" style="margin-bottom:8px;">記號說明：<span class="pause-short">/</span> 短換氣　<span class="pause-long">//</span> 強調停頓　<strong class="stress">粗底線</strong> 句中重音</div>';
+        html += '<div class="prose-en">' + renderPacedText(d.modernPacedEn || "") + "</div>";
+        html += '<div class="tts-bar">';
+        if (ttsSupported) {
+          html += '<button type="button" class="ghost-btn" data-tts-toggle="' + esc(did) + '">播放</button>';
+          html += '<button type="button" class="ghost-btn" data-tts-stop="' + esc(did) + '" style="display:none;">停止</button>';
+          html += '<label style="font-size:0.86rem;">語速 <select data-tts-rate="' + esc(did) + '"><option value="0.75">0.75x</option><option value="0.9" selected>0.9x</option><option value="1">1.0x</option><option value="1.15">1.15x</option></select></label>';
+          html += '<span class="tts-status" data-tts-status="' + esc(did) + '">待命（朗讀現代口說版英文）</span>';
+        } else {
+          html += '<button type="button" disabled>語音不可用</button>';
+          html += '<span class="tts-status">此瀏覽器不支援語音朗讀，請直接依節奏記號開口跟讀。</span>';
+        }
+        html += "</div></div>";
+
+        /* Step C: Back-translation Cues */
+        html += '<div class="drill-step-panel' + (curStep === "c" ? " active" : "") + '" data-step-panel="c">';
+        html += "<h4>中 &rarr; 英回譯提示卡（看意群與骨架詞開口講）</h4>";
+        for (var c = 0; c < cues.length; c++) {
+          html += '<div class="cue-row"><div><strong>' + esc((c + 1) + ". " + (cues[c].zhCue || "")) + "</strong></div>";
+          html += '<div class="colloc-list" style="margin-top:4px;">';
+          var kws = cues[c].keywordsEn || [];
+          for (var k = 0; k < kws.length; k++) {
+            html += '<span class="colloc-pill">' + esc(kws[k]) + "</span>";
+          }
+          html += "</div></div>";
+        }
+        html += '<details style="margin-top:10px;background:var(--soft);padding:8px 12px;border-radius:8px;">';
+        html += '<summary style="cursor:pointer;font-weight:600;">展開對照現代口說純英文答案</summary>';
+        html += '<p class="prose-en" style="margin:8px 0 0;">' + esc(d.modernPlainEn || "") + "</p>";
+        html += "</details></div>";
+
+        html += "</div>";
+      }
+      document.getElementById("drillsCard").innerHTML = html;
+
+      /* Wire Per-Card Step Tabs */
+      var stepBtns = document.querySelectorAll("[data-drill-step]");
+      for (var sbIdx = 0; sbIdx < stepBtns.length; sbIdx++) {
+        stepBtns[sbIdx].addEventListener("click", function () {
+          var id = this.getAttribute("data-drill-id");
+          var step = this.getAttribute("data-drill-step");
+          drillStepMap[id] = step;
+          var card = document.querySelector('[data-drill-card="' + id + '"]');
+          if (!card) return;
+          var tabs = card.querySelectorAll("[data-drill-step]");
+          for (var t = 0; t < tabs.length; t++) {
+            tabs[t].setAttribute("aria-selected", tabs[t].getAttribute("data-drill-step") === step ? "true" : "false");
+          }
+          var panels = card.querySelectorAll("[data-step-panel]");
+          for (var p = 0; p < panels.length; p++) {
+            panels[p].classList.toggle("active", panels[p].getAttribute("data-step-panel") === step);
+          }
+          updateProgress();
+        });
+      }
+
+      /* Wire Timer Buttons */
+      document.getElementById("openFreeTimerBtn").addEventListener("click", function () {
+        timerDrawer.classList.add("open");
+      });
+      var timerLaunchers = document.querySelectorAll("[data-launch-timer]");
+      for (var tl = 0; tl < timerLaunchers.length; tl++) {
+        timerLaunchers[tl].addEventListener("click", function () {
+          var sec = parseInt(this.getAttribute("data-launch-timer"), 10) || 60;
+          var lbl = this.getAttribute("data-timer-label") || "練習計時器";
+          launchTimerWithSeconds(sec, lbl);
+        });
+      }
+
+      /* Wire Merged TTS Controls */
+      if (ttsSupported) {
+        var ttsToggleBtns = document.querySelectorAll("[data-tts-toggle]");
+        for (var tb = 0; tb < ttsToggleBtns.length; tb++) {
+          ttsToggleBtns[tb].addEventListener("click", function () {
+            var id = this.getAttribute("data-tts-toggle");
+            var statusNode = document.querySelector('[data-tts-status="' + id + '"]');
+            if (activeTtsId === id && ttsState === "speaking") {
+              try { window.speechSynthesis.pause(); } catch (e) {}
+              ttsState = "paused";
+              if (statusNode) statusNode.textContent = "已暫停";
+              syncTtsUi();
+              return;
+            }
+            if (activeTtsId === id && ttsState === "paused") {
+              try { window.speechSynthesis.resume(); } catch (e) {}
+              ttsState = "speaking";
+              if (statusNode) statusNode.textContent = "繼續朗讀中...";
+              syncTtsUi();
+              return;
+            }
+
+            var drillObj = null;
+            for (var x = 0; x < drills.length; x++) {
+              if ((drills[x].id || ("D" + (x + 1))) === id) { drillObj = drills[x]; break; }
+            }
+            if (!drillObj) return;
+            stopTts();
+            var rateEl = document.querySelector('[data-tts-rate="' + id + '"]');
+            var rate = rateEl ? parseFloat(rateEl.value) : 0.9;
+            var utter = new SpeechSynthesisUtterance(drillObj.modernPlainEn || "");
+            utter.lang = "en-US";
+            utter.rate = isNaN(rate) ? 0.9 : rate;
+            var enVoice = pickEnglishVoice();
+            if (enVoice) utter.voice = enVoice;
+            activeTtsId = id;
+            ttsState = "speaking";
+            if (statusNode) statusNode.textContent = "朗讀中 (" + utter.rate + "x)...";
+            syncTtsUi();
+
+            utter.onend = function () {
+              if (activeTtsId === id) {
+                if (statusNode) statusNode.textContent = "朗讀完成";
+                activeTtsId = null;
+                ttsState = "idle";
+                syncTtsUi();
+              }
+            };
+            utter.onerror = function () {
+              if (activeTtsId === id) {
+                if (statusNode) statusNode.textContent = "語音播放失敗，請直接跟讀文字。";
+                activeTtsId = null;
+                ttsState = "idle";
+                syncTtsUi();
+              }
+            };
+            window.speechSynthesis.speak(utter);
+          });
+        }
+        var stopBtns = document.querySelectorAll("[data-tts-stop]");
+        for (var sb = 0; sb < stopBtns.length; sb++) {
+          stopBtns[sb].addEventListener("click", stopTts);
+        }
+      }
+      syncTtsUi();
+    }
+
+    function renderChecklist() {
+      var list = STUDY.weeklyChecklist || [];
+      var stateKey = "spurgeon_checklist_" + SLUG;
+      var checkedMap = {};
+      try {
+        checkedMap = JSON.parse(lsGet(stateKey, "{}"));
+      } catch (e) { checkedMap = {}; }
+
+      function draw() {
+        var doneCount = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (checkedMap[String(i)]) doneCount++;
+        }
+        var html = '<div class="section-head"><h2>九、每週微練習清單</h2><span class="section-sub">進度：已完成 ' + doneCount + " / " + list.length + " 日（自動儲存於本機）</span></div>";
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          var isDone = !!checkedMap[String(j)];
+          html += '<label class="check-item ' + (isDone ? "done" : "") + '">';
+          html += '<input type="checkbox" data-chk-idx="' + j + '"' + (isDone ? " checked" : "") + ">";
+          html += '<div class="check-text"><span class="pill gold" style="margin-right:6px;">' + esc(item.day || "") + " · " + esc(item.minutes || 15) + " 分鐘</span>" + esc(item.taskZh || "") + "</div>";
+          html += "</label>";
+        }
+        document.getElementById("checklistCard").innerHTML = html;
+        var inputs = document.querySelectorAll("[data-chk-idx]");
+        for (var k = 0; k < inputs.length; k++) {
+          inputs[k].addEventListener("change", function () {
+            var idx = this.getAttribute("data-chk-idx");
+            checkedMap[idx] = this.checked;
+            lsSet(stateKey, JSON.stringify(checkedMap));
+            draw();
+          });
+        }
+      }
+      draw();
+    }
+
+    /* Render Tab 1: Streamlined Full Reader */
+    var readerSearch = "";
+    var revealedMap = {};
+    var allRevealed = false;
+    var showZhPids = false;
+
+    function highlightHtml(htmlStr, query) {
+      if (!query) return htmlStr;
+      var qEsc = esc(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!qEsc) return htmlStr;
+      var re = new RegExp("(" + qEsc + ")", "gi");
+      return htmlStr.replace(/(<[^>]+>)|([^<]+)/g, function (_m, tag, text) {
+        if (tag) return tag;
+        return text.replace(re, '<mark class="hit">$1</mark>');
+      });
+    }
+
+    function renderQuickJump() {
+      var outline = STUDY.outline || [];
+      var h = "";
+      for (var i = 0; i < outline.length; i++) {
+        var o = outline[i];
+        var firstP = (o.paragraphs && o.paragraphs.length) ? o.paragraphs[0] : "";
+        if (!firstP) continue;
+        h += '<button type="button" class="ghost-btn" data-jump-para="' + esc(firstP) + '" style="min-height:34px;font-size:0.82rem;">' + esc(firstP) + " · " + esc(o.labelZh || "") + "</button>";
+      }
+      document.getElementById("quickJumpList").innerHTML = h;
+    }
+
+    function renderReader() {
+      var q = readerSearch.trim();
+      var qLower = q.toLowerCase();
+      var shown = 0;
+      var out = [];
+      for (var i = 0; i < PARAS.length; i++) {
+        var p = PARAS[i];
+        if (readerMode === "zh" && (!p.zh || !p.zh.trim())) continue;
+        if (qLower) {
+          var hay = ((p.en || "") + " " + (p.zh || "") + " " + p.id).toLowerCase();
+          if (hay.indexOf(qLower) === -1) continue;
+        }
+        shown++;
+        var modeClass = readerMode === "zh" ? "zh-only" : "";
+        var metaClass = p.kind === "meta" ? "is-meta" : "";
+        var enHtml = highlightHtml(renderMarkdown(p.en || ""), q);
+        var zhHtml = highlightHtml(renderMarkdown(p.zh || ""), q);
+
+        var html = '<article id="para-' + esc(p.id) + '" class="para-block ' + modeClass + " " + metaClass + '">';
+        html += '<div class="para-meta">';
+        html += '<div><button type="button" class="para-anchor" data-bookmark-para="' + esc(p.id) + '" title="設為書籤 #' + esc(p.id) + '">' + esc(p.id) + "</button>";
+        if (p.kind === "meta") html += ' <span class="pill" style="margin-left:4px;">講道資訊</span>';
+        html += "</div>";
+        html += "<span>" + esc(p.enWords || 0) + " EN words / " + esc(p.zhChars || 0) + " 字</span>";
+        html += "</div>";
+
+        html += '<div class="para-body-grid">';
+        if (readerMode === "mask-en") {
+          var isShown = allRevealed || !!revealedMap[p.id];
+          if (!isShown) {
+            html += '<div class="mask-curtain"><span>英文原文已遮蔽，請先依中文嘗試口頭回譯</span>';
+            html += '<button type="button" class="ghost-btn" data-reveal-para="' + esc(p.id) + '">顯示本段英文</button></div>';
+          } else {
+            html += '<div class="para-en prose-en">' + enHtml + "</div>";
+          }
+        } else {
+          html += '<div class="para-en prose-en">' + enHtml + "</div>";
+        }
+        html += '<div class="para-zh prose-zh">' + zhHtml + "</div>";
+        html += "</div></article>";
+        out.push(html);
+      }
+
+      document.getElementById("readerCountInfo").textContent = "顯示 " + shown + " / " + PARAS.length + " 段";
+      document.getElementById("toggleAllMaskBtn").style.display = readerMode === "mask-en" ? "inline-flex" : "none";
+      document.getElementById("toggleAllMaskBtn").textContent = allRevealed ? "全部遮蔽" : "全部展開";
+
+      var toggleZhPidsBtn = document.getElementById("toggleZhPidsBtn");
+      toggleZhPidsBtn.style.display = readerMode === "zh" ? "inline-flex" : "none";
+      toggleZhPidsBtn.classList.toggle("active", showZhPids);
+      toggleZhPidsBtn.textContent = showZhPids ? "隱藏段落編號" : "顯示段落編號";
+
+      var rpEl = document.getElementById("readerParagraphs");
+      rpEl.classList.toggle("is-bilingual", readerMode === "bilingual");
+      rpEl.classList.toggle("zh-paper-mode", readerMode === "zh");
+      rpEl.classList.toggle("show-pids", readerMode === "zh" && showZhPids);
+      rpEl.innerHTML = out.length ? out.join("") : '<p style="color:var(--muted);">找不到符合關鍵字的段落。</p>';
+
+      var revBtns = document.querySelectorAll("[data-reveal-para]");
+      for (var r = 0; r < revBtns.length; r++) {
+        revBtns[r].addEventListener("click", function () {
+          revealedMap[this.getAttribute("data-reveal-para")] = true;
+          renderReader();
+        });
+      }
+      syncContainerWidth();
+      updateProgress();
+    }
+
+    var modeBtns = document.querySelectorAll("[data-reader-mode]");
+    function setReaderMode(nextMode) {
+      readerMode = nextMode || "bilingual";
+      for (var k = 0; k < modeBtns.length; k++) {
+        modeBtns[k].classList.toggle("active", modeBtns[k].getAttribute("data-reader-mode") === readerMode);
+      }
+      renderReader();
+    }
+
+    for (var m = 0; m < modeBtns.length; m++) {
+      modeBtns[m].addEventListener("click", function () {
+        setReaderMode(this.getAttribute("data-reader-mode"));
+      });
+    }
+    document.getElementById("toggleAllMaskBtn").addEventListener("click", function () {
+      allRevealed = !allRevealed;
+      if (!allRevealed) revealedMap = {};
+      renderReader();
+    });
+    document.getElementById("toggleZhPidsBtn").addEventListener("click", function () {
+      showZhPids = !showZhPids;
+      renderReader();
+    });
+    document.getElementById("readerSearchInput").addEventListener("input", function () {
+      readerSearch = this.value;
+      renderReader();
+    });
+
+    function applyHashRoute(rawHash) {
+      var h = String(rawHash || "").replace(/^#/, "").trim();
+      if (!h) return;
+      if (h === "reader" || h === "reader-bilingual" || h === "reader-side") {
+        setReaderMode("bilingual");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-zh") {
+        setReaderMode("zh");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-mask") {
+        setReaderMode("mask-en");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "overview" || h === "english" || h === "drills") {
+        switchTab(h, false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (/^P\d+$/i.test(h)) {
+        var pid = h.toUpperCase();
+        if (!paraMap[pid]) return;
+        if (readerSearch.trim() !== "") {
+          readerSearch = "";
+          document.getElementById("readerSearchInput").value = "";
+        }
+        if (readerMode === "mask-en") {
+          revealedMap[pid] = true;
+        }
+        if (readerMode === "zh") {
+          setReaderMode("bilingual");
+        } else {
+          renderReader();
+        }
+        switchTab("reader", false);
+        setTimeout(function () {
+          var el = document.getElementById("para-" + pid);
+          if (!el) return;
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.classList.add("highlight-jump");
+          setTimeout(function () { el.classList.remove("highlight-jump"); }, 2200);
+        }, 50);
+      }
+    }
+
+    window.addEventListener("hashchange", function () {
+      applyHashRoute(window.location.hash);
+    });
+
+    /* Global Delegated Click for Step CTAs, Bookmarks, and [Pxx] Jumps */
+    document.addEventListener("click", function (ev) {
+      var gotoBtn = ev.target && ev.target.closest ? ev.target.closest("[data-goto-tab]") : null;
+      if (gotoBtn) {
+        var nextTab = gotoBtn.getAttribute("data-goto-tab");
+        if (nextTab) {
+          switchTab(nextTab, false);
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+
+      var bmBtn = ev.target && ev.target.closest ? ev.target.closest("[data-bookmark-para]") : null;
+      if (bmBtn) {
+        var bPid = bmBtn.getAttribute("data-bookmark-para");
+        if (bPid) {
+          try { window.history.replaceState(null, "", window.location.pathname + window.location.search + "#" + bPid); } catch (e) { window.location.hash = bPid; }
+          var bEl = document.getElementById("para-" + bPid);
+          if (bEl) {
+            bEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            bEl.classList.add("highlight-jump");
+            setTimeout(function () { bEl.classList.remove("highlight-jump"); }, 2200);
+          }
+        }
+        return;
+      }
+
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-jump-para]") : null;
+      if (!btn) return;
+      var pid = btn.getAttribute("data-jump-para");
+      if (!pid) return;
+
+      var wasOutsideReader = activeTab !== "reader";
+      if (wasOutsideReader) {
+        prevReturnState = { tab: activeTab, scrollY: window.scrollY || window.pageYOffset || 0 };
+        returnPrevBtn.classList.add("visible");
+      }
+
+      if (readerSearch.trim() !== "") {
+        readerSearch = "";
+        document.getElementById("readerSearchInput").value = "";
+      }
+      if (readerMode === "mask-en") {
+        revealedMap[pid] = true;
+      }
+      if (wasOutsideReader && readerMode === "zh") {
+        setReaderMode("bilingual");
+      } else {
+        renderReader();
+      }
+      switchTab("reader", wasOutsideReader || !!prevReturnState);
+
+      setTimeout(function () {
+        var el = document.getElementById("para-" + pid);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("highlight-jump");
+        setTimeout(function () { el.classList.remove("highlight-jump"); }, 2200);
+      }, 40);
+    });
+
+    /* Floating Practice Timer (6 controls total, merged Play/Pause toggle) */
+    var timerDrawer = document.getElementById("timerDrawer");
+    var timerCloseBtn = document.getElementById("timerCloseBtn");
+    var timerDisplay = document.getElementById("timerDisplay");
+    var timerSub = document.getElementById("timerSub");
+    var timerLabel = document.getElementById("timerLabel");
+    var timerPlayPauseBtn = document.getElementById("timerPlayPauseBtn");
+    var timerResetBtn = document.getElementById("timerResetBtn");
+
+    var timerTargetSec = 180;
+    var timerRemainingSec = 180;
+    var timerElapsedSec = 0;
+    var timerHandle = null;
+
+    function fmtSec(sec) {
+      var abs = Math.max(0, Math.floor(sec));
+      var mm = String(Math.floor(abs / 60)).padStart(2, "0");
+      var ss = String(abs % 60).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function updateTimerUi() {
+      timerDisplay.textContent = fmtSec(timerRemainingSec);
+      timerSub.textContent = "目標 " + fmtSec(timerTargetSec) + " ｜ 已經過 " + fmtSec(timerElapsedSec) + (timerRemainingSec === 0 ? "（時間到！）" : "");
+      timerDrawer.classList.toggle("alarm", timerRemainingSec === 0);
+      if (timerHandle !== null) {
+        timerPlayPauseBtn.textContent = "暫停";
+      } else if (timerRemainingSec === 0) {
+        timerPlayPauseBtn.textContent = "重來";
+      } else if (timerElapsedSec > 0) {
+        timerPlayPauseBtn.textContent = "繼續";
+      } else {
+        timerPlayPauseBtn.textContent = "開始";
+      }
+    }
+
+    function pauseTimer() {
+      if (timerHandle !== null) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      updateTimerUi();
+    }
+
+    function startTimer() {
+      if (timerHandle !== null) return;
+      if (timerRemainingSec <= 0) {
+        timerRemainingSec = timerTargetSec;
+        timerElapsedSec = 0;
+      }
+      timerHandle = setInterval(function () {
+        if (timerRemainingSec > 0) {
+          timerRemainingSec--;
+          timerElapsedSec++;
+          if (timerRemainingSec === 0) {
+            pauseTimer();
+            return;
+          }
+          updateTimerUi();
+        }
+      }, 1000);
+      updateTimerUi();
+    }
+
+    function setTimerPreset(sec, labelText) {
+      pauseTimer();
+      timerTargetSec = sec;
+      timerRemainingSec = sec;
+      timerElapsedSec = 0;
+      if (labelText) timerLabel.textContent = labelText;
+      updateTimerUi();
+    }
+
+    function launchTimerWithSeconds(sec, labelText) {
+      timerDrawer.classList.add("open");
+      setTimerPreset(sec, labelText || "試講計時器");
+      startTimer();
+    }
+
+    timerCloseBtn.addEventListener("click", function () {
+      timerDrawer.classList.remove("open");
+    });
+    var presetBtns = document.querySelectorAll("[data-preset]");
+    for (var pb = 0; pb < presetBtns.length; pb++) {
+      presetBtns[pb].addEventListener("click", function () {
+        setTimerPreset(parseInt(this.getAttribute("data-preset"), 10) || 180, "練習計時器");
+      });
+    }
+    timerPlayPauseBtn.addEventListener("click", function () {
+      if (timerHandle !== null) {
+        pauseTimer();
+      } else {
+        startTimer();
+      }
+    });
+    timerResetBtn.addEventListener("click", function () {
+      setTimerPreset(timerTargetSec, timerLabel.textContent);
+    });
+
+    /* Initial Render */
+    renderReaderMetaLine();
+    renderHero();
+    renderOutline();
+    renderExegesis();
+    renderIllustrationsAndEngagement();
+    renderReflections();
+    renderAntiArchaism();
+    renderPatterns();
+    renderVocabularyAndScripture();
+    renderDrills();
+    renderChecklist();
+    renderQuickJump();
+    renderReader();
+    if (window.location.hash) {
+      applyHashRoute(window.location.hash);
+    }
+    updateProgress();
+    updateTimerUi();
+    }
+
+    function showLoadError(titleText, detailText) {
+      document.body.classList.remove("state-pending");
+      document.body.classList.add("state-error");
+      document.title = titleText + " | 司布真講道研習手冊";
+      var card = document.getElementById("loadStatusCard");
+      card.setAttribute("role", "alert");
+      card.innerHTML =
+        '<h2 style="margin:0 0 8px;">' + esc(titleText) + "</h2>" +
+        '<p style="color:var(--muted);margin:0;">' + esc(detailText) + "</p>" +
+        '<p style="margin:16px 0 0;"><a class="btn-outline" href="./index.html">&larr; 返回所有講道</a></p>';
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var requestedSlug = (params.get("s") || "").trim();
+    if (!requestedSlug) {
+      showLoadError("未指定講道", "請從講道索引頁選擇要研習的講道。");
+      return;
+    }
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]*$/.test(requestedSlug)) {
+      showLoadError("無效的講道代碼", "網址參數 s 包含不允許的字元。");
+      return;
+    }
+    if (window.location.protocol === "file:") {
+      showLoadError("需要透過 HTTP/HTTPS 開啟", "本頁採用共用外殼載入 data/" + requestedSlug + ".json，瀏覽器會阻擋本機 file:// 讀取。請透過 HTTP/HTTPS 網站伺服器開啟。");
+      return;
+    }
+
+    fetch("./data/" + encodeURIComponent(requestedSlug) + ".json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (payload) {
+        if (!payload || typeof payload !== "object" || !Array.isArray(payload.paragraphs)) {
+          throw new Error("INVALID_PAYLOAD");
+        }
+        document.body.classList.remove("state-pending", "state-error");
+        initApp(payload, requestedSlug);
+      })
+      .catch(function (err) {
+        var code = err && err.message ? err.message : "";
+        var msg = code === "HTTP 404"
+          ? ("找不到講道資料檔：data/" + requestedSlug + ".json。")
+          : ("讀取 data/" + requestedSlug + ".json 失敗" + (code ? "（" + code + "）" : "") + "。請確認此頁透過 HTTP/HTTPS 開啟且資料檔有效。");
+        showLoadError("無法載入講道資料", msg);
+      });
+  })();
+  </script>
+</body>
+</html>
