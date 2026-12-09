@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light" data-font="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No. 3239 患難與福祉 | Woe and Weal</title>
+<style>
+  :root {
+    --bg: #faf8f4;
+    --card: #ffffff;
+    --soft: #f3efe7;
+    --soft-2: #ebe4d8;
+    --ink: #1f2428;
+    --muted: #5b6470;
+    --accent: #7c2d36;
+    --accent-soft: #f6eaea;
+    --gold: #a37b2c;
+    --gold-soft: #fbf4e2;
+    --ok: #256046;
+    --ok-soft: #e7f4ed;
+    --warn: #8a5216;
+    --warn-soft: #fdf0df;
+    --border: #e6e0d6;
+    --shadow: 0 2px 10px rgba(31, 36, 40, 0.06);
+    --radius: 12px;
+    --font-serif: "Noto Serif TC", "Songti TC", "PMingLiU", Georgia, "Times New Roman", serif;
+    --font-sans: "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --prose-size: 1.05rem;
+    --ui-size: 0.94rem;
+  }
+
+  html[data-font="sm"] { --prose-size: 0.95rem; --ui-size: 0.87rem; }
+  html[data-font="md"] { --prose-size: 1.06rem; --ui-size: 0.94rem; }
+  html[data-font="lg"] { --prose-size: 1.2rem; --ui-size: 1.02rem; }
+
+  html[data-theme="dark"] {
+    --bg: #171614;
+    --card: #211f1c;
+    --soft: #2a2723;
+    --soft-2: #35312c;
+    --ink: #ece6dc;
+    --muted: #b0a89d;
+    --accent: #d87b84;
+    --accent-soft: #3a2326;
+    --gold: #dcb464;
+    --gold-soft: #382f1b;
+    --ok: #6bc499;
+    --ok-soft: #1b3428;
+    --warn: #ebb26b;
+    --warn-soft: #3a2b17;
+    --border: #3a3630;
+    --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--ui-size);
+    line-height: 1.65;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+  }
+
+  /* Sticky Top Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .read-progress-track {
+    width: 100%;
+    height: 3px;
+    background: var(--soft-2);
+  }
+  .read-progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    transition: width 0.08s linear;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    flex: 1 1 260px;
+  }
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 600;
+    white-space: nowrap;
+    border: 1px solid var(--border);
+  }
+  .back-link:hover { background: var(--soft-2); text-decoration: none; }
+  .header-title {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  button, .btn {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    min-height: 40px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--soft);
+    color: var(--ink);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  button:hover:not(:disabled) { background: var(--soft-2); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  button.primary {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"] button.primary { color: #171614; font-weight: 700; }
+  button.primary:hover:not(:disabled) { filter: brightness(1.07); background: var(--accent); }
+  button.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+
+  .btn-group {
+    display: inline-flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .btn-group button {
+    border: none;
+    border-right: 1px solid var(--border);
+    border-radius: 0;
+    min-width: 40px;
+    padding: 6px 10px;
+  }
+  .btn-group button:last-child { border-right: none; }
+
+  /* Tabs Navigation */
+  .tabs-wrap {
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 64px;
+    z-index: 35;
+  }
+  .tabs-nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    white-space: nowrap;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+  .tab-btn[aria-selected="true"] {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  html[data-theme="dark"] .tab-btn[aria-selected="true"] { color: #171614; }
+
+  /* Main Container */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 20px 16px 88px;
+  }
+  .container.wide-reader {
+    max-width: 1220px;
+  }
+  .meta-links button {
+    font-weight: 600;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Cards & Sections */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--soft-2);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--accent);
+  }
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Hero Metadata Card */
+  .hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    background: var(--soft);
+    color: var(--ink);
+    border: 1px solid var(--border);
+  }
+  .pill.gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+  .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  .pill.warn { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+
+  .hero-title-zh {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    line-height: 1.3;
+    margin: 4px 0 2px;
+  }
+  .hero-title-en {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 400;
+    margin: 0 0 12px;
+  }
+  .meta-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .meta-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    background: var(--soft);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .scripture-box {
+    background: var(--soft);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .scripture-en {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.68;
+    font-style: italic;
+    margin: 0 0 6px;
+  }
+  .scripture-zh {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.75;
+    margin: 0 0 6px;
+  }
+  .scripture-note {
+    font-size: 0.88rem;
+    color: var(--muted);
+    margin: 6px 0 0;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .stat-box {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat-val {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .big-idea-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .big-idea-card {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .big-idea-card h3 {
+    margin: 0 0 6px;
+    font-size: 0.9rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .big-idea-card p {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.7;
+  }
+
+  /* Paragraph Anchor Chips */
+  .p-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 2px 8px;
+    margin: 1px 3px 1px 0;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    cursor: pointer;
+    vertical-align: middle;
+  }
+  .p-chip:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  html[data-theme="dark"] .p-chip:hover { color: #171614; }
+
+  /* Outline & Share Bar */
+  .outline-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .outline-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+  }
+  .outline-item.lvl-1 {
+    border-left: 4px solid var(--accent);
+    background: var(--card);
+  }
+  .outline-item.lvl-2 {
+    margin-left: 20px;
+    border-left: 3px solid var(--gold);
+  }
+  .outline-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .outline-title {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .outline-title-en {
+    color: var(--muted);
+    font-size: 0.88rem;
+    font-family: var(--font-serif);
+  }
+  .outline-summary { margin: 6px 0; }
+  .outline-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.92rem;
+    margin: 4px 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid var(--border);
+  }
+  .share-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .share-track {
+    flex: 1;
+    height: 8px;
+    background: var(--soft-2);
+    border-radius: 999px;
+    overflow: hidden;
+    min-width: 80px;
+  }
+  .share-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    border-radius: 999px;
+  }
+
+  /* Two-column Comparison */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .subcard {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    background: var(--bg);
+  }
+  .subcard.strengths { border-top: 4px solid var(--ok); }
+  .subcard.cautions { border-top: 4px solid var(--warn); }
+  .subcard h3 { margin: 0 0 10px; font-size: 1.02rem; }
+  .point-item { margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+  .point-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+
+  /* Tables */
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 620px;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    vertical-align: top;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    background: var(--soft);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  tr:last-child td { border-bottom: none; }
+
+  /* Filters & Inputs */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  input[type="search"], input[type="text"], textarea, select {
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--ink);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    min-height: 40px;
+  }
+  input[type="search"] { flex: 1 1 220px; }
+  textarea {
+    width: 100%;
+    min-height: 86px;
+    resize: vertical;
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  /* Sentence Patterns & Vocab Cards */
+  .pattern-card, .vocab-card, .drill-card {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: var(--bg);
+  }
+  .pattern-orig {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.68;
+    margin: 8px 0;
+  }
+  .pattern-orig strong {
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+  .pattern-template {
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    background: var(--soft);
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 8px 0;
+  }
+  .training-demo {
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    padding: 10px 12px;
+    border-radius: 0 8px 8px 0;
+    margin: 8px 0;
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
+  }
+  .colloc-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0;
+  }
+  .colloc-pill {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 0.82rem;
+    font-family: var(--font-mono);
+  }
+
+  /* Oral Drills */
+  .drill-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .drill-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .drill-panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+  }
+  .drill-panel h4 {
+    margin: 0 0 8px;
+    font-size: 0.95rem;
+    color: var(--accent);
+  }
+  .prose-en {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.72;
+  }
+  .prose-zh {
+    font-family: var(--font-serif);
+    font-size: var(--prose-size);
+    line-height: 1.78;
+  }
+  .pause-short {
+    display: inline-block;
+    padding: 0 5px;
+    margin: 0 2px;
+    border-radius: 4px;
+    background: var(--soft-2);
+    color: var(--gold);
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .pause-long {
+    display: inline-block;
+    padding: 0 6px;
+    margin: 0 3px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-family: var(--font-mono);
+  }
+  .stress {
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 3px;
+  }
+  .tts-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .tts-status {
+    font-size: 0.84rem;
+    color: var(--muted);
+  }
+  details.cue-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  details.cue-box summary {
+    cursor: pointer;
+    font-weight: 700;
+    min-height: 36px;
+    display: flex;
+    align-items: center;
+  }
+  .cue-row {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .cue-row:last-child { border-bottom: none; }
+
+  /* Checklist */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .check-item.done { opacity: 0.72; }
+  .check-item.done .check-text { text-decoration: line-through; }
+
+  /* Bilingual Reader */
+  .reader-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .reader-mode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .quick-jump {
+    background: var(--soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+  }
+  .quick-jump-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .para-block {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+    background: var(--card);
+    scroll-margin-top: 132px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    overflow-wrap: anywhere;
+  }
+  .para-block.is-meta {
+    background: var(--soft);
+  }
+  .para-block.highlight-jump {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .para-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .para-id {
+    font-family: var(--font-mono);
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .para-body-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .para-body-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .para-en { margin-bottom: 0; }
+  .para-zh {
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+  }
+  .para-block.en-only .para-zh,
+  .para-block.zh-only .para-en { display: none; }
+  .para-block.zh-only .para-zh { border-top: none; padding-top: 0; }
+
+  @media (min-width: 900px) {
+    .is-side .para-body-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 20px;
+    }
+    .is-side .para-zh {
+      padding-top: 0;
+      border-top: none;
+      padding-left: 18px;
+      border-left: 1px dashed var(--border);
+    }
+  }
+
+  .zh-paper-mode {
+    max-width: 760px;
+    margin: 0 auto;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+  }
+  .zh-paper-mode .para-block {
+    border: none;
+    border-radius: 6px;
+    padding: 4px 6px;
+    margin-bottom: 1.15em;
+    background: transparent;
+    box-shadow: none;
+  }
+  .zh-paper-mode .para-block.is-meta {
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--border);
+    background: transparent;
+  }
+  .zh-paper-mode .para-block.highlight-jump {
+    background: var(--gold-soft);
+    box-shadow: 0 0 0 3px var(--gold-soft);
+  }
+  .zh-paper-mode .para-meta {
+    display: none;
+    margin-bottom: 4px;
+  }
+  .zh-paper-mode.show-pids .para-meta {
+    display: flex;
+  }
+  .zh-paper-mode .para-zh {
+    line-height: 1.9;
+    padding-top: 0;
+    border-top: none;
+  }
+  @media (max-width: 768px) {
+    .zh-paper-mode { padding: 16px 14px; }
+  }
+
+  .mask-curtain {
+    background: var(--soft);
+    border: 1px dashed var(--gold);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  mark.hit {
+    background: var(--gold-soft);
+    color: var(--ink);
+    padding: 0 2px;
+    border-radius: 3px;
+  }
+
+  /* Floating Timer Drawer & Return Button */
+  .timer-drawer {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 50;
+    width: min(320px, calc(100vw - 32px));
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+    padding: 14px;
+    display: none;
+  }
+  .timer-drawer.open { display: block; }
+  .timer-drawer.alarm { border-color: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft); }
+  .timer-display {
+    font-family: var(--font-mono);
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+    margin: 6px 0;
+  }
+  .timer-sub {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .timer-row {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .return-pill {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 48;
+    display: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  }
+  .return-pill.visible { display: inline-flex; }
+
+  @media (max-width: 768px) {
+    .two-col { grid-template-columns: 1fr; }
+    .outline-item.lvl-2 { margin-left: 10px; }
+    .hero-title-zh { font-size: 1.45rem; }
+    .tabs-wrap { top: 0; position: static; }
+    .topbar { position: sticky; top: 0; }
+    .para-block { scroll-margin-top: 84px; }
+  }
+
+  @media print {
+    .topbar, .tabs-wrap, .timer-drawer, .return-pill, .tts-bar, .filter-bar, .reader-controls {
+      display: none !important;
+    }
+    .tab-panel { display: block !important; }
+    body { background: #ffffff; color: #000000; }
+    .card, .subcard, .para-block { box-shadow: none; break-inside: avoid; }
+    details.cue-box[open] { display: block; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="read-progress-track" aria-hidden="true">
+      <div class="read-progress-bar" id="readProgressBar"></div>
+    </div>
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <a class="back-link" href="./index.html">&larr; 所有講道</a>
+        <div class="header-title" id="headerTitle">司布真講道研習手冊</div>
+      </div>
+      <div class="toolbar-actions">
+        <div class="btn-group" role="group" aria-label="字體大小">
+          <button type="button" data-font-opt="sm" title="較小字體">A-</button>
+          <button type="button" data-font-opt="md" title="標準字體">A</button>
+          <button type="button" data-font-opt="lg" title="較大字體">A+</button>
+        </div>
+        <button type="button" id="themeToggleBtn" aria-label="切換深淺色主題">深色</button>
+        <button type="button" id="timerToggleBtn" class="primary">練習計時器</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-wrap" aria-label="研習功能分頁">
+    <div class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-overview" aria-selected="true" aria-controls="panel-overview" data-tab="overview">總覽與觀摩</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-english" aria-selected="false" aria-controls="panel-english" data-tab="english">英文講道庫</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-drills" aria-selected="false" aria-controls="panel-drills" data-tab="drills">口說演練</button>
+      <button type="button" class="tab-btn" role="tab" id="tabBtn-reader" aria-selected="false" aria-controls="panel-reader" data-tab="reader">雙語全文</button>
+    </div>
+  </nav>
+
+  <main id="mainContainer" class="container">
+    <!-- Tab 1: Overview & Homiletics -->
+    <section id="panel-overview" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtn-overview">
+      <div id="heroCard" class="card"></div>
+      <div id="outlineCard" class="card"></div>
+      <div id="exegesisCard" class="card"></div>
+      <div id="illustrationsCard" class="card"></div>
+      <div id="engagementCard" class="card"></div>
+      <div id="reflectionCard" class="card"></div>
+    </section>
+
+    <!-- Tab 2: English Preaching Library -->
+    <section id="panel-english" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-english">
+      <div id="antiArchaismCard" class="card"></div>
+      <div id="patternsCard" class="card"></div>
+      <div id="vocabularyCard" class="card"></div>
+      <div id="scriptureIndexCard" class="card"></div>
+    </section>
+
+    <!-- Tab 3: Oral Drills & Checklist -->
+    <section id="panel-drills" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-drills">
+      <div id="drillsCard" class="card"></div>
+      <div id="checklistCard" class="card"></div>
+    </section>
+
+    <!-- Tab 4: Bilingual Full Reader -->
+    <section id="panel-reader" class="tab-panel" role="tabpanel" aria-labelledby="tabBtn-reader">
+      <div class="card">
+        <div class="section-head">
+          <h2>雙語全文對照閱讀器</h2>
+          <span class="section-sub" id="readerCountInfo"></span>
+        </div>
+        <div class="reader-controls">
+          <div class="reader-mode-row" role="group" aria-label="閱讀顯示模式">
+            <button type="button" class="active" data-reader-mode="bilingual">雙語對照</button>
+            <button type="button" data-reader-mode="side">並排對照</button>
+            <button type="button" data-reader-mode="zh">純中文</button>
+            <button type="button" data-reader-mode="en">純英文</button>
+            <button type="button" data-reader-mode="mask-en">遮蔽英文（回譯）</button>
+            <button type="button" id="toggleAllMaskBtn" style="display:none;">全部展開</button>
+            <button type="button" id="toggleZhPidsBtn" style="display:none;">顯示段落編號</button>
+          </div>
+          <div class="filter-bar" style="margin-bottom:0;">
+            <input type="search" id="readerSearchInput" placeholder="搜尋全文中英文關鍵字...">
+            <button type="button" id="readerSearchClearBtn">清除</button>
+          </div>
+        </div>
+        <details class="quick-jump">
+          <summary style="cursor:pointer;font-weight:700;">快速跳轉大綱段落</summary>
+          <div id="quickJumpList" class="quick-jump-list"></div>
+        </details>
+        <div id="readerParagraphs"></div>
+      </div>
+    </section>
+  </main>
+
+  <button type="button" id="returnPrevBtn" class="return-pill primary">&larr; 返回前頁位置</button>
+
+  <aside id="timerDrawer" class="timer-drawer" aria-label="練習計時器">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="timerLabel">練習計時器</strong>
+      <button type="button" id="timerCloseBtn" style="min-height:32px;padding:2px 8px;">關閉</button>
+    </div>
+    <div id="timerDisplay" class="timer-display">03:00</div>
+    <div id="timerSub" class="timer-sub">預設 3:00 ｜ 已經過 00:00</div>
+    <div class="timer-row">
+      <button type="button" data-preset="60">1:00</button>
+      <button type="button" data-preset="180">3:00</button>
+      <button type="button" data-preset="300">5:00</button>
+    </div>
+    <div class="timer-row" style="margin-bottom:0;">
+      <button type="button" id="timerStartBtn" class="primary">開始</button>
+      <button type="button" id="timerPauseBtn">暫停</button>
+      <button type="button" id="timerResetBtn">重設</button>
+    </div>
+  </aside>
+
+  <script id="sermon-data" type="application/json">{"generatedAt":"2026-12-09T18:28:50.9692450+08:00","meta":{"slug":"woe-and-weal","weekKey":"2026-11-26","url":"https://www.spurgeon.org/sermons/woe-and-weal","sermonNumber":"3239","titleEn":"Woe and Weal","titleZh":"患難與福祉","dateInfoZh":"第 3239 篇講道，1911 年 3 月 2 日（週四）刊登，講於紐因頓都城會幕教會","dateInfoEn":"No. 3239, Published Thursday, March 2, 1911, Delivered by C.H. Spurgeon, At The Metropolitan Tabernacle, Newington","scriptureRefEn":"Micah 7:9 (KJV)","scriptureRefZh":"彌迦書 7:9","scriptureTextEn":"I will bear the indignation of the LORD, because I have sinned against him, until he plead my cause, and execute judgment for me he will bring me forth to the light and I shall behold his righteousness.","scriptureTextZh":"我要承受耶和華的惱怒，直到他為我辯護，為我伸冤，因我得罪了他；他要領我進入光明，我必得見他的公義。（和合本2010）","scriptureNoteZh":"KJV 譯為 bear the indignation（承受義憤／惱怒）、plead my cause（為我辯護）與 execute judgment for me（為我伸冤），詞序將「因我得罪了他」置於句中；和合本2010則調整為「直到他為我辯護，為我伸冤，因我得罪了他」。現代英文講台使用 execute judgment 時，需講明是「主持公道、替受屈者伸冤」，而非僅指施行刑罰。","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bigIdeaEnModern":"Under God\u0027s fatherly discipline, believers need neither cold stoicism nor anxious self-defense; instead, we confess our sin, submit to our Father\u0027s loving correction, trust Christ our Advocate above, leave vindication in God\u0027s hands, and hope in the light and righteousness he will surely reveal—while those without God are urged to flee to Jesus tonight."},"stats":{"totalRows":35,"metaRows":3,"bodyRows":32,"totalEnWords":5045,"bodyEnWords":4980,"totalZhChars":9103,"bodyZhChars":8981,"estMinutesMin":36,"estMinutesMax":42},"paragraphs":[{"id":"P01","index":1,"kind":"meta","en":"# Woe and Weal","zh":"# 患難與福祉","enWords":4,"zhChars":6},{"id":"P02","index":2,"kind":"meta","en":"#### No. 3239 A Sermon Published on Thursday, March 2, 1911, Delivered by C.H. Spurgeon, At The Metropolitan Tabernacle, Newington.","zh":"#### 第 3239 篇講道，1911 年 3 月 2 日（週四）刊登，由 C‧H‧司布真在紐因頓的都城會幕教會講論。","enWords":20,"zhChars":51},{"id":"P03","index":3,"kind":"meta","en":"##### “I will bear the indignation of the LORD, because I have sinned against him, until he plead my cause, and execute judgment for me he will bring me forth to the light and I shall behold his righteousness.”- Micah 7:9.","zh":"##### 「我要承受耶和華的惱怒，直到他為我辯護，為我伸冤，因我得罪了他；他要領我進入光明，我必得見他的公義。」——彌迦書 7:9。","enWords":41,"zhChars":65},{"id":"P04","index":4,"kind":"body","en":"Those who expect to find the road to heaven smooth and unobstructed will discover little in the experience of the ancient saints to support the expectation. The Lord’s people have, in all ages, been tried people. Cowper well says,-","zh":"有些人以為，通往天堂的路應該平平坦坦、沒有阻礙；但只要回頭看看古時候聖徒的經歷，就會發現事實並不是這樣。從古至今，神的子民一直都是經過試煉的人。詩人古柏（Cowper）說得真好——","enWords":39,"zhChars":90},{"id":"P05","index":5,"kind":"body","en":"***“The path of sorrow, and that path alone, Leads to the land where sorrow is unknown.”***","zh":"***「苦難這條路，也唯有這條路，能帶人走進沒有憂傷的國度。」***","enWords":16,"zhChars":34},{"id":"P06","index":6,"kind":"body","en":"Though, perhaps, to the youthful mind this may sound rather harsh, yet there is a large amount of comfort in it to the more advanced saint, for he says to himself, “Then my difficulties, my distresses, my tribulations, are no new thing; I am in the footsteps of the dock; I can see that I am travelling in the good old way that leads to God,-","zh":"在年輕的心靈聽來，這句話也許有點刺耳；但對生命比較成熟的聖徒來說，裡面卻有很大的安慰。因為他會對自己說：「原來如此！我碰到的困難、煎熬和苦難，都不是什麼新鮮事。我正跟隨著羊群的腳步往前走，我看得出，自己就走在這條通往神的美好古道上——","enWords":66,"zhChars":117},{"id":"P07","index":7,"kind":"body","en":"***“The way the holy prophets went, The road that leads from banishment.”***","zh":"***「這是眾聖潔先知走過的路，那條脫離漂泊與放逐的回家之路。」***","enWords":12,"zhChars":35},{"id":"P08","index":8,"kind":"body","en":"“Did I meet with no chastisement, I might fear that I was not a child of God; but inasmuch as I am made to smart under the rod, I may hopefully infer from it, if I feel the Spirit of adoption within, that my Father has not forgotten me.”","zh":"「如果我從來沒有受過管教，我反而會擔心自己是不是神的兒女；但現在，我在杖責底下覺得痛，而心裡又有賜人兒女名分的聖靈，那我就可以充滿盼望地告訴自己：天父沒有忘記我。」","enWords":49,"zhChars":82},{"id":"P09","index":9,"kind":"body","en":"All sorts of trials have beset the saints of God. Rough winds have blown upon them from all points of the compass, and they have had bad weather in all seasons of the year. They have been plagued from within, and assailed from without. The arrows of temptation have come upwards from the pit, and often the blows of the rod have come downward from the throne. There is no form of sorrow, I suppose, which has not been experienced by the chosen of the Lord, though, blessed be his name, the Lord hath delivered them out of it all.","zh":"各種各樣的試煉，都曾經團團圍住神的聖徒。猛烈的狂風從四面八方吹向他們，春夏秋冬都遇過壞天氣。他們裡面受盡折磨，外面也遭到攻擊。試探的箭從無底坑向上射來，管教的杖打也常常從寶座落下來。我想，大概沒有哪一種難過，是主的選民沒有經歷過的；可是，願他的名受稱頌，耶和華救他們脫離這一切了！","enWords":100,"zhChars":140},{"id":"P10","index":10,"kind":"body","en":"Micah appears to have been troubled by a combination of difficulties and afflictions. He was grieved at the low estate of the Church,- a combination which ought to affect some of us a great deal more than it does. Alas! there are some who will always be contented enough if their own house shall flourish, though God’s house should be utterly ruined. Micah loved the Church of God, and the low estate of it cut him, to the quick. Moreover, the generation among whom he lived added to his grief. “The best of them,” he said, “is as a brier: the most upright is sharper than a thorn hedge.” Doubtless he sympathized with the cry of David when he said, “Woe is me, that I sojourn Mesech, that I dwell in the tents of Kedar!” Ill company vexed his soul as the Sodomites vexed the soul of the righteous Lot; and it appears, from reading the chapter, though, that he also had a personal difficulty, probably in the matter of slander. He speaks of “her that is mine enemy.” You may notice how he dwells upon it,-upon himself being persecuted and maligned, and he implies his belief that God would arise, and plead his righteous cause. Slander is no uncommon injury for the children of God to bear. That which false tongues glibly utter, ungenerous minds easily credit; and pure conscience is exquisitely sensitive. The birds will pluck at the ripe fruits, whatever they may do with the sour ones. The longest trees cast the longest shadows, and those who stand the highest are often said by men of the world to be the most base. God was slandered in paradise; why should we expect to escape being slandered in the midst of this world of sinners?","zh":"彌迦那時候，似乎同時面臨了好幾種困難與痛苦。看到教會的光景那麼低落，他心裡很難過；其實這件事，本該讓我們當中不少人比現在更加掛心才對。可惜啊！有些人只要自己的小家過得興旺，就算神的家徹底荒涼了，他們也照樣心安理得。但彌迦深愛神的教會，教會的衰敗深深刺痛了他的心。而且，他活在的那個世代，更讓他雪上加霜。他說：「他們當中最好的，不過像蒺藜；最正直的，不過如荊棘籬笆。」他一定也很能體會大衛那句呼喊：「禍哉！我寄居在米設，住在基達帳棚之中。」周圍壞人的行為天天折磨他的心，就像當年所多瑪人讓義人羅得的心傷痛一樣。再把這整章經文讀下去，你會發現，彌迦還有個人的難題，多半是遭到別人的毀謗。他提到「我的仇敵」，你可以看出他心裡一直放不下自己受迫害、被抹黑的委屈；但在字裡行間，他也流露出一個確信：神一定會起身，替他主持公道。對神的兒女來說，遭到毀謗並不是什麼稀奇的傷害。說謊的嘴總是把話說得溜滑順口，心眼窄的人也就隨便信以為真；而一顆單純的良心，被這樣冤枉最容易痛徹心肺。不管酸果子怎麼樣，飛鳥偏愛啄甜美的熟果子；越高的樹，影子就拉得越長；站得越高的人，也越容易被世人講成是最卑劣的壞人。連神在伊甸園裡都曾被人毀謗，我們活在這個罪人的世界裡，又怎麼指望能躲過別人的流言中傷呢？","enWords":297,"zhChars":534},{"id":"P11","index":11,"kind":"body","en":"It seems that, in the midst of all this affliction which had befallen Micah,-affliction far heavier than any words of mine can describe, – the prophet was led into meditation, and in this meditation he penned the words of our text, in which we may discern, first, *what the prophet felt.* He says, “I will bear the indignation of the Lord, because I have sinned against him.” Secondly, *what he believed:* “until he plead my cause, and execute judgment for me” and, thirdly, *what he expected:* “He will bring me forth to the light, and I shall behold his righteousness.”","zh":"這一切苦難都壓在彌迦身上，沉重得連我都說不出口。就在這個時候，聖靈帶領這位先知靜下來默想，他也在默想中寫下了我們今天的經文。從這節經文裡，我們可以看見三個重點：第一，*先知心裡感受到什麼。*他說：「我要承受耶和華的惱怒，因我得罪了他。」第二，*他心裡相信什麼：*「直到他為我辯護，為我伸冤。」第三，*他心裡盼望什麼：*「他要領我進入光明，我必得見他的公義。」","enWords":100,"zhChars":179},{"id":"P12","index":12,"kind":"body","en":"I. While tracing out WHAT THE PROPHET FELT, if we happen to be feeling the same, it may comfort us to hear the voice of a fellow pilgrim passing through the valley of death-shade.","zh":"一、我們先來看看「先知心裡感受到什麼」。如果現在你的心裡剛好也有類似的感受，聽一聽另一位走過死蔭幽谷的同行者所發出的聲音，一定會帶給你很大的安慰。","enWords":34,"zhChars":73},{"id":"P13","index":13,"kind":"body","en":"Doubtless *he felt the smart of the rod.* The tone of his utterance shows this. He speaks like a man who could not be callous, for his had been touched in his inmost soul. I think God intends that his people should feel the rod. If we had manifold temptations, but were never depressed in spirit by them, I question whether they would answer my good design. The “needs be” is not only for the trial, but for the “heaviness” which results from the trial for you remember that the apostle saith, “If need be, ye are in heaviness through manifold temptations.” There is a “needs be” that the rod should make the child smart. To play the Stoic under trouble is a very different thing from playing the Christian; in fact, it is the very opposite of it. Our great Saviour did not stand at the grave of Lazarus, and say coldly, “It is well,” without any show of emotion; but “Jesus wept;” so we are permitted, nay, expected, to weep when God chastens us. Do not ask, dear friends, that your nerves may become steel and your sinews of iron. This would be no excellence; it is rather an excellence to be sensitive under the hand of God. I see not how, excepting by the blueness, of the wound, the hurt can be made better. It is when the trouble really stings that it blesses, when the flail falls heavily upon the wheat that it separates the chaff from the pure grain. Expect not to play the bravado with God; expect rather to have to humble thyself before him; and out of the depths to cry out, as others have done, Unto the Most High. It is clear, from the language he uses, that the prophet felt the smart of the rod.","zh":"毫無疑問，*他真的感覺到管教的杖打在身上有多痛。*從他說話的語氣就聽得出來。他絕不是麻木不仁的人，因為他的內心深處已經被深深觸動了。我想，神本來就是要他的兒女感受到這根杖的疼痛。要是我們遇見了百般的試煉，心裡卻從來不覺得沉重難過，那這些試煉恐怕就達不到神美善的目的了。這個「必須」，不只是指需要經歷試煉，也是指需要經歷試煉帶來的「憂愁」；你一定記得使徒說過：「你們必須在百般試煉中暫時憂愁。」這根杖，「必須」讓孩子感覺到痛。在苦難中假裝像斯多亞派那樣無動於衷，跟活出基督徒的生命是完全兩回事；老實說，兩者正好相反。我們偉大的救主站在拉撒路的墳墓前，並沒有冷冰冰地丟下一句「沒事了」，表現得毫無感情；聖經寫的是：「耶穌哭了。」所以，當神管教我們的時候，我們是可以流淚的，甚至神也盼望我們在神面前真情流露。親愛的朋友，不要向神求一顆鋼鐵般麻木的心，也不要想把神經練得像鐵一樣硬。那並不是什麼了不起的美德；在神的手下保持敏銳的感受，才是真正的美德。我想不出來，傷口如果沒有被打青、感到痛楚，裡面壞掉的地方怎麼能被治好呢？苦難往往是在真正刺痛我們的時候，才帶給我們祝福；打穀的木棍也是在重重打在麥子上的時候，才能把沒用的糠秕從飽滿的麥粒裡敲出來。別想在神面前硬撐耍勇，倒要預備好在他面前謙卑下來，像歷代聖徒那樣，從深處向至高者呼求。從先知說出的話來看，很清楚，他確確實實感受到了管教之杖的疼痛。","enWords":304,"zhChars":593},{"id":"P14","index":14,"kind":"body","en":"It is equally clear that *he readily perceived that the rod was held in the hand of God.* Not all Christians can see this, especially in the case of slander. We generally exhaust our thoughts upon the second cause, and vent our indignation upon the framer of mischief. We are angry with the person who has caused us our loss, or put us to shame, instead of knowing that God uses even the wicked to chastise his people. Beat a small dog, and it will try to bite the stick; if it were a reasoning creature, it would try to bite you. Sometimes you and I are doggish, and we snap at the instrument that makes us smart. We are irritated with the missile which has smitten us to our grief. Oh, that we would but look up, and see that there is a hand, an unseen hand, that wields the agencies of providence, and realize that not a stroke comes upon the Christian but is given by his heavenly Father’s will. Would to God we were not, so accustomed generally to stop at second causes! I am afraid that this is a part of the philosophy of the age. When the world was very ignorant, men used to pray for rain, and thank God for it when it came; they believed that thunder was the voice of God, and lightning was the glittering of his spear. Now we have grown so wise that we attribute all startling visitations to natural causes. We will scarcely pray to have cholera or plague removed, or ask for anything desirable as the bountiful gift of heaven. The philosophy that puts God farther off from us than he used to be, would be better unlearned, and a truer philosophy known. At any rate, so far as personal sorrows are concerned, it would be a very sharp and trying experience to me to think that I have an affliction which; God never sent me, that the bitter cup was never filled by his hand, that my briars were never measured out by him, nor sent to me by his arrangement of their weight and quality. Oh, that were bitterness indeed! But, on the contrary, the prophet here sees the hand of God in all his trials, and I pray that you and I may do the same. May we see that our heavenly Father fills the cup with loving tenderness, and holds it out, and says, “Drink, my child; bitter as it is, it is a love-potion which is meant to do thee permanent good.” The discerning of the hand of God is a sweet lesson in the school of experience.","zh":"同樣很清楚的是，*他一眼就認出，那根杖就握在神的手中。*並不是每個基督徒都看得出來這一點，特別是在被人毀謗的時候。我們平常總把全部心思都卡在眼前的「第二因」——也就是表面的直接原因上，對著那些製造麻煩的人發火。我們只顧著向害我們吃虧、丟臉的人動怒，卻忘了神甚至會用惡人來管教他自己的子民。你打一隻小狗，牠會去咬那根棍子；要是牠會思考，就會來咬你。有時候，你我也像小狗一樣，朝著弄痛我們的工具亂咬一通，對著打傷我們的石頭氣得跳腳。真希望我們能抬起頭來，看見背後有一隻看不見的手，正在調度萬事萬物；並且明白，臨到基督徒身上的每一記鞭打，都是出於天父的旨意。但願神改變我們，別再總是停在「第二因」這種表面原因上了！恐怕這正是這個時代的思想毛病。以前的人沒念過多少書，遇到乾旱會禱告求雨，下雨了就感謝神；他們相信雷聲是神的聲音，閃電是神長矛上的亮光。現在我們變得好「聰明」了，把所有震撼人心的災難，全都推給自然現象。我們幾乎不再禱告求神挪去霍亂或瘟疫，也不太把什麼好東西當成上天白白賞賜的禮物來求。如果一套學問會把神推得離我們越來越遠，這種學問寧可全部忘掉，去追求真正合乎真理的認識。至少就我自己的難過來說，如果叫我以為身上這場苦難不是神送來的，這杯苦水不是他親手倒滿的，腳下的荊棘不是他親自量好大小、安排好輕重才交給我的——那對我來說才真是最刺心、最難熬的折磨！那才是真正的苦啊！但剛好相反，先知在這裡看見，所有試煉背後都有神的手。我也禱告，希望你和我都能有這樣的看見。願我們都看見，我們的天父是帶著滿滿的愛與溫柔把這杯倒滿，雙手遞過來對我們說：「喝吧，我的孩子；這杯雖然苦，卻是出於愛的藥方，是要帶給你長久益處的。」在人生這所學校裡，學會認出神的手，是一門非常甘甜的功課。","enWords":446,"zhChars":734},{"id":"P15","index":15,"kind":"body","en":"As he felt the smart, and traced that smart to the hand of God, *the prophet discerned that he had sinned.* “Because I have sinned,” said he. We do not always see that quite so clearly in health as we do in sickness. A night or two of weary tossings upon our bed will do more for us as to heart work and as to the depravity of our nature than a hundred sermons. To be despised and misrepresented, to have to creep into a corner away from one’s best friends because they are alienated from you, or to have to go to the grave with one after another of the dearest objects of one affection,-these are sermons under which we cannot sleep, and sermons the responsibility of which we cannot shift to another. God’s children, if they be as they should be, are greatly profited and benefited in the discovery of sin by the affliction which God sendeth them. I had never known the loathsomeness there was in my heart if the spade of tribulation had not burned over the green sods of my profession, and made me see therein holes and places where loathsome things did creep and crawl within. Do not shun the furnace, dear friends. You need not certainly pray for it; you will have enough of it without praying for it; but if God sends it, do not be afraid of it. There is no more enriching place in the world to go to than to the Egypt of bondage, for ye shall come up out of it with jewels of silver and of gold. I am of Rutherford’s mind when he said that, “Of all the wine in God’s cellar, birch-wine may be the bitterest, but it is the best.” And so it is. You shall never see the stars shine with such splendour as at the Northern pole, where the sharp frosts and the long winter have taken away the light of the natural day. All the Arctic voyagers tell us that there seems to be an excessive sparkle about the stars there; as is it in the winter of trouble. We then see the sparkling of the grace of God as a contrast to the evil which we discover in our own hearts.","zh":"當他感覺到疼痛，又把這疼痛一路追到神的手時，*先知就看清了自己犯了罪。*他說：「因我得罪了他。」身體健康的時候，我們往往看不見這一點，不像生病時看得那麼明白。在病床上疲憊地翻來覆去一兩個晚上，往往比聽一百篇講道更能幫我們看清楚內心的光景，以及人性的敗壞。被人看不起、被誤會，因為好朋友跟自己疏遠而躲進角落，或者一個接一個送走最心愛的親人進墳墓——這些都是讓人睡不著覺的「講道」，而且我們也沒辦法把責任推給別人。神的兒女只要靈命健康，都能藉著神給的苦難發現自己的罪，從中得到很大的幫助。要是患難的鏟子沒有把表面那片綠油油的信仰草皮翻開，我永遠不會知道自己心裡竟然這麼醜陋，也看不到草皮底下有這麼多坑洞，藏著各種爬來爬去的髒東西。親愛的朋友，不要躲避熬煉的火爐。你當然不需要特地禱告求苦難，不用求，生活中自然會有夠多苦難等著你；但如果神真的把火爐送來了，也不要害怕。這世上沒有哪個地方，比當初以色列人為奴的埃及更讓人得著豐盛；因為神帶領你們出來時，會叫你們帶著金器銀器上來。我非常同意盧瑟福（Rutherford）的話，他說：「在神酒窖裡所有的酒當中，樺木酒也許是最苦的，卻也是最好的。」事實真是這樣。你在別的地方，絕對看不到像北極圈那樣耀眼的星空；那裡有刺骨的寒霜和漫長的冬夜，拿走了白天的自然光亮。所有到過北極的航海家都告訴我們，那裡的星星好像閃耀得特別明亮；人生遇到患難的寒冬時，也是這樣。就在那時候，我們會看見神的恩典閃閃發光，跟我們在自己心裡發現的邪惡形成強烈的對比。","enWords":381,"zhChars":637},{"id":"P16","index":16,"kind":"body","en":"Another thing the prophet felt was, *the trouble he then experienced from God dealing with his sin*. We must always discriminate between things that differ. God never punishes his people for sin in the sense of a loyal and vindictive infliction. That would be unjust, for Christ, their Substitute, was once for all punished in their stead. They owe no debts to divine justice, for all their debts were paid by Christ, to the utmost farthing. But now they are placed under a different government. They are not summoned before a judge, but they are put under parental care; and like as a father chastens every child whom he loveth, so our heavenly Father chastens us; again, I say, not with a legislative punishment for sin, but with a father’s chastisement for our offences.","zh":"先知感受到的另一件事，就是*當神出手對付他的罪時，他當下所承受的痛苦。*我們一定要分清楚兩種完全不同的對待。神絕對不會用律法上報復性的刑罰，來懲治他自己子民的罪。那樣做是不公義的，因為基督已經作他們的替代者，一次永遠地替他們受罰了。他們對神的公義已經不再欠任何債，因為所有的債，基督都替他們一分一毫還清了。現在，他們是在另一種管理底下。他們不是被叫到審判官面前受審，而是被天父放在慈愛與父母般的看顧之下；因為主所愛的，他必管教，我們的天父也是這樣管教我們。我再說一次，這不是律法上對罪的刑罰，而是父親對我們過犯的管教。","enWords":134,"zhChars":259},{"id":"P17","index":17,"kind":"body","en":"Antinomians have gone the length of saying that there is no such thing as even chastisement for sin. Very likely not, as far as they are concerned. I do not suppose that they were ever worth chastening, or that God ever took the trouble to chastise them. But he does chastise his own children, and I think those who know their adoption will not be long before they get a very clear realization of it in the tingling of their flesh under the rod of the covenant. Why, of all the blessings of the covenant, the sharpest, but one of the best, is the rod. “Before I was afflicted, I went astray; but now have I kept thy Word,” says David; and that testimony of David’s is the testimony of all the saints. They will all tell you that they have, to bless the hand of a chastening God quite as much as they have to bless the lips of a caressing God when he kisses them with the kisses of his mouth. No, the children of God cannot sin without smarting for it, even as God said to the children of Israel, “You only have I known of all the families of the earth: therefore I will punish you for all your iniquities.” If some boys were breaking windows in the street to-night, and you went by, you might let them all alone save and except your own boy if you saw him there, and most likely you would make him smart for it; and when God goeth through the world, as this is not the day of judgment, he winks at the sins of many sinners; but if he sees his people transgressing, he will not wink at them. I have often felt very glad when I have seen some of God’s people come down in the world to poverty. I have not rejoiced at their misfortunes, but I have been glad of the gracious discipline it indicated. I have sometimes said of such-and-such a man, “If that man prospers, acting as he does in business, I shall know that he is not a child of God, if he be a child of God, he cannot do as other men do without making a terrible misadventure of it ere long.” If you only want gain in this world, do not be a Christian, nor pretend to be one. You cannot expect God and mammon to agree together. If you be a Christian, God will watch you more narrowly than others. If you be a king’s counsel, a little thing will be treason in you which would not have been treason in an ordinary subject. God expects great things where he gives great things; and if he honours us so much as to tell us the secret of his covenant, he expects us to walk with the greatest possible circumspection. So, Christian, whenever you are in trouble, though it may not be distinctly the result of sin, yet you may well enquire whether it be so or not. Say with Job, “Show me wherefore thou contendest with me.” At the bottom of our sorrow there is generally a sin; at the roots of our grief we shall find our guilt.","zh":"有些反律法主義者甚至走得太偏，說連「因為犯罪而受管教」這回事都不存在。對他們自己來說，大概真的沒有吧；我想，他們恐怕根本不值得管教，神也從來沒費心管教過他們。但神確實會管教他自己的兒女；而且我想，凡是知道自己已經蒙神收養成為兒女的人，不用多久，就會從「聖約之杖」打在身上的疼痛中，清楚體會到這一點。說起來，神在聖約裡賜下許多祝福，其中最讓人不好受、卻也是最寶貴的祝福之一，就是這根管教的杖。大衛說：「我未受苦以先曾經迷失，現在卻遵守你的話。」大衛的這個見證，也是所有聖徒共同的見證。他們全都會告訴你：他們感謝神用杖管教的手，一點也不亞於感謝神用溫柔的嘴唇親吻他們的時候。是的，神的兒女絕對不可能犯了罪卻不用吃苦頭；正如神對以色列人說：「在地上萬族中，我只認識你們；因此，我必懲罰你們一切的罪孽。」你想想看，如果今晚有一群男孩在街上打破別人的窗戶，你剛好路過，其他孩子你可能都不理會；但只要你在裡面看見自己的兒子，十之八九就會讓他吃點苦頭！神巡行世界也是這樣。因為現在還不是末日審判的日子，他對許多罪人的罪暫時先不追究；但如果他看見自己的子民犯錯越矩，他就不會裝作沒看見。有時我看見神的某些子民在世上變窮了，我心裡反而很欣慰。我當然不是看人倒楣就開心，而是高興這背後顯出神滿有恩典的管教。我有時會這樣說某個人：「如果那個人在生意上那樣亂來還能一直發財，我就知道他不是神的兒女；因為他若是神的兒女，他不可能照世人那套不誠實的手段做事，而過不了多久卻不吃大虧。」如果你只想要今世的好處，就不要作基督徒，也別假裝自己是基督徒。你不能指望神和瑪門（財利）好好相處。只要你是基督徒，神看管你、察驗你，就會比別人更仔細。如果你是國王身邊的顧問，一點小錯在你身上就是叛國罪，換作一般老百姓倒還沒這麼嚴重。神把越多恩典給誰，對誰的期待就越高；他既然這樣看重我們，連自己聖約的心意都告訴我們，就期待我們行事為人能特別小心謹慎。所以，基督徒啊，每當你遇見困難時，就算那看起來不一定是犯罪直接引起的，你還是可以好好問問自己是不是跟罪有關。要像約伯一樣禱告：「求你指示我，你為何與我爭辯？」在我們難過的最深處，通常都藏著一件罪；往悲傷的根部挖下去，往往會找到我們的虧欠與罪疚。","enWords":541,"zhChars":925},{"id":"P18","index":18,"kind":"body","en":"Observe one more point. *The prophet felt that, since he could connect his suffering with his sins, he could bear it.* “I will bear the indication of the Lord, because I have sinned against him.” Twas a grand point in Aaron when he “held his peace.” In that case, “silence” was “golden” indeed; and when we distinctly see our trouble coming upon us, and springing out of our wrong-doing, what can we say, what can we do, but put our hand upon our mouth, and humbly bow before God? I am persuaded, dear friends, that we often make more trouble for ourselves by holding an argument with God about our trouble. When your child is stubborn, as long as he holds out, and brazens it out with you, you will not put away the rod; but when, with broken heart and weeping eyes, he confesses that you travel done right, and that he has been wrong, then your heart moves towards him, and your bowels yearn with compassion. It is so with our God, so let us cast ourselves into his hands. It is a sweet thing to be able to say, “Well, Lord, do as thou wilt with me.” It is not easy to say it when the pain is acute, or when the inward grief is very heavy; but it is a sweet relief to let the lancet, as it were, into the gathering, and it gives us ease to say, “Not as I will, but as thou wilt.” You are not far from liberty when you are content to sit there in the dungeon till he wills to let you out; when you can say in your spirit, “Strike, Lord, if thou wilt, only sanctify the rod to me; but go on striking if so thou wilt, I will not say a single word against all that thou doest. ‘I will bear the indignation of the Lord, because I have sinned against him.’ “Have you ever read Brooks’s *Mute Christian under a Smarting Rod*? If you have not, you might do so with great profit, if you can get a copy of it; but better than reading that will be to go out yourselves, and be “mute Christians under a smarting rod.”","zh":"再請看另一點。*先知覺得，既然他看得出自己的受苦是跟自己的罪有關，他就承受得住。*「我要承受耶和華的惱怒，因我得罪了他。」從前亞倫在打擊之下「默默不言」，那是多麼了不起的榜樣！在那個時刻，「沉默」真的比金子還寶貴。當我們清楚看見苦難臨到自己，而且正是自己做錯事惹出來的，我們還能說什麼、還能做什麼呢？只能用手摀住嘴，謙卑地跪在神面前。親愛的朋友，我真的相信，我們常常在受苦時硬要跟神頂嘴講理，結果反而讓自己更難受。當你的孩子鬧彆扭時，只要他還硬著脖子跟你頂嘴，你手上的棍子就不會放下來；可是當他哭著心碎認錯，承認你做得對、是他自己錯了，你的心立刻就軟下來，滿滿的憐愛就湧出來了。我們的神也是這樣，所以我們就把自己交在他手裡吧。能對神說「主啊，就照你的意思待我吧」，其實是一件很甘甜的事。在劇痛難熬、內心又無比沉重的時候，要說出這句話並不容易；但這就像用小刀劃開化膿的傷口一樣，把膿放出來反而立刻舒坦多了。只要我們說出「不是照我所願的，而是照你所願的」，心裡就得著釋放。當你甘心坐在黑暗的牢房裡，等神哪一天願意放你出去；當你在心靈深處能說：「主啊，你如果要打就打吧，只求你使這根杖成為對我有益的管教；如果你要繼續打，我也不會對你的作為說半句怨言，因為『我要承受耶和華的惱怒，因我得罪了他』」——這時候，你就離得著自由不遠了。你有沒有讀過布魯克斯（Brooks）寫的*《痛棒下沉默的基督徒》*？如果還沒讀過，找一本來讀會對你很有幫助；不過，比讀那本書更好的，是你們自己走出去，親身作一個「在痛棒下沉默順服的基督徒」。","enWords":375,"zhChars":656},{"id":"P19","index":19,"kind":"body","en":"If some of you do not know anything about this infliction now, you will one day. You need not wish that the day may be very soon; but when it comes, remember what has been said to you tonight, and “bear the indignation of the Lord” as the prophet Micah did.","zh":"如果你們當中有人現在對這種管教還沒有經驗，總有一天會遇到的。你不必盼望那一天趕快來；但等它真的來的時候，請記得今晚跟你講的這些話，像先知彌迦一樣「承受耶和華的惱怒」。","enWords":51,"zhChars":83},{"id":"P20","index":20,"kind":"body","en":"II. Let us enquire, briefly, in the second place, WHAT DID THE PROPHET BELIEVE?","zh":"二、接著，我們簡短地來看看第二點：先知心裡相信什麼？","enWords":14,"zhChars":26},{"id":"P21","index":21,"kind":"body","en":"*He believed that he had an Advocate above.* Though he would not plead for himself, yet he says, “I will bear the indignation of the Lord, until he plead my cause, and execute judgment for me.” Every believer has at least two Advocates in heaven. His Father himself is his Advocate. “Like, as a father pitieth his children, so the Lord pitieth them that fear him.” Have you never felt your own heart plead for your child when you have said to him, “Now you are under my displeasement; go away, I shall not want to see, you again; go to your bed-chamber, and stop there”? And if you have heard him moaning there, and sighing and crying, oh, your heart has ached to be with him. You have said to yourself, Have I been too severe?” And though you may have come to the conclusion that you were not, but that it was necessary for his good, still your child does not need to plead for himself, for your heart pleads for him. “Like as a father pitieth his children, so the Lord pitieth them that fear him. For he knoweth our frame; he remembereth that we are dust.” Oh, the tenderness of God’s heart, even when you feel the roughness of God’s hand! Oh to believe, Christian, that God is, as it were, doing despite to himself when he smites you; that, although his wisdom and his highest love appoint it, this tenderness of love would fain let you go unchastened, unless the knowledge and prudence of love recognized that it was for your welfare that you should feel the smart! You have an Advocate in your Father himself, and then you have another Advocate whose office it is to plead for you, your blessed Lord Jesus. Could you want a better? In all your afflictions he is afflicted. He can sympathize with every pang that torments you, with every doubt that oppresses you.","zh":"*他相信自己在天上有一位中保。*雖然他不願替自己爭辯，他卻說：「我要承受耶和華的惱怒，直到他為我辯護，為我伸冤。」每位信徒在天上至少有兩位中保，也就是兩位辯護者。天父自己就是你的辯護者。「父親怎樣憐憫他的兒女，耶和華也怎樣憐憫敬畏他的人！」你想想，你對孩子板起臉說「我現在很生氣，你走開，我不想看到你，回房間待著」的時候，難道你自己的心不是同時也在替孩子求情嗎？如果你聽見他在房裡低聲啜泣、唉聲嘆氣，天哪，你的心一定痛得恨不得進去陪他！你會問自己：「我是不是太嚴厲了？」就算你想了想，確定自己沒有太嚴厲，這麼做真是為了他好，你的孩子還是不需要自己出來求情，因為你這個當爸媽的心，早就已經在替他求情了。「父親怎樣憐憫他的兒女，耶和華也怎樣憐憫敬畏他的人！因為他知道我們的本體，思念我們不過是塵土。」喔，就算你現在覺得神的手很嚴厲，神的心卻還是那麼柔軟啊！基督徒啊，我多希望你能相信這件事：神出手管教你的時候，簡直就像在委屈自己一樣！雖然他的智慧和最深的愛決定這麼做，但這份溫柔的愛其實恨不得放過你；如果不是那份充滿智慧與遠見的愛，清楚知道你必須痛這一下才對你有益，他絕不會這樣管教你！你的天父本身就是你的辯護者，而且你還有另一位中保，他的職分就是專門替你代求——那就是我們當受稱頌的主耶穌。你還能找到比他更好的一位嗎？在你們一切的苦難當中，他也同受苦難。折磨你的每一陣痛楚、壓得你喘不過氣的每一個疑慮，他全都感同身受。","enWords":326,"zhChars":608},{"id":"P22","index":22,"kind":"body","en":"***“He takes you through no darker rooms Than he went through before.”***","zh":"***「他帶你走過的暗室，沒有一間比他自己先走過的更黑。」***","enWords":12,"zhChars":32},{"id":"P23","index":23,"kind":"body","en":"And at the everlasting throne, when you are being sifted like wheat, he is praying that your faith fail not, and so the rod passes away; and full often, what is worse than the rod, the axe, too, because the Intercessor pleads for us. Yes, we have an Advocate above to plead our cause.","zh":"而且就在永恆的寶座前面，當你像麥子一樣被篩的時候，主耶穌正在替你祈求，使你不至於失了信心。這樣，管教的杖就慢慢過去了；甚至很多時候，連比杖更可怕的斧頭也一起挪開了，全都是因為那位代求者在替我們求情。是的，我們在天上有一位中保為我們辯護。","enWords":54,"zhChars":118},{"id":"P24","index":24,"kind":"body","en":"And do you notice that *the prophet puts, with the pleading above, activity on earth?* He looks at his present trouble, which seems in his case to have been slander, and he says that the Lord himself would execute judgment for him. When David took his sword in his hand, and declared that not a single man of the house of Nabal should he alive by morning light, how furious was the son of Jesse as he marched at the head of his clan; and what a blessing it was when Abigail, the wise woman, knelt before him, and stopped him, and said, “My lord fighteth the battles of the Lord.” David stopped, and bethought himself that, when he became a king, it would be no small consideration to be able to feel that he had not shed blood in haste; so he put up his sword, and went his way. There was no need for David to slay Nabal, for ten days afterwards the Lord smote him, and he died. Why, oh why, should we be in such a great hurry to fight our own battles?","zh":"你有沒有注意到，*先知把天上的代求，和神在地上的行動連在一起？*他看著眼前正在承受的委屈——就他當時的情況來看，應該是遭到毀謗——但他卻說，耶和華會親自為他伸冤。從前大衛手裡拿著刀，發誓到明天早晨之前凡屬拿八的男丁一個也不留；那時候，這位耶西的兒子領著自己的族人急行軍，心裡該有多憤怒啊！可是，聰明的婦人亞比該跪在他面前攔住他，對他說：「我主為耶和華爭戰。」這真是何等大的祝福！大衛停下來想了一想：以後自己當國王時，能問心無愧地回想當初沒有急著殺錯人，這可是很重要的事；於是他把刀收進鞘裡，轉身回去了。大衛根本不用自己動手殺拿八，因為過了十天，耶和華擊打拿八，他就死了。既然這樣，我們又何必那麼急著親自上場替自己打仗呢？","enWords":187,"zhChars":310},{"id":"P25","index":25,"kind":"body","en":"Brethren and sisters, if anybody should speak hard words of us, we are up in arms directly. “Oh!” says one, “I will have this wrong righted; my character is too precious to be lost in that way.” “Yes,” says another “, I will see the thing through; I will have the law of such-and-such people.” Well, now, be still; or go and fight the Lord’s battles, let God fight for you. What is your name or your character, after all? Who will be any the better for your caring about such an insignificant creature as you are? Why, when you are dead and gone, the world will not miss you! It is wonderful what great being we are in our own esteem, and yet what little beings we really are, after all! When Mr. Whitelock was much troubled about the peril of England, his servant said to him, “ Mr. Whitelock, did England get on pretty well because you were born?” “Oh, yes, John! very well indeed.” “And do you think it will get on all right when you are dead?” “Yes, I think it will, John.” “Very well, then; if I were you, sir, I’d leave it to God now without troubling yourself about it.” The fact is, the longer I live, the more I feel that the very things which I fret about are the things that go wrong; but the other matters that I can just put on the self, and leave with God, always go right. A line in one of our hymns says,-","zh":"弟兄姊妹，只要有人對我們說了幾句重話，我們馬上就氣呼呼地準備反擊。有人會喊著：「不行！這口氣我非討回來不可；我的名聲這麼寶貴，怎麼能就這樣被人糟蹋？」另一個人也跟著說：「沒錯，我要追究到底；我要去告某某人。」好了，現在先安靜下來吧！要打仗，就去打耶和華的仗；至於你自己的事，就讓神替你去處理吧。說到底，你的名聲或面子又算得了什麼呢？你這麼寶貝自己這個小人物，誰會因此變得更好嗎？說真的，等你有一天離開這世界了，這世界也不會少了你就不轉！真奇怪，我們在自己眼裡總是把自己看得很大，可事實上我們是多麼渺小啊！當年懷特洛克先生（Mr. Whitelock）為英格蘭的危機急得焦頭爛額時，他的僕人問他：「懷特洛克先生，在您還沒出生以前，英格蘭運轉得還不錯吧？」「喔，是的，約翰！相當不錯。」「那您覺得，等您過世以後，英格蘭還是會好好的嗎？」「是的，我想會的，約翰。」「既然這樣，先生，如果我是您，我現在就把事情交給神，不自己瞎操心了。」老實說，我年紀越大，就越發現一件事：凡是我自己一直掛心、焦慮、緊抓不放的事，偏偏最後都會出狀況；反倒是那些我能放下來、安安心心交給神的事，結果總是安排得剛剛好。我們的一首聖詩裡有一句話說得真好——","enWords":258,"zhChars":511},{"id":"P26","index":26,"kind":"body","en":"***“‘Tis mine to obey; ‘tis his to provide.”***","zh":"***「順服是我的本分；供應是他的責任。」***","enWords":8,"zhChars":24},{"id":"P27","index":27,"kind":"body","en":"While we are trying to provide, we neglect to obey, and so the obeying and the providing both go awry. If it be a battle of your own, leave it alone. In everything else, if you want a thing done, do it yourself; but in the matter of your own character, if you want it defended, leave it alone. God will take care of it; and the less you stir in that matter, the better will it be for you, and the more for God’s glory.","zh":"我們常常一門心思想自己張羅一切，反而忘了先順服神，結果順服也沒做好，張羅也弄得一團糟。如果那只是你個人的恩怨之爭，就放手不管吧。別的事情也許你想做好就得自己動手；但在維護自己名聲這件事上，你越想獲得平反，就越該放手別管。神會親自替你照顧好這一切的。你在這件事上越不折騰，對你就越好，也越能榮耀神。","enWords":86,"zhChars":148},{"id":"P28","index":28,"kind":"body","en":"What a sweet thing it is, then, to believe that you have One to plead for you above, and that the same Lord will vindicate your cause below! How blessed it is for you to live with the consciousness that you have left everything in his hands, casting your burden upon the Lord, and making it your only burden to pray to him and serve him all the days of your life!","zh":"所以，能夠相信你在天上有一位替你辯護的主，而且同一位主也會在地上為你伸冤，這是多麼甜美的事啊！你能帶著這份踏實感生活：把一切都交在他手裡，把你的重擔卸給耶和華，一生一世只把禱告和服事他當作唯一的牽掛，這樣的人生是多麼有福氣啊！","enWords":72,"zhChars":113},{"id":"P29","index":29,"kind":"body","en":"III. Now, lastly, WHAT WAS IT THAT THE PROPHET EXPECTED?","zh":"三、最後，先知心裡盼望的是什麼呢？","enWords":10,"zhChars":17},{"id":"P30","index":30,"kind":"body","en":"He says, “He will bring me forth to the light, and I shall behold his righteousness.” Believer, will you also expect this,- *that God will bring you forth to the light*? “Be of good courage, and he shall strengthen thine heart.” But if you are not of good courage, your heart will be weak. If Satan can persuade you that the night will never give place to the marring, then he can make an easy prey of you; but if you can say, with Micah, “He will bring me forth to the light;” if you can still feel persuaded that God never did cast one of his own chosen ones dawn without intending to lift him up again, that he never did kill without making alive, and never did wound without intending to heal, why then your worst and multiplied afflictions can be borne with holy cheerfulness and confidence. “He will bring me forth to the light.” Oh, what a mercy it is to come forth to the light after you have been in the dark! How sweet the light is then! I have heard people who have been very sick say that, after they have recovered, life has been a perfect joy to them. Nay, I know one who very seldom has a day free from pain; and when she does have such a day, it is a day indeed. You can see, by the very sparkling of her eye, how good a thing it is to live. It is almost worth while to suffer pain to have the joy of being delivered from it. And so, when a child of God has been tried, tempted, afflicted, and he once gets out of it, what joy and peace he has! If you are baptized in trouble, when you lift your head up again, you shall come out all the fairer and the brighter for the washing, and thank each billow that breaks over you for the good it has brought you, as you come forth to the light. Then you shall be able to sing,-","zh":"他說：「他要領我進入光明，我必得見他的公義。」信徒啊，你願不願意也存著這樣的盼望——*盼望神必領你進入光明*呢？「當壯膽，他必堅固你的心。」但如果你不願意鼓起勇氣，你的心就會軟弱下來。如果撒但成功騙了你，讓你以為黑夜永遠不會過去、天永遠不會亮，那牠就能輕易把你當作獵物吞吃掉了。可是，如果你能跟著彌迦一起說「他要領我進入光明」，如果你仍然深信：神從來沒有讓任何一個選民跌倒卻不扶他起來，他從來沒有使人死卻不使人活，也從來沒有擊傷人卻不打算醫治——那麼，就算遇見最嚴重、一個接一個的苦難，你也能帶著神聖的喜樂和信心撐過去。「他要領我進入光明。」喔，在黑暗裡待了那麼久之後，終於再次看見光明，這是多大的憐憫啊！那時候的光明該是多麼甘甜啊！我聽過大病初癒的人說，病好了以後，每天活著對他們來說都是單純又滿滿的快樂。不只這樣，我還認識一位姊妹，她幾乎每天都在疼痛裡度過；只要偶爾遇到不痛的一天，對她來說簡直是無比美好的一天。光看她眼睛裡閃閃發亮的光彩，就知道活著有多麼美好了。為了體會擺脫痛苦時的那份快樂，先吃點苦頭幾乎都值得了！同樣的道理，當神的兒女經歷過試煉、試探和苦難，一旦從裡面走出來，心裡擁有的喜樂與平安該有多大啊！就算你經歷了一場患難的洗禮，當你重新抬起頭來的時候，這番洗刷反而會讓你變得更加潔白光亮；等你走進光明時，你還會謝謝每一個打在你身上的浪頭，感謝它們為你帶來的好處。到那時候，你就能開口高唱——","enWords":346,"zhChars":604},{"id":"P31","index":31,"kind":"body","en":"***“For yet I know I shall him praise Who graciously to me, The health is of my countenance, Yea, mine own God is he.”***","zh":"***「因為我深知我還要稱謝他，他滿有恩慈，成了我當面的拯救，誠然，他是我自己的神。」***","enWords":24,"zhChars":46},{"id":"P32","index":32,"kind":"body","en":"“Aforetime, he has succored me, so I can say to him, ‘Because thou hast been my help, therefore in the shadow at thy wing will I rejoice.’ If I cannot get the light of thy face, the very shadow of thy wings shall make me glad, for I shall feel that I am safe even under their shadow. O God, thou wilt bring forth thy people to the light, and they shall triumph in thine exalted right arm, O my delivering God!”","zh":"「過去他曾經搭救過我，所以我能對他說：『因為你曾幫助了我，我要在你翅膀的蔭下歡呼。』就算我暫時看不見你臉上的光輝，單單躲在你翅膀的蔭影底下，就足夠讓我心裡快樂；因為我知道，就算只在你的蔭下，我也是平平安安的。神啊，你一定會帶領你的子民走進光明；到那時候，他們要靠著你高舉的右手大聲歡呼得勝。喔，拯救我的神啊！」","enWords":82,"zhChars":155},{"id":"P33","index":33,"kind":"body","en":"Then the prophet added, “*and I shall behold his righteousness.*” One might have half-forgiven him if he had said, after being slandered, “I shall behold my own righteousness; men shall see it too, and they shall honor me the more because, they treated me so unjustly for a time.” Oh, no, it is not so written; but “I shall behold his righteousness.” To see the righteousness of God in having tried us, to discern clearly his wisdom, his goodness, his truth, his faithfulness in having afflicted us, and more and more to see how suited to our case is the fullness of righteousness which is treasured up in Christ Jesus, this is the divine result from all our troubles. So may it be with us till the last wave of trouble breaks over us, and we enter into everlasting rest!","zh":"接著，先知又補上一句：「*我必得見他的公義。*」他明明才被別人毀謗過，如果那時候他說：「我一定會看見我自己的公義，世人也都會看見，而且會因為先前那樣冤枉我而更加敬重我。」就算他這麼說，大家大概也能體諒吧。喔，不，聖經不是這樣寫的！經文寫的是：「我必得見他的公義。」我們能看見神這樣試煉我們是公義的，能清楚認出他使我們受苦時所彰顯的智慧、良善、真理與信實；也越來越看見那儲存在基督耶穌裡豐盛的公義，是多麼貼切地合乎我們的需要——這正是我們經歷一切苦難後，從神而來的美善結果。願我們也一直這樣信靠他，直到最後一波患難的浪潮從我們身上打過之後，我們就進入那永遠的安息！","enWords":140,"zhChars":281},{"id":"P34","index":34,"kind":"body","en":"Dear friends, I commend the text to you. May you live in the spirit of it, and may the Lord help you to glorify him even as the prophet Micah did.","zh":"親愛的朋友，我把這節經文鄭重地託付給你們。願你們活出這節經文的精神，也願主幫助你們，像先知彌迦一樣來榮耀他。","enWords":31,"zhChars":54},{"id":"P35","index":35,"kind":"body","en":"Alas! I know that there are some here who have their troubles, and they have no God to go to. How I pity you! The snow that falls tonight makes it very cheerless for you who have to be out in it, and the thaw makes the snow press through your boots till your very bones and marrow seem chilled. Thank God, we can get the curtains drawn, and sit around the fire, and if the blast blows outside, it is all warm within. But what must it be to have no home to go to? What must it be to be a houseless wanderer on such a night as this? What must it be to pass by houses all alight and cheerful, and to say, “There is no home, sweet home for me; I am an outcast, and must tread all night these snowy streets”? I hope there is no such creature in London who will have to do so. One could pity such a poor wretch indeed! But think, my dear friends, what it must be for your soul to have no home at the last; when the storm of wrath shall fall, to have nothing to comfort you; to be driven from, God’s presence; to have no Father in heaven, to find no warmth of love in the diving heart; to see the happiness of angels and the joy of glorified spirits; perhaps to see your own children in heaven, and to be yourselves shut out; dear ones, whom you loved on earth, divided from you by a great gulf forever? Happily, the, day of grace is not over yet, the day of mercy is not yet past, the long eternal night has not yet set in! Hasten, sinner! There is a home for thee if thou hast grace to knock at this door. The door is Mercy; to knock is Prayer, to step across the threshold is Faith. Trust the Lord Jesus, and thou needest not fear, though all thy life long thou should be tried. Thou needest not fear the accumulated terrors of the latter days, whatever they may be, nor fear the dread trump of judgment, nor the last tremendous day. Fly to Jesus! Fly to Jesus! Fly to Jesus now! May his spirit draw you this night! Amen.","zh":"唉！我知道，今晚在座有些人也正被煩惱壓得喘不過氣，心裡卻沒有神可以投靠。我真的好心疼你們！今晚外頭正下著雪，對必須在外面奔波的人來說，實在又冷又淒涼；雪融化以後滲進靴子裡，冷得彷彿連骨頭和骨髓都要凍透了。感謝神，我們還可以拉上窗簾、圍坐在火爐旁，就算外面寒風呼呼地吹，屋裡頭還是一片溫暖。可是，如果一個人沒有家可以回，那會是什麼滋味呢？在這樣一個夜晚，作一個無家可歸的流浪者，又會是什麼光景呢？走過一間又一間燈火明亮、充滿歡笑的房子，卻只能對自己說：「世上沒有一個甜蜜的家是給我的；我是個被趕出來的人，整夜都得踩在這條鋪滿白雪的街上」——那該有多心酸哪！我希望今晚在倫敦城裡，沒有任何一個人得落到這樣的地步。無論誰看見這樣可憐的人，都會忍不住動憐憫的心啊！可是，我親愛的朋友，你想過嗎？到了最後那一天，如果你的靈魂沒有家可以回，那會是什麼光景呢？當神憤怒的風暴降下時，你沒有任何可以安慰你的倚靠；你從神面前被趕出去；在天上沒有天父，在神聖潔的愛心裡也找不到一絲溫暖；你眼睜睜看著天使的快樂，看見已經得榮耀的聖徒歡喜聚在一起，甚至可能看見自己的兒女都在天家裡面，唯獨你自己被關在門外，和你在世上曾經深愛過的親人，永遠被一道深淵隔開！好在，恩典的日子還沒有結束，憐憫的日子還沒有過去，那漫長永恆的黑夜還沒有降臨！犯罪遠離神的人哪，快趁著現在吧！只要你蒙恩典前來敲這扇門，門裡面就有一個為你預備好的家。這扇門叫做「憐憫」，敲門就是「禱告」，跨進門檻就是「信心」。信靠主耶穌吧！只要信靠他，就算你一輩子都會遇見試煉，你也不用害怕。就算末後的日子有層層疊疊的驚駭，你都不用怕；審判那令人發抖的號角響起時，你也不用怕；就連最後那極其威嚴的大日子，你也不用怕！快逃向耶穌吧！快逃向耶穌吧！現在就逃向耶穌吧！願他的靈今晚就吸引你歸向他！阿們。","enWords":385,"zhChars":763}],"study":{"schemaVersion":"1.0","meta":{"slug":"woe-and-weal","weekKey":"2026-11-26","url":"https://www.spurgeon.org/sermons/woe-and-weal","titleEn":"Woe and Weal","titleZh":"患難與福祉","sermonNumber":"3239","dateInfoZh":"第 3239 篇講道，1911 年 3 月 2 日（週四）刊登，講於紐因頓都城會幕教會","dateInfoEn":"No. 3239, Published Thursday, March 2, 1911, Delivered by C.H. Spurgeon, At The Metropolitan Tabernacle, Newington","scriptureRefEn":"Micah 7:9 (KJV)","scriptureRefZh":"彌迦書 7:9","scriptureTextEn":"I will bear the indignation of the LORD, because I have sinned against him, until he plead my cause, and execute judgment for me he will bring me forth to the light and I shall behold his righteousness.","scriptureTextZh":"我要承受耶和華的惱怒，直到他為我辯護，為我伸冤，因我得罪了他；他要領我進入光明，我必得見他的公義。（和合本2010）","scriptureNoteZh":"KJV 譯為 bear the indignation（承受義憤／惱怒）、plead my cause（為我辯護）與 execute judgment for me（為我伸冤），詞序將「因我得罪了他」置於句中；和合本2010則調整為「直到他為我辯護，為我伸冤，因我得罪了他」。現代英文講台使用 execute judgment 時，需講明是「主持公道、替受屈者伸冤」，而非僅指施行刑罰。","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bigIdeaEnModern":"Under God\u0027s fatherly discipline, believers need neither cold stoicism nor anxious self-defense; instead, we confess our sin, submit to our Father\u0027s loving correction, trust Christ our Advocate above, leave vindication in God\u0027s hands, and hope in the light and righteousness he will surely reveal—while those without God are urged to flee to Jesus tonight."},"outline":[{"id":"O1","level":1,"paragraphs":["P04","P05","P06","P07","P08","P09"],"sharedParagraph":false,"role":"導論","labelZh":"導論：聖徒通往天家的古道本經試煉與管教","labelEn":"Introduction: The Tried Path of the Saints","summaryZh":"引用古柏詩句與聖詩破除「信主之路必然平順」的期待，指出從古至今聖徒皆在風浪與管教的疼痛中，確認自己蒙天父收納。","highlightQuoteEn":"Those who expect to find the road to heaven smooth and unobstructed will discover little in the experience of the ancient saints to support the expectation."},{"id":"O2","level":1,"paragraphs":["P10","P11"],"sharedParagraph":false,"role":"背景與總綱","labelZh":"歷史處境與三段大綱：彌迦的三重憂傷與默想","labelEn":"Context \u0026 Thesis: Micah\u0027s Sorrows and Threefold Meditation","summaryZh":"交代彌迦因教會荒涼、世代邪惡與個人遭毀謗而來的三重苦楚，並據彌迦書 7:9 揭示全篇三點：他所感受的、他所相信的、他所盼望的。","highlightQuoteEn":"Micah appears to have been troubled by a combination of difficulties and afflictions."},{"id":"O3","level":1,"paragraphs":["P12"],"sharedParagraph":false,"role":"大綱一","labelZh":"一、先知心裡感受到什麼（第一大段總起）","labelEn":"I. What the Prophet Felt (Opening Transition)","summaryZh":"領聽眾走進死蔭幽谷同行者的內心世界，從五個層面剖析受苦信徒的屬靈知覺。","highlightQuoteEn":"While tracing out WHAT THE PROPHET FELT, if we happen to be feeling the same, it may comfort us to hear the voice of a fellow pilgrim passing through the valley of death-shade."},{"id":"O4","level":2,"paragraphs":["P13"],"sharedParagraph":false,"role":"子點 I.1","labelZh":"1. 感受杖責的真實疼痛（拒絕斯多亞式麻木）","labelEn":"1. He Felt the Smart of the Rod","summaryZh":"從「耶穌哭了」與彼前 1:6 的雙重「必須」，駁斥將神經練成鋼鐵的偽剛強，肯定在管教中流淚的敏銳心靈。","highlightQuoteEn":"To play the Stoic under trouble is a very different thing from playing the Christian; in fact, it is the very opposite of it."},{"id":"O5","level":2,"paragraphs":["P14"],"sharedParagraph":false,"role":"子點 I.2","labelZh":"2. 認出管教之杖握在神手中（超越第二因）","labelEn":"2. He Perceived the Rod Was in God\u0027s Hand","summaryZh":"以打小狗咬棍子的比喻警示勿卡在人的惡意或自然法則等「第二因」，學會看見天父親自調度並遞出苦杯。","highlightQuoteEn":"Oh, that we would but look up, and see that there is a hand, an unseen hand, that wields the agencies of providence, and realize that not a stroke comes upon the Christian but is given by his heavenly Father’s will."},{"id":"O6","level":2,"paragraphs":["P15"],"sharedParagraph":false,"role":"子點 I.3","labelZh":"3. 藉疼痛察覺自身罪污與神恩的閃耀","labelEn":"3. He Discerned That He Had Sinned","summaryZh":"說明苦難如鏟子翻開表面草皮、暴露心底隱藏罪惡，卻也像極夜寒冬襯托出閃亮星空，使信徒如出埃及般帶著財寶上來。","highlightQuoteEn":"I had never known the loathsomeness there was in my heart if the spade of tribulation had not burned over the green sods of my profession, and made me see therein holes and places where loathsome things did creep and crawl within."},{"id":"O7","level":2,"paragraphs":["P16","P17"],"sharedParagraph":false,"role":"子點 I.4","labelZh":"4. 分辨司法刑罰與天父管教（駁斥反律法主義）","labelEn":"4. Judicial Punishment vs. Fatherly Chastisement","summaryZh":"一面堅稱基督已替信徒清償一切律法債項、絕不再受報復性刑罰；一面以街童砸窗只管教己子與阿摩司書 3:2 駁斥反律法主義，提醒兒女必受聖約之杖。","highlightQuoteEn":"They are not summoned before a judge, but they are put under parental care; and like as a father chastens every child whom he loveth, so our heavenly Father chastens us"},{"id":"O8","level":2,"paragraphs":["P18","P19"],"sharedParagraph":false,"role":"子點 I.5","labelZh":"5. 看明受苦與罪的關聯，便能如亞倫默然忍受","labelEn":"5. Connecting Suffering with Sin Enables Mute Submission","summaryZh":"指出不跟神爭辯頂嘴反而更早得釋放，效法亞倫默默不言與客西馬尼園的「照你所願」，成為痛棒下沉默順服的基督徒。","highlightQuoteEn":"It is a sweet thing to be able to say, “Well, Lord, do as thou wilt with me.”"},{"id":"O9","level":1,"paragraphs":["P20"],"sharedParagraph":false,"role":"大綱二","labelZh":"二、先知心裡相信什麼（第二大段總起）","labelEn":"II. What Did the Prophet Believe?","summaryZh":"從「我必忍受」轉折進「直到他為我辯護」，展開對天上中保與地上護理的雙重信心。","highlightQuoteEn":"Let us enquire, briefly, in the second place, WHAT DID THE PROPHET BELIEVE?"},{"id":"O10","level":2,"paragraphs":["P21","P22","P23"],"sharedParagraph":false,"role":"子點 II.1","labelZh":"1. 天上有雙重中保：天父自己的憐憫與主耶穌的代求","labelEn":"1. An Advocate Above: The Father\u0027s Pity and Christ\u0027s Intercession","summaryZh":"藉父母管教孩子後暗自心疼的畫面，描繪天父本身即為兒女求情，再加上同受苦難的大祭司基督在寶座前代求使門徒不失信心。","highlightQuoteEn":"You have an Advocate in your Father himself, and then you have another Advocate whose office it is to plead for you, your blessed Lord Jesus."},{"id":"O11","level":2,"paragraphs":["P24","P25","P26","P27","P28"],"sharedParagraph":false,"role":"子點 II.2","labelZh":"2. 相信神必在地上伸冤，放下自衛而專心順服","labelEn":"2. Leaving Vindication on Earth to God","summaryZh":"以亞比該攔阻大衛、十日後神親自擊打拿八，以及懷特洛克僕人的機智問答，勸勉信徒別為維護名譽急於興訟爭戰，只管順服交託。","highlightQuoteEn":"What a sweet thing it is, then, to believe that you have One to plead for you above, and that the same Lord will vindicate your cause below!"},{"id":"O12","level":1,"paragraphs":["P29"],"sharedParagraph":false,"role":"大綱三","labelZh":"三、先知心裡盼望什麼（第三大段總起）","labelEn":"III. What Was It That the Prophet Expected?","summaryZh":"轉入彌迦書 7:9 最後兩句應許，聚焦信徒面向未來的堅定盼望。","highlightQuoteEn":"Now, lastly, WHAT WAS IT THAT THE PROPHET EXPECTED?"},{"id":"O13","level":2,"paragraphs":["P30","P31","P32"],"sharedParagraph":false,"role":"子點 III.1","labelZh":"1. 盼望神必領他走出黑夜進入光明","labelEn":"1. Expecting God to Bring Us Forth to the Light","summaryZh":"駁斥撒但「黑夜永不結束」的謊言，以久病姊妹見光的喜悅與詩篇 42、63 篇見證神擊傷必醫治，甚至連翅翼之蔭也足夠使人歡呼。","highlightQuoteEn":"If you are baptized in trouble, when you lift your head up again, you shall come out all the fairer and the brighter for the washing"},{"id":"O14","level":2,"paragraphs":["P33"],"sharedParagraph":false,"role":"子點 III.2","labelZh":"2. 盼望得見「神的公義」，而非炫耀自己的清白","labelEn":"2. Beholding His Righteousness, Not Our Own","summaryZh":"點出遭毀謗的彌迦不求世人看清「我的公義」，而是看明神管教中的智慧、良善、真理與信實，以及儲存在基督裡的豐盛公義。","highlightQuoteEn":"One might have half-forgiven him if he had said, after being slandered, “I shall behold my own righteousness; men shall see it too, and they shall honor me the more because, they treated me so unjustly for a time.” Oh, no, it is not so written; but “I shall behold his righteousness.”"},{"id":"O15","level":1,"paragraphs":["P34","P35"],"sharedParagraph":false,"role":"結語與呼召","labelZh":"結語與福音呼召：雪夜無家者的警世對比與速逃耶穌","labelEn":"Conclusion \u0026 Gospel Appeal: No Home in the Storm—Fly to Jesus","summaryZh":"先勉勵信徒活出經文精神，隨即以倫敦雪夜融水滲靴的體感對比永恆無家可歸的靈魂，指明憐憫之門、禱告叩門與信心跨檻，三連呼召罪人今晚逃向耶穌。","highlightQuoteEn":"The door is Mercy; to knock is Prayer, to step across the threshold is Faith."}],"exegesis":{"typeAnalysisZh":"本篇屬於「舊約先知書逐句心理與教義釋經講道」（Textual-Topical Exposition of Micah 7:9）。司布真不採用繁瑣的以色列歷史編年考證，而是依經文語氣切出三個推進層次——感受（Felt）、信念（Believed）、盼望（Expected）。其中第一大段佔全篇正文約一半篇幅（約 51%），細緻處理受苦神學與「刑罰 vs. 管教」的教義邊界；第二、三大段節奏漸趨輕快甘甜，最後以講道當晚的真實天氣情景轉進極具張力的福音呼召。","christCenteredMoveZh":"司布真透過兩條清晰的基督論脈絡將舊約先知書接回十字架福音：（1）在「因我得罪了他」的釋義中（[P16]），嚴格宣告基督作為替代者（Substitute）已一次永遠替信徒受罰、清償了神公義的每一分債務，因此信徒所承擔的不再是審判官的定罪，而是天父家庭內的管教；（2）在「為我辯護／得見他的公義」處（[P21]–[P23]、[P33]），將先知所仰望的辯護者指向在天上寶座前同受苦難、晝夜代求的中保主耶穌，並將最終所見的「他的公義」定位於儲存在基督耶穌裡豐盛的救贖公義，最終在 [P35] 直接呼召罪人趁恩典之門尚開時逃向耶穌。","strengths":[{"titleZh":"精準區分「律法刑罰」與「天父管教」，兼拒律法主義與放縱主義","detailZh":"在 [P16] 以「法庭審判官 vs. 慈父家庭管教」的雙重治理架構穩固因信稱義的根基（基督已代償全部罰債），同時在 [P17] 嚴詞駁斥反律法主義「信徒犯罪不會受管教」的錯謬，忠實平衡希伯來書 12:6 與阿摩司書 3:2，對現代教牧輔導極具示範意義。","paragraphs":["P16","P17"]},{"titleZh":"否定「基督徒斯多亞主義」，賦予受苦者真實流淚的牧養自由","detailZh":"在 [P13] 與 [P18]，司布真緊扣彼前 1:6 的「暫時憂愁」與約翰福音 11:35「耶穌哭了」，明確反對把神經練成鋼鐵般的偽堅強，將「感到痛與願意流淚」重新定義為在神手下保持屬靈敏銳的美德。","paragraphs":["P13","P18"]},{"titleZh":"從「證明自己清白」昇華為「仰望神的公義」","detailZh":"面對遭人毀謗的處境（[P24]–[P25]、[P33]），司布真點破人心本能想見「自己的公義」得平反，卻緊扣經文人稱指出先知所望的是「他的公義」，從根本上拔除受冤者急於自衛與苦毒報復的網羅。","paragraphs":["P24","P25","P33"]}],"cautions":[{"titleZh":"謹慎處理「苦難、貧窮與個人罪行」的因果連結","detailZh":"司布真在 [P17] 直言「悲傷最深處通常藏著罪」、並說曾見信徒變窮而暗自慶幸那是神恩典的管教，也在 [P14] 以求神止息霍亂瘟疫批評當時科學思潮。現代講台應配合約伯記全卷與約翰福音 9:3，謹慎區別「犯罪招致的管教」與「非因特定罪行臨到的苦難」，避免讓重症或貧困會友承受錯誤定罪。","paragraphs":["P14","P17"]},{"titleZh":"19 世紀社會階級、歷史典故與醫療／政治比喻不宜直接照搬","detailZh":"如 [P17] 拿「國王顧問的叛國罪」、當街看見小孩砸窗只管教自家兒子作比喻，以及 [P15] 的「北極航海家星空」與盧瑟福「樺木酒（birch-wine）」、[P18] 薦讀布魯克斯古著、還有 [P14] 對維多利亞時代「自然律哲學」的批判，上現代講台皆須轉譯為當代聽眾熟悉的護理觀與生活例證。","paragraphs":["P14","P15","P17","P18"]},{"titleZh":"留心原文刊印底稿中的文字誤植與修辭類比邊界","detailZh":"1911 年刊印文本多處保留排印或聽寫小誤（如 [P06] dock 實為 flock、[P13] answer my good design 疑為 any good design、[P16] loyal 疑為 legal、[P18] indication 實為 indignation、[P25] put on the self 疑為 put on the shelf、[P30] dawn 實為 down、[P35] diving heart 實為 divine heart），另 [P15] 將出埃及帶出金銀器皿類比苦難收穫屬偏重靈意聯想，備講與朗讀時宜先行校訂並守住字義釋經界線。","paragraphs":["P06","P13","P15","P16","P18","P25","P30","P35"]}]},"illustrations":[{"categoryZh":"日常比喻","titleZh":"挨打的小狗只會咬棍子，看不見持棍的手","paragraph":"P14","entryAndDevelopmentZh":"司布真先指出信徒遭毀謗時總將怒氣傾倒在「第二因（製造麻煩的人）」身上，隨即用打小狗只咬木棍卻不認識人的畫面，揭露信徒在苦難中只盯著施害者而看不見神主權的手的盲點。","pivotQuoteEn":"Oh, that we would but look up, and see that there is a hand, an unseen hand, that wields the agencies of providence, and realize that not a stroke comes upon the Christian but is given by his heavenly Father’s will.","pivotQuoteZh":"真希望我們能抬起頭來，看見背後那隻調度萬事的看不見之手，明白臨到基督徒身上的每一記鞭打都出於天父旨意。"},{"categoryZh":"自然觀察","titleZh":"北極寒冬長夜才映照出最耀眼的星辰","paragraph":"P15","entryAndDevelopmentZh":"先用「患難的鏟子翻開信仰草皮」與盧瑟福「樺木酒最苦卻最好」鋪墊苦難煉淨的價值，接著引入當時北極探險家見聞：唯有寒霜與極夜奪去白晝日光，天上的星斗才顯得格外璀璨。","pivotQuoteEn":"We then see the sparkling of the grace of God as a contrast to the evil which we discover in our own hearts.","pivotQuoteZh":"就在患難的寒冬裡，我們會看見神的恩典閃閃發光，與自己心裡發現的邪惡形成強烈對比。"},{"categoryZh":"生活場景","titleZh":"路過街童打破窗戶，父親只出手管教自己的兒子","paragraph":"P17","entryAndDevelopmentZh":"為使會眾秒懂阿摩司書 3:2「只認識你們，因此必懲罰你們」，司布真設想今晚街上男孩集體砸窗，路人可以不管別家孩子，但一旦看見自己兒子在內必定立刻管教，藉此對比神對罪人暫時容忍卻必管教選民。","pivotQuoteEn":"If you be a Christian, God will watch you more narrowly than others.","pivotQuoteZh":"只要你是基督徒，神看顧與察驗你就會比世人更加仔細。"},{"categoryZh":"聖經敘事","titleZh":"亞比該攔下怒氣騰騰的大衛，十日後神親自擊打拿八","paragraph":"P24","entryAndDevelopmentZh":"論及遭毀謗是否該立刻起身反擊時，司布真重述撒母耳記上 25 章大衛領兵發誓屠戮拿八家的緊繃時刻，藉聰明婦人亞比該下跪勸停與十日後神親自審判的結局，顯明交託給神比自己動刀更穩妥。","pivotQuoteEn":"Why, oh why, should we be in such a great hurry to fight our own battles?","pivotQuoteZh":"既然主會替我們爭戰伸冤，我們又何必那麼急著親自上場替自己打仗呢？"},{"categoryZh":"歷史軼事","titleZh":"懷特洛克先生與僕人約翰：「你死後英格蘭照樣轉得很好」","paragraph":"P25","entryAndDevelopmentZh":"針對信徒過度緊抓局勢與名聲的焦慮，司布真引用清教徒政治家懷特洛克為國勢憂慮時僕人的兩問兩答，輕巧戳破人把自己看得過大的自負，順勢轉入自己年歲漸長對交託功課的體悟。","pivotQuoteEn":"The fact is, the longer I live, the more I feel that the very things which I fret about are the things that go wrong; but the other matters that I can just put on the self, and leave with God, always go right.","pivotQuoteZh":"我活得越久越體會：越是自己抓著焦急的事越容易出亂子，反倒放下來安心交給神的事總是穩妥成就。"},{"categoryZh":"當代現場意象","titleZh":"倫敦冬夜融雪滲進靴子，門外流浪者望著明亮溫暖的窗戶","paragraph":"P35","entryAndDevelopmentZh":"講道收尾徹底取材於聚會當晚的天候：雪水滲鞋凍入骨髓，對比會眾散會後能拉窗簾圍火爐取暖；司布真從「無家可歸者在雪夜徘徊」的情感共鳴，驟然推進至末日審判靈魂在永恆門外被拒的震撼畫面。","pivotQuoteEn":"There is a home for thee if thou hast grace to knock at this door. The door is Mercy; to knock is Prayer, to step across the threshold is Faith.","pivotQuoteZh":"只要你蒙恩前來叩這扇門，裡面就有一個為你預備的家；這扇門叫憐憫，敲門是禱告，跨過門檻就是信心。"}],"audienceEngagement":[{"techniqueZh":"群體痛點直擊","paragraph":"P10","quoteEn":"Alas! there are some who will always be contented enough if their own house shall flourish, though God’s house should be utterly ruined.","analysisZh":"藉先知彌迦為教會荒涼哀慟作為鏡子，毫不留情地刺破聽眾「只要自家安穩興旺、教會衰敗也無所謂」的屬靈冷感，喚醒群體責任感。"},{"techniqueZh":"破除迷思與牧者同理","paragraph":"P13","quoteEn":"Do not ask, dear friends, that your nerves may become steel and your sinews of iron. This would be no excellence; it is rather an excellence to be sensitive under the hand of God.","analysisZh":"先溫柔制止會眾在痛苦中強求「心如鋼鐵」的錯誤期待，再用救主哭泣的榜樣肯定受苦時保持真實痛感與哀哭的屬靈價值。"},{"techniqueZh":"生活共鳴與情感反問","paragraph":"P21","quoteEn":"Have you never felt your own heart plead for your child when you have said to him, “Now you are under my displeasement; go away, I shall not want to see, you again; go to your bed-chamber, and stop there”?","analysisZh":"精準重現為人父母管教孩子時的嚴厲台詞，隨即反問當聽見孩子在房內抽泣時父母心裡早已先替孩子求情，令會眾瞬間體會天父本身就是我們的中保。"},{"techniqueZh":"模擬會眾反應的戲劇對話","paragraph":"P25","quoteEn":"“Oh!” says one, “I will have this wrong righted; my character is too precious to be lost in that way.” “Yes,” says another “, I will see the thing through; I will have the law of such-and-such people.”","analysisZh":"直接用兩段現場口語配音演出信徒被講重話時氣急敗壞喊告喊冤的模樣，讓聽眾在共鳴中看穿自我防衛的荒謬，順暢接上「退一步安靜交給神」。"},{"techniqueZh":"現場體感召喚與三疊呼召","paragraph":"P35","quoteEn":"Fly to Jesus! Fly to Jesus! Fly to Jesus now! May his spirit draw you this night! Amen.","analysisZh":"從聚會當晚雪地濕冷的切身觸感步步迫近到永恆失喪的恐懼，最終連續三次短促發出「逃向耶穌」呼召並落點於「今夜」，製造無可迴避的福音張力。"}],"reflectionQuestions":[{"focusZh":"苦難神學的牧養平衡","questionZh":"司布真在本篇強烈連結管教與個人的罪（如 [P17]「悲傷根部常藏著罪」），甚至以信徒變窮顯出管教為慰。若在現代教會牧養罹患重病、經歷憂鬱或突遭裁員的肢體，你會如何保留「在苦難中誠實省察」的益處，同時防止會友落入「一切受苦都是因我犯某件錯」的律法主義自責？"},{"focusZh":"結構比重與講道時間濃縮","questionZh":"本篇第一大點（感受）佔了約五成篇幅，包含多段 19 世紀反律法主義與自然律論戰。若改編為一堂 25 至 30 分鐘的現代主日信息，你會如何精簡 [P13]–[P18] 的篇幅，確保第二點「天上中保基督」與第三點「盼望光明與神的公義」獲得更均衡的開展？"},{"focusZh":"處境化例證與天候意象改編","questionZh":"結尾 [P35] 以倫敦融雪浸透靴子對比暖爐家園，非常仰賴當晚物理體感。面對沒有下雪的本地會眾，或身處社群毀謗、職場孤立與房貸焦慮的現代聽眾，你會替換哪一個日常場景來重現「無神可歸的靈魂之寒」與「憐憫、禱告、信心之門」？"}],"antiArchaism":[{"paragraph":"P06","archaicEn":"in the footsteps of the dock","modernEn":"in the footsteps of the flock","action":"replace","actionLabelZh":"必須替換","noteZh":"原文底稿明顯將 flock（羊群，典出雅歌 1:8）誤印為 dock（碼頭／船塢）。上講台朗讀前必須訂正為 flock，避免語意完全走偏。"},{"paragraph":"P08","archaicEn":"made to smart under the rod","modernEn":"made to feel the sting of God\u0027s discipline","action":"adapt","actionLabelZh":"可保留修辭感","noteZh":"古典英語中動詞 smart 意為「刺痛、疼痛」（本篇 P08, P13, P17, P18 反覆出現），但現代口語聽到 smart 常先想到「聰明」，講台宜改作 feel the sting / feel the pain。"},{"paragraph":"P13","archaicEn":"the apostle saith, “If need be, ye are in heaviness through manifold temptations.”","modernEn":"as the apostle Peter writes, “If necessary, you are grieved by various trials.”","action":"replace","actionLabelZh":"必須替換","noteZh":"包含 KJV 動詞字尾 saith、古複數代名詞 ye，且 17 世紀用語 heaviness（憂愁）與 temptations（彼前 1:6 在此指「試煉」而非誘惑）在現代極易產生神學誤解。"},{"paragraph":"P13","archaicEn":"excepting by the blueness, of the wound","modernEn":"apart from the painful bruising that leads to healing","action":"replace","actionLabelZh":"必須替換","noteZh":"出自 KJV 箴言 20:30（The blueness of a wound），現代英文不再以 blueness 指療傷鞭痕與瘀青，且底稿多了一處誤置逗號，上講台應改以白話表達。"},{"paragraph":"P16","archaicEn":"a loyal and vindictive infliction","modernEn":"a legal, punitive penalty","action":"replace","actionLabelZh":"必須替換","noteZh":"從下文 legislative punishment 對照可知，底稿 loyal 實為 legal（律法司法性的）之排版誤字；口說時必須修正為 legal penalty，以免會眾聽成「忠誠的懲罰」。"},{"paragraph":"P17","archaicEn":"he winks at the sins of many sinners","modernEn":"he temporarily overlooks the sins of many unbelievers","action":"replace","actionLabelZh":"必須替換","noteZh":"借用 KJV 使徒行傳 17:30（God winked at）。現代英語 wink at 帶有曖昧眨眼或共謀的輕佻聯想，在嚴肅講台上不宜如此形容神。"},{"paragraph":"P18","archaicEn":"your bowels yearn with compassion","modernEn":"your heart aches with deep compassion","action":"replace","actionLabelZh":"必須替換","noteZh":"KJV 與清教徒英語常以 bowels（腸腑）指深沉憐憫，但現代英文 bowels 幾近專指腸道器官，講台使用會造成尷尬分心，務必換為 heart。"},{"paragraph":"P25","archaicEn":"I will have the law of such-and-such people","modernEn":"I am going to take legal action against those people","action":"read-only","actionLabelZh":"僅供閱讀理解","noteZh":"19 世紀英式慣用語「have the law of someone」意即「把某人告上法庭、追究到底」。閱讀理解需識得其義，現代口語改說 sue them 或 take legal action 更清楚。"},{"paragraph":"P32","archaicEn":"Aforetime, he has succored me","modernEn":"In the past, he has come to my rescue","action":"replace","actionLabelZh":"必須替換","noteZh":"aforetime（從前）與 succor（救助、援助）皆屬偏古雅書面語，講台口語宜改用 in the past / before 與 helped / rescued me。"},{"paragraph":"P35","archaicEn":"Trust the Lord Jesus, and thou needest not fear, though all thy life long thou should be tried.","modernEn":"Trust the Lord Jesus, and you do not need to be afraid, even if you face trials your whole life long.","action":"replace","actionLabelZh":"必須替換","noteZh":"結尾福音呼召密集出現 thou / thee / thy / needest 等早期近代英語，現代講台直接對會眾說話應全面改為 you / your。"}],"sentencePatterns":[{"functionZh":"破題拆解迷思","paragraph":"P04","originalEn":"**Those who expect to** find the road to heaven smooth and unobstructed **will discover little in** the experience of the ancient saints **to support the expectation**.","templateEn":"Those who expect to [false assumption] will discover little in [Scripture/experience] to support that expectation.","modernExampleEn":"Those who expect the Christian life to be free of pain and conflict will find very little in the Bible to support that illusion.","modernExampleZh":"那些以為基督徒人生應該毫無痛苦與衝突的人，在聖經裡幾乎找不到任何根據來支持這種幻想。","tipZh":"在「will discover little」前輕輕放慢並停頓半拍，語氣沉穩溫和地推翻聽眾對信仰的浪漫幻想。"},{"functionZh":"對比轉正（破假立真）","paragraph":"P13","originalEn":"**To** play the Stoic under trouble **is a very different thing from** playing the Christian; **in fact, it is the very opposite of it**.","templateEn":"To [counterfeit posture] is a very different thing from [true Christian posture]; in fact, it is the very opposite of it.","modernExampleEn":"Putting on a fake smile in grief is a very different thing from trusting God; in fact, it is the very opposite of honest faith.","modernExampleZh":"在悲傷中強顏歡笑，跟真正信靠神是兩回事；老實說，那正好跟真誠的信心背道而馳。","tipZh":"先平鋪兩種「扮演／活出」，在分號處停住，再用稍低而堅定的聲線送出「in fact, it is the very opposite of it」。"},{"functionZh":"教義邊界澄清（不是 X，乃是 Y）","paragraph":"P16","originalEn":"**again, I say, not with** a legislative punishment for sin, **but with** a father’s chastisement for our offences.","templateEn":"Again, I say, not [condemning misconception X], but [grace-filled truth Y].","modernExampleEn":"Let me say this again: God disciplines us not as an angry judge handing down a sentence, but as a loving Father training his own child.","modernExampleZh":"容我再說一次：神管教我們，不是像發怒的法官宣判刑罰，而是像慈愛的父親訓練自己的兒女。","tipZh":"重音同時落在 not 後方的核心名詞與 but 後方的對應名詞上，幫助會眾在一次聆聽中穩固抓住福音區別。"},{"functionZh":"敘事後的牧養反問","paragraph":"P24","originalEn":"**Why, oh why, should we be in such a great hurry to** fight our own battles?","templateEn":"Why, oh why, should we be in such a great hurry to [anxious self-reliance]?","modernExampleEn":"Why are we always in such a rush to defend our own reputation when God has promised to guard our name?","modernExampleZh":"既然神已經應許要護衛我們的名聲，我們又何必總是那麼急著親自跳出來自衛呢？","tipZh":"講完聖經或生活例證後，以帶有惋惜與溫柔勸勉的語調發出這句問句，切忌用斥責的尖銳語氣。"},{"functionZh":"大點收束讚嘆","paragraph":"P28","originalEn":"**What a sweet thing it is, then, to believe that** you have One to plead for you above, **and that** the same Lord will vindicate your cause below!","templateEn":"What a gift it is, then, to know that [heavenly truth], and that the same Lord will [earthly faithfulness]!","modernExampleEn":"What a comfort it is, then, to know that Jesus speaks for you in heaven, and that the same Lord is actively guarding your life on earth!","modernExampleZh":"那麼，知道耶穌在天上為你代求，而且同一位主也正在地上主動看顧你的人生，這是何等的安慰啊！","tipZh":"於大段落收尾時將分析語氣轉為敬拜與讚嘆，「above」與「below」形成空間張力，適合作為過渡到下一大點的緩衝。"},{"functionZh":"三疊不定詞層遞結語","paragraph":"P33","originalEn":"**To see** the righteousness of God in having tried us, **to discern clearly** his wisdom, his goodness, his truth, his faithfulness in having afflicted us, **and more and more to see** how suited to our case is the fullness of righteousness which is treasured up in Christ Jesus, **this is** the divine result from all our troubles.","templateEn":"To [insight 1], to [insight 2], and more and more to [Christ-centered apex], this is the fruit of [suffering/journey].","modernExampleEn":"To trust God\u0027s wisdom in our trials, to trace his faithfulness through dark seasons, and more and more to rest in the righteousness of Christ—this is the lasting fruit of suffering.","modernExampleZh":"在試煉中信任神的智慧，在黑暗季節裡認出他的信實，並越來越深地安息在基督的公義裡——這正是苦難結出的長存果子。","tipZh":"三個不定詞片語節奏逐漸上揚，在「this is」之前刻意停頓整整一秒，讓全句重量穩穩落在基督的公義上。"}],"vocabulary":[{"termEn":"indignation","termZh":"義憤／惱怒","ipaOrStress":"in-dig-NA-tion (/ˌɪndɪɡˈneɪʃən/)","paragraphs":["P03","P11","P14","P18","P19","P21"],"collocations":["bear the indignation","righteous indignation","vent our indignation"],"plainEnglishDef":"Deep, righteous anger against sin and wrong—not an uncontrolled temper, but God\u0027s holy displeasure.","usageNoteZh":"本篇既用於神的義憤（彌 7:9），也用於人在 P14 對麻煩製造者發怒。講台應區分神的聖潔憤怒與人的血氣暴怒。"},{"termEn":"chastisement","termZh":"天父的管教","ipaOrStress":"CHAS-tise-ment (/ˈtʃæstɪzmənt/)","paragraphs":["P08","P16","P17"],"collocations":["fatherly chastisement","endure chastisement","chastening rod"],"plainEnglishDef":"Loving correction from a parent meant to train, heal, and guide a child back to the right path.","usageNoteZh":"留意重音在第一音節 CHAS-tise-ment。向現代會眾解釋時可常搭配 loving discipline，與法律的 punishment 劃清界線。"},{"termEn":"providence","termZh":"神聖護理／神調度萬事","ipaOrStress":"PROV-i-dence (/ˈprɒvɪdəns/)","paragraphs":["P14"],"collocations":["agencies of providence","divine providence","trust God\u0027s providence"],"plainEnglishDef":"God\u0027s wise, unseen care and sovereign direction over every detail of life to bring about his good purpose.","usageNoteZh":"現代非信徒未必理解神學名詞 providence，上講台可即席用 God\u0027s unseen guiding hand 同位說明。"},{"termEn":"antinomian","termZh":"反律法主義者","ipaOrStress":"an-ti-NO-mi-an (/ˌæntiˈnoʊmiən/)","paragraphs":["P17"],"collocations":["antinomian error","antinomian attitude","grace without obedience"],"plainEnglishDef":"Someone who wrongly thinks that because salvation is by grace, God\u0027s moral standards no longer matter and believers are never disciplined for sin.","usageNoteZh":"源自希臘文 anti-（反對）+ nomos（律法）。講到 P17 時不要只丟出專有名詞，宜白話詮釋為「誤以為蒙恩就能免於管教或隨意犯罪的人」。"},{"termEn":"substitute","termZh":"替代者／代贖者","ipaOrStress":"SUB-sti-tute (/ˈsʌbstɪtjuːt/)","paragraphs":["P16"],"collocations":["Christ our Substitute","punished in their stead","substitutionary atonement"],"plainEnglishDef":"Someone who steps in to take another person\u0027s place and pay the full debt or penalty they owed.","usageNoteZh":"P16 刑罰代償論的核心用詞。配合 in their stead（代替他們）與 paid to the utmost farthing 宣講，語氣宜清晰果斷。"},{"termEn":"vindicate","termZh":"伸冤／證明清白","ipaOrStress":"VIN-di-cate (/ˈvɪndɪkeɪt/)","paragraphs":["P28"],"collocations":["vindicate your cause","wait for God\u0027s vindication","clear someone\u0027s name"],"plainEnglishDef":"To clear someone from unfair blame or slander and publicly show what is right.","usageNoteZh":"對應彌迦書 7:9 的 execute judgment for me。現代講台可輔以 clear your name 或 defend your cause 讓聽眾一目瞭然。"},{"termEn":"advocate","termZh":"中保／辯護者","ipaOrStress":"AD-vo-cate (/ˈædvəkət/)","paragraphs":["P21","P23"],"collocations":["Advocate above","Advocate with the Father","plead our cause"],"plainEnglishDef":"A loyal defender who stands beside you before a judge and speaks up on your behalf.","usageNoteZh":"注意詞性發音：作名詞「中保／辯護律師」時尾音輕讀 /-kət/，作動詞「提倡」才讀 /-keɪt/。P21 將天父與耶穌並列為信徒雙重 Advocate。"},{"termEn":"intercessor","termZh":"代求者","ipaOrStress":"in-ter-CES-sor (/ˌɪntərˈsɛsər/)","paragraphs":["P23"],"collocations":["faithful intercessor","our great Intercessor","intercede before the throne"],"plainEnglishDef":"One who steps between God and needy people to pray earnestly for them so their faith will not fail.","usageNoteZh":"與 advocate 相輔相成：advocate 偏重替我們辯護站台，intercessor 則強調主耶穌在寶座前晝夜為受試探門徒祈禱（路 22:32）。"},{"termEn":"sanctify","termZh":"使之成聖／轉為屬靈益處","ipaOrStress":"SANC-ti-fy (/ˈsæŋktɪfaɪ/)","paragraphs":["P18"],"collocations":["sanctify the rod","sanctified affliction","purify through trials"],"plainEnglishDef":"To make something holy, or for God to turn a painful trial into an instrument that purifies and matures our character.","usageNoteZh":"注意 P18 的清教徒禱詞「sanctify the rod to me」：不是求神挪開管教，而是求神讓這根管教之杖在自己身上結出聖潔果效。"},{"termEn":"circumspection","termZh":"謹慎小心／警醒留心","ipaOrStress":"cir-cum-SPEC-tion (/ˌsɜːrkəmˈspɛkʃən/)","paragraphs":["P17"],"collocations":["walk with circumspection","godly circumspection","watchful care"],"plainEnglishDef":"Careful, wide-awake attention to how we live and make choices, looking around so we do not slip into sin.","usageNoteZh":"字源為「向四周看（circum + specere）」。講台可用 carefulness 或 watchful integrity 幫助會眾抓住「領受恩約特權更當謹慎行事」的重點。"}],"scriptureIndex":[{"refZh":"彌迦書 7:9","refEn":"Micah 7:9","kind":"明引","paragraphs":["P03","P11","P15","P18","P19","P21","P30","P33"],"rcuvZh":"我要承受耶和華的惱怒，直到他為我辯護，為我伸冤，因我得罪了他；他要領我進入光明，我必得見他的公義。","spurgeonExcerptEn":"I will bear the indignation of the LORD, because I have sinned against him, until he plead my cause, and execute judgment for me he will bring me forth to the light and I shall behold his righteousness.","noteZh":"全篇主題經文；P11 將其拆為三大講綱，後續多段反覆分段徵引（註：P18 首處將 indignation 誤印為 indication）。"},{"refZh":"古柏《致法國一位受苦的基督新教女士》","refEn":"William Cowper, \"To an Afflicted Protestant Lady in France\"","kind":"詩歌","paragraphs":["P04","P05"],"rcuvZh":"","spurgeonExcerptEn":"The path of sorrow, and that path alone, Leads to the land where sorrow is unknown.","noteZh":"P04 具名引出英國詩人古柏（William Cowper），P05 引用其詩作開頭兩行點出苦難通往天家的真理。"},{"refZh":"雅歌 1:8","refEn":"Song of Solomon 1:8","kind":"暗引","paragraphs":["P06"],"rcuvZh":"〔他〕你這女子中最美麗的，你若不知道，只管跟隨羊群的腳蹤行，在牧人的帳棚邊，牧放你的小山羊。","spurgeonExcerptEn":"I am in the footsteps of the dock","noteZh":"P06 化用「跟隨羊群的腳蹤（footsteps of the flock）」，1911 年英文底稿誤將 flock 印作 dock。"},{"refZh":"約翰‧塞尼克聖詩《Jesus, My All, to Heaven Is Gone》","refEn":"John Cennick, \"Jesus, My All, to Heaven Is Gone\"","kind":"詩歌","paragraphs":["P07"],"rcuvZh":"","spurgeonExcerptEn":"The way the holy prophets went, The road that leads from banishment.","noteZh":"P07 未具名引用，出自約翰‧塞尼克（John Cennick, 1743）聖詩第二節。"},{"refZh":"希伯來書 12:6–8","refEn":"Hebrews 12:6–8","kind":"暗引","paragraphs":["P08","P16"],"rcuvZh":"因為主所愛的，他必管教，又鞭打他所接納的每一個孩子。」 為了受管教，你們要忍受。神待你們如同待兒女。哪有兒女不被父親管教的呢？ 管教原是眾兒女共同所領受的；你們若不受管教，就是私生子，不是兒女了。","spurgeonExcerptEn":"Did I meet with no chastisement, I might fear that I was not a child of God","noteZh":"P08 緊扣「不受管教就是私生子」自我省察；P16 亦直引 12:6「主所愛的，他必管教」。"},{"refZh":"羅馬書 8:15","refEn":"Romans 8:15","kind":"暗引","paragraphs":["P08"],"rcuvZh":"你們所領受的不是奴僕的靈，仍舊害怕；所領受的是兒子名分的靈，因此我們呼叫：「阿爸，父！」","spurgeonExcerptEn":"if I feel the Spirit of adoption within, that my Father has not forgotten me.","noteZh":"P08 借用 KJV 羅馬書 8:15「Spirit of adoption（兒子名分的靈）」，作為受管教時確信天父未遺忘的憑據。"},{"refZh":"詩篇 34:19","refEn":"Psalm 34:19","kind":"暗引","paragraphs":["P09"],"rcuvZh":"義人多有苦難，但耶和華救他脫離這一切，","spurgeonExcerptEn":"the Lord hath delivered them out of it all.","noteZh":"P09 末句直接化用詩篇 34:19 應許，總結聖徒必蒙主救拔脫離一切試煉。"},{"refZh":"彌迦書 7:4","refEn":"Micah 7:4","kind":"明引","paragraphs":["P10"],"rcuvZh":"他們當中最好的，不過像蒺藜；最正直的，不過如荊棘籬笆。你守候的日子，懲罰已經來到，他們必擾亂不安。","spurgeonExcerptEn":"“The best of them,” he said, “is as a brier: the most upright is sharper than a thorn hedge.”","noteZh":"P10 引述同章前文，交代彌迦身處敗壞世代而心生憂痛的背景。"},{"refZh":"詩篇 120:5","refEn":"Psalm 120:5","kind":"明引","paragraphs":["P10"],"rcuvZh":"禍哉！我寄居在米設，住在基達帳棚之中。","spurgeonExcerptEn":"Woe is me, that I sojourn Mesech, that I dwell in the tents of Kedar!","noteZh":"P10 以大衛寄居米設、基達的呼喊，映照彌迦與惡人同處的悲傷（英文底稿漏印 sojourn 後的 in）。"},{"refZh":"彼得後書 2:7–8","refEn":"2 Peter 2:7–8","kind":"暗引","paragraphs":["P10"],"rcuvZh":"只搭救了那常為惡人的淫蕩憂傷的義人羅得— 因為那義人住在他們當中，他正義的心因天天看見和聽見他們不法的事而傷痛；","spurgeonExcerptEn":"Ill company vexed his soul as the Sodomites vexed the soul of the righteous Lot","noteZh":"P10 以義人羅得在所多瑪天天傷痛類比彌迦在敗壞鄰舍中所受的靈魂折磨。"},{"refZh":"彌迦書 7:8, 10","refEn":"Micah 7:8, 10","kind":"明引","paragraphs":["P10"],"rcuvZh":"我的仇敵啊，不要向我誇耀。我雖跌倒，仍要起來；雖坐在黑暗裏，耶和華卻作我的光。 那時我的仇敵看見這事就羞愧，他曾對我說：「耶和華－你的神在哪裏？」我必親眼見他遭報，現在，他必被踐踏，如同街上的泥土。","spurgeonExcerptEn":"He speaks of “her that is mine enemy.”","noteZh":"P10 引用同章第 8、10 節語詞，推斷彌迦同時正承受針對個人的毀謗與逼迫。"},{"refZh":"創世記 3:1, 4–5","refEn":"Genesis 3:1, 4–5","kind":"暗引","paragraphs":["P10"],"rcuvZh":"耶和華神所造的，惟有蛇比田野一切的走獸更狡猾。蛇對女人說：「神豈是真說，你們不可吃園中任何樹上所出的嗎？」 蛇對女人說：「你們不一定死； 因為神知道，你們吃的日子眼睛就開了，你們就像神一樣知道善惡。」","spurgeonExcerptEn":"God was slandered in paradise; why should we expect to escape being slandered in the midst of this world of sinners?","noteZh":"P10 暗指伊甸園古蛇扭曲神心意的毀謗，以此安慰同樣遭人惡意抹黑的聖徒。"},{"refZh":"詩篇 23:4","refEn":"Psalm 23:4","kind":"暗引","paragraphs":["P12"],"rcuvZh":"我雖然行過死蔭的幽谷，也不怕遭害，因為你與我同在；你的杖、你的竿，都安慰我。","spurgeonExcerptEn":"passing through the valley of death-shade.","noteZh":"P12 化用「死蔭的幽谷」帶出第一大段，使聽眾與先知彌迦產生同行者共鳴。"},{"refZh":"彼得前書 1:6","refEn":"1 Peter 1:6","kind":"明引","paragraphs":["P13"],"rcuvZh":"雖然你們必須在百般試煉中暫時憂愁，你們要為此喜樂，","spurgeonExcerptEn":"If need be, ye are in heaviness through manifold temptations.","noteZh":"P13 直接引用本節，論證神「必須」的不只是試煉本身，也包括隨之而來的內心憂愁。"},{"refZh":"約翰福音 11:35","refEn":"John 11:35","kind":"明引","paragraphs":["P13"],"rcuvZh":"耶穌哭了。","spurgeonExcerptEn":"Our great Saviour did not stand at the grave of Lazarus, and say coldly, “It is well,” without any show of emotion; but “Jesus wept;”","noteZh":"P13 引用主在拉撒路墳前哭泣，反駁苦難中壓抑情感的斯多亞式態度。"},{"refZh":"箴言 20:30","refEn":"Proverbs 20:30","kind":"暗引","paragraphs":["P13"],"rcuvZh":"鞭傷除淨邪惡，責打可潔淨人心深處。","spurgeonExcerptEn":"I see not how, excepting by the blueness, of the wound, the hurt can be made better.","noteZh":"P13 化用 KJV 箴言 20:30（The blueness of a wound cleanseth away evil），說明管教的刺痛正是醫治起點。"},{"refZh":"詩篇 130:1","refEn":"Psalm 130:1","kind":"暗引","paragraphs":["P13"],"rcuvZh":"上行之詩。耶和華啊，我從深處求告你！","spurgeonExcerptEn":"and out of the depths to cry out, as others have done, Unto the Most High.","noteZh":"P13 尾聲化用「從深處向至高者呼求」，示範謙卑降服下的禱告。"},{"refZh":"哈巴谷書 3:11","refEn":"Habakkuk 3:11","kind":"暗引","paragraphs":["P14"],"rcuvZh":"因你的箭射出光芒，你的槍閃出光耀，日月都停在原處。","spurgeonExcerptEn":"they believed that thunder was the voice of God, and lightning was the glittering of his spear.","noteZh":"P14 借用 KJV 哈巴谷書 3:11「glittering of thy spear」意象，對比古代敬畏神與現代只論自然成因的差距。"},{"refZh":"出埃及記 12:35–36","refEn":"Exodus 12:35–36","kind":"暗引","paragraphs":["P15"],"rcuvZh":"以色列人照摩西的話去做，向埃及人索取金器、銀器和衣裳。 耶和華使埃及人看得起他的百姓，埃及人就給了他們所要的。他們就掠奪了埃及人。","spurgeonExcerptEn":"There is no more enriching place in the world to go to than to the Egypt of bondage, for ye shall come up out of it with jewels of silver and of gold.","noteZh":"P15 以色列人帶出埃及金銀器皿的歷史事件作為靈意比喻，勉勵受試煉者必滿載恩典而出。"},{"refZh":"馬太福音 5:26","refEn":"Matthew 5:26","kind":"暗引","paragraphs":["P16"],"rcuvZh":"我實在告訴你，就是有一個大文錢還沒有還清，你也絕不能從那裏出來。」","spurgeonExcerptEn":"for all their debts were paid by Christ, to the utmost farthing.","noteZh":"P16 化用 KJV「uttermost farthing」片語，強調基督已替信徒徹底還清律法公義的債。"},{"refZh":"詩篇 119:67","refEn":"Psalm 119:67","kind":"明引","paragraphs":["P17"],"rcuvZh":"我未受苦以先曾經迷失，現在卻遵守你的話。","spurgeonExcerptEn":"“Before I was afflicted, I went astray; but now have I kept thy Word,” says David","noteZh":"P17 明引（講稿歸於大衛所言），印證管教之杖是聖約裡最寶貴的祝福之一。"},{"refZh":"雅歌 1:2","refEn":"Song of Solomon 1:2","kind":"暗引","paragraphs":["P17"],"rcuvZh":"〔她〕願他用口與我親吻。你的愛情比酒更美，","spurgeonExcerptEn":"when he kisses them with the kisses of his mouth.","noteZh":"P17 將「用口親吻」的甜蜜恩愛與「管教之手」並列，表示聖徒對兩者同心獻上感謝。"},{"refZh":"阿摩司書 3:2","refEn":"Amos 3:2","kind":"明引","paragraphs":["P17"],"rcuvZh":"「在地上萬族中，我只認識你們；因此，我必懲罰你們一切的罪孽。」","spurgeonExcerptEn":"You only have I known of all the families of the earth: therefore I will punish you for all your iniquities.","noteZh":"P17 明引以駁斥反律法主義，說明神的選民犯罪必受父神管教。"},{"refZh":"使徒行傳 17:30","refEn":"Acts 17:30","kind":"暗引","paragraphs":["P17"],"rcuvZh":"世人蒙昧無知的時候，神並不追究，如今卻吩咐各處的人都要悔改。","spurgeonExcerptEn":"he winks at the sins of many sinners; but if he sees his people transgressing, he will not wink at them.","noteZh":"P17 借用 KJV 使徒行傳 17:30「winked at（暫時不追究）」，說明神在今世對世人暫寬卻不放任兒女越矩。"},{"refZh":"馬太福音 6:24","refEn":"Matthew 6:24","kind":"暗引","paragraphs":["P17"],"rcuvZh":"「一個人不能服侍兩個主；他不是恨這個愛那個，就是重這個輕那個。你們不能又服侍神，又服侍瑪門。」","spurgeonExcerptEn":"You cannot expect God and mammon to agree together.","noteZh":"P17 化用主耶穌對神與瑪門不可兼得的教訓，警誡以不義手法圖利者莫冒稱基督徒。"},{"refZh":"詩篇 25:14","refEn":"Psalm 25:14","kind":"暗引","paragraphs":["P17"],"rcuvZh":"耶和華與敬畏他的人親密，他要將自己的約指示他們。","spurgeonExcerptEn":"if he honours us so much as to tell us the secret of his covenant, he expects us to walk with the greatest possible circumspection.","noteZh":"P17 化用 KJV「secret of the LORD / his covenant」，說明越蒙恩啟示聖約奧秘，越當謹慎行道。"},{"refZh":"約伯記 10:2","refEn":"Job 10:2","kind":"明引","paragraphs":["P17"],"rcuvZh":"我對神說，不要定我有罪，要指示我，你為何與我爭辯？","spurgeonExcerptEn":"Show me wherefore thou contendest with me.","noteZh":"P17 勸勉受苦信徒效法約伯，主動向神禱告查問受苦背後的管教心意。"},{"refZh":"利未記 10:3","refEn":"Leviticus 10:3","kind":"明引","paragraphs":["P18"],"rcuvZh":"於是，摩西對亞倫說：「這就是耶和華所吩咐的，說：『我在那親近我的人中要顯為聖；在全體百姓面前，我要得著榮耀。』」亞倫就默默不言。","spurgeonExcerptEn":"Twas a grand point in Aaron when he “held his peace.”","noteZh":"P18 引用亞倫喪子後「默默不言」，作為降服於神聖潔主權之榜樣。"},{"refZh":"約伯記 40:4","refEn":"Job 40:4","kind":"暗引","paragraphs":["P18"],"rcuvZh":"「看哪，我是卑賤的！我用甚麼回答你呢？我只好用手摀住我的口。","spurgeonExcerptEn":"what can we say, what can we do, but put our hand upon our mouth, and humbly bow before God?","noteZh":"P18 化用約伯「用手摀口」止息抱怨，轉向謙卑俯伏。"},{"refZh":"馬太福音 26:39","refEn":"Matthew 26:39","kind":"明引","paragraphs":["P18"],"rcuvZh":"他就稍往前走，俯伏在地，禱告說：「我父啊，如果可能，求你使這杯離開我。然而，不是照我所願的，而是照你所願的。」","spurgeonExcerptEn":"Not as I will, but as thou wilt.","noteZh":"P18 引用主耶穌在客西馬尼園的順服禱告，見證真正放手交託所帶來的釋放。"},{"refZh":"約翰壹書 2:1","refEn":"1 John 2:1","kind":"暗引","paragraphs":["P21","P23"],"rcuvZh":"我的孩子們哪，我把這些話寫給你們，是要你們不犯罪。若有人犯罪，在父那裏我們有一位中保，就是那義者耶穌基督。","spurgeonExcerptEn":"He believed that he had an Advocate above.","noteZh":"P21 與 P23 以新約「中保（Advocate）」詮釋彌迦書 7:9「為我辯護」，點出天父與耶穌的雙重關護。"},{"refZh":"詩篇 103:13–14","refEn":"Psalm 103:13–14","kind":"明引","paragraphs":["P21"],"rcuvZh":"父親怎樣憐憫他的兒女，耶和華也怎樣憐憫敬畏他的人！ 因為他知道我們的本體，思念我們不過是塵土。","spurgeonExcerptEn":"Like as a father pitieth his children, so the Lord pitieth them that fear him. For he knoweth our frame; he remembereth that we are dust.","noteZh":"P21 先引第 13 節再連引 13–14 節，突顯天父於嚴厲管教背後仍懷柔情憐憫。"},{"refZh":"以賽亞書 63:9","refEn":"Isaiah 63:9","kind":"明引","paragraphs":["P21"],"rcuvZh":"他們在一切苦難當中，他也同受苦難，並且他面前的使者拯救他們。他以慈愛和憐憫救贖他們，在古時的日子時常抱他們，背他們。","spurgeonExcerptEn":"In all your afflictions he is afflicted.","noteZh":"P21 將經文代名詞轉為第二人稱 your，直接向受苦會眾保證主耶穌親身感同身受。"},{"refZh":"理查‧巴克斯特聖詩《Lord, It Belongs Not to My Care》","refEn":"Richard Baxter, \"Lord, It Belongs Not to My Care\"","kind":"詩歌","paragraphs":["P22"],"rcuvZh":"","spurgeonExcerptEn":"He takes you through no darker rooms Than he went through before.","noteZh":"P22 未具名引用，改編自英國清教徒牧師理查‧巴克斯特（Richard Baxter, 1681）聖詩（原句作 Christ leads me，講台改為 He takes you）。"},{"refZh":"路加福音 22:31–32","refEn":"Luke 22:31–32","kind":"暗引","paragraphs":["P23"],"rcuvZh":"主又說：「西門，西門！撒但要得著你們，好篩你們像篩麥子一樣； 但我已經為你祈求，使你不至於失了信心。你回頭以後，要堅固你的弟兄。」","spurgeonExcerptEn":"when you are being sifted like wheat, he is praying that your faith fail not","noteZh":"P23 化用主為彼得代求的應許，印證天上大祭司代求使信徒在篩選中不失信心。"},{"refZh":"撒母耳記上 25:22, 28, 38","refEn":"1 Samuel 25:22, 28, 38","kind":"明引","paragraphs":["P24"],"rcuvZh":"凡屬拿八的男丁，我若留一個到明日早晨，願神重重懲罰大衛！」 求你原諒使女的冒犯。耶和華必為我主建立堅固的家，因為我主為耶和華爭戰，並且你一生的日子查不出有甚麼惡來。 過了十天，耶和華擊打拿八，他就死了。","spurgeonExcerptEn":"My lord fighteth the battles of the Lord.","noteZh":"P24 述及大衛發誓報復拿八、亞比該下跪直引勸阻，以及十日後神親手擊打拿八的敘事。"},{"refZh":"約翰‧牛頓聖詩《Begone, Unbelief》","refEn":"John Newton, \"Begone, Unbelief\"","kind":"詩歌","paragraphs":["P25","P26"],"rcuvZh":"","spurgeonExcerptEn":"‘Tis mine to obey; ‘tis his to provide.","noteZh":"P25 末預告「我們的一首聖詩」，P26 接著引用約翰‧牛頓（John Newton, 《Olney Hymns》1779）聖詩第二節。"},{"refZh":"詩篇 55:22","refEn":"Psalm 55:22","kind":"暗引","paragraphs":["P28"],"rcuvZh":"你要把你的重擔卸給耶和華，他必扶持你，他永不叫義人動搖。","spurgeonExcerptEn":"casting your burden upon the Lord","noteZh":"P28 結語直接借用卸下重擔的應許，總結第二大點對神在天上代求與地上伸冤的信心。"},{"refZh":"詩篇 27:14","refEn":"Psalm 27:14","kind":"明引","paragraphs":["P30"],"rcuvZh":"要等候耶和華，當壯膽，堅固你的心，要等候耶和華！","spurgeonExcerptEn":"Be of good courage, and he shall strengthen thine heart.","noteZh":"P30 引證以鼓勵面對撒但絕望謊言的信徒（KJV 詩 27:14 與 31:24 句式近似，27:14 正作 thine heart）。"},{"refZh":"申命記 32:39","refEn":"Deuteronomy 32:39","kind":"暗引","paragraphs":["P30"],"rcuvZh":"「『如今，看！我，惟有我是神；我以外並無別神。我使人死，我使人活；我擊傷人，也醫治人，沒有人能從我手中救出來。","spurgeonExcerptEn":"that he never did kill without making alive, and never did wound without intending to heal","noteZh":"P30 化用摩西之歌，確信神從不單單擊傷而無意醫治，也不使死而不賜活。"},{"refZh":"蘇格蘭韻文詩篇（1650）詩篇 42:11 / 43:5","refEn":"Scottish Psalter (1650), Psalm 42:11 / 43:5","kind":"詩歌","paragraphs":["P31"],"rcuvZh":"","spurgeonExcerptEn":"For yet I know I shall him praise Who graciously to me, The health is of my countenance, Yea, mine own God is he.","noteZh":"P31 引自《1650 年蘇格蘭韻文詩篇》詩篇 42:11（與 43:5 疊句同）；依規格詩歌之 rcuvZh 留空，對應經文旨意為「應當仰望神，我還要稱謝他，我當面的拯救，我的神」。"},{"refZh":"詩篇 63:7","refEn":"Psalm 63:7","kind":"明引","paragraphs":["P32"],"rcuvZh":"因為你曾幫助了我，我要在你翅膀的蔭下歡呼。","spurgeonExcerptEn":"Because thou hast been my help, therefore in the shadow at thy wing will I rejoice.","noteZh":"P32 明引大衛在曠野中的歡呼（底稿誤印為 at thy wing，KJV 原作 of thy wings）。"},{"refZh":"哥林多前書 1:30","refEn":"1 Corinthians 1:30","kind":"暗引","paragraphs":["P33"],"rcuvZh":"但你們得以在基督耶穌裏是本乎神，他使基督成為我們的智慧，成為公義、聖潔、救贖。","spurgeonExcerptEn":"how suited to our case is the fullness of righteousness which is treasured up in Christ Jesus","noteZh":"P33 將彌迦「得見他的公義」推進至基督自己成為信徒的公義。"},{"refZh":"路加福音 16:26","refEn":"Luke 16:26","kind":"暗引","paragraphs":["P35"],"rcuvZh":"除此之外，在你們和我們之間，有深淵隔開，以致人要從這邊過到你們那邊是不可能的；要從那邊過到這邊也是不可能的。』","spurgeonExcerptEn":"dear ones, whom you loved on earth, divided from you by a great gulf forever?","noteZh":"P35 末日審判警語化用財主與拉撒路比喻中的「深淵（great gulf）」，呼籲趁今夜歸向基督。"},{"refZh":"馬太福音 7:7","refEn":"Matthew 7:7","kind":"暗引","paragraphs":["P35"],"rcuvZh":"「你們祈求，就給你們；尋找，就找到；叩門，就給你們開門。","spurgeonExcerptEn":"There is a home for thee if thou hast grace to knock at this door. The door is Mercy; to knock is Prayer, to step across the threshold is Faith.","noteZh":"P35 化用叩門開門之應許，具象闡明憐憫、禱告與信心的救恩入口。"},{"refZh":"哥林多前書 15:52","refEn":"1 Corinthians 15:52","kind":"暗引","paragraphs":["P35"],"rcuvZh":"就在一剎那，眨眼之間，號筒末次吹響的時候。因號筒要吹響，死人要復活成為不朽壞的，我們也要改變。","spurgeonExcerptEn":"nor fear the dread trump of judgment, nor the last tremendous day.","noteZh":"P35 化用末後審判與末次號筒吹響的意象，宣告唯有信靠耶穌方能免於終末恐懼。"}],"oralDrills":[{"id":"D1","slotZh":"破題立論","titleZh":"神要兒女真實感受管教，而非裝作斯多亞派的冷漠","paragraph":"P13","targetSeconds":65,"originalMarkedEn":"I think God intends that his people should feel the rod. If we had manifold temptations, but were never depressed in spirit by them, I question whether they would answer my good design. The “needs be” is not only for the trial, but for the “heaviness” which results from the trial for you remember that the apostle saith, “If need be, ye are in heaviness through manifold temptations.” There is a “needs be” that the rod should make the child smart. To play the Stoic under trouble is a very different thing from playing the Christian; in fact, it is the very opposite of it. Our great Saviour did not stand at the grave of Lazarus, and say coldly, “It is well,” without any show of emotion; but “Jesus wept;” so we are permitted, nay, expected, to weep when God chastens us.","rhetoricTags":[{"deviceEn":"Exegetical Wordplay (Double \"Needs Be\")","deviceZh":"緊扣經文雙重「必須」","excerptEn":"The “needs be” is not only for the trial, but for the “heaviness” which results from the trial","effectZh":"拆解彼前 1:6「必須在百般試煉中暫時憂愁」，點出神的心意不只在於外在苦境，更在於人心真實感到沉重。"},{"deviceEn":"Antithesis (Stoic vs. Christian)","deviceZh":"斯多亞派與基督徒對比","excerptEn":"To play the Stoic under trouble is a very different thing from playing the Christian; in fact, it is the very opposite of it.","effectZh":"先辨真偽再急轉強斷「正好相反」，打破「信主就不准流淚」的屬靈面具。"},{"deviceEn":"Dramatic Scriptural Contrast (Jesus Wept)","deviceZh":"救主榜樣戲劇反差","excerptEn":"Our great Saviour did not stand at the grave of Lazarus, and say coldly, “It is well,” without any show of emotion; but “Jesus wept;”","effectZh":"假想基督冷冰冰說「沒事了」，隨即砸下兩字經文「耶穌哭了」，賦予受管教者流淚的聖經正當性。"}],"modernPacedEn":"I believe God **intends** for his people to actually **feel** his correction. // If we walked through all kinds of trials / and never once felt weighed **down**, / I doubt those trials would accomplish God’s good **purpose**. // Notice that the apostle Peter says, / “If necessary, you are **grieved** by various trials.” // That means the “necessity” is not just for the **trial** itself, / but also for the **grief** it brings. // God’s discipline is meant to **sting**. // Acting like a cold **Stoic** in pain / is very different from living as a **Christian**; / in fact, it is the **exact opposite**. // Our great Savior did not stand at Lazarus’s tomb / and say coldly, “It’s **fine**,” / showing zero emotion. // No. / **Jesus wept**. // And so we are not only **allowed** to weep when God corrects us; // he actually **expects** us to.","modernPlainEn":"I believe God intends for his people to actually feel his correction. If we walked through all kinds of trials and never once felt weighed down, I doubt those trials would accomplish God’s good purpose. Notice that the apostle Peter says, “If necessary, you are grieved by various trials.” That means the “necessity” is not just for the trial itself, but also for the grief it brings. God’s discipline is meant to sting. Acting like a cold Stoic in pain is very different from living as a Christian; in fact, it is the exact opposite. Our great Savior did not stand at Lazarus’s tomb and say coldly, “It’s fine,” showing zero emotion. No. Jesus wept. And so we are not only allowed to weep when God corrects us; he actually expects us to.","backTranslationCues":[{"zhCue":"神的心意是要他子民真實感受管教，否則試煉達不到美善目的","keywordsEn":["intends for his people","actually feel","weighed down","good purpose"]},{"zhCue":"使徒彼得寫明「必須」的不只是試煉本身，還包含隨之而來的憂愁","keywordsEn":["apostle Peter","If necessary","grieved by various trials","grief it brings"]},{"zhCue":"神的管教本來就會刺痛；在苦痛中扮演冷酷斯多亞派與作基督徒正好相反","keywordsEn":["meant to sting","cold Stoic","living as a Christian","exact opposite"]},{"zhCue":"救主在拉撒路墳前沒有冷冷說「沒事」，聖經寫著「耶穌哭了」","keywordsEn":["Lazarus\u0027s tomb","say coldly","zero emotion","Jesus wept"]},{"zhCue":"因此神管教我們時，我們不但獲准流淚，他其實還期待我們流淚","keywordsEn":["not only allowed","when God corrects us","actually expects us to"]}]},{"id":"D2","slotZh":"修辭高潮","titleZh":"嚴厲管教背後的天父柔腸與天上中保耶穌","paragraph":"P21","targetSeconds":60,"originalMarkedEn":"Oh, the tenderness of God’s heart, even when you feel the roughness of God’s hand! Oh to believe, Christian, that God is, as it were, doing despite to himself when he smites you; that, although his wisdom and his highest love appoint it, this tenderness of love would fain let you go unchastened, unless the knowledge and prudence of love recognized that it was for your welfare that you should feel the smart! You have an Advocate in your Father himself, and then you have another Advocate whose office it is to plead for you, your blessed Lord Jesus. Could you want a better? In all your afflictions he is afflicted. He can sympathize with every pang that torments you, with every doubt that oppresses you.","rhetoricTags":[{"deviceEn":"Sensory Antithesis (Heart vs. Hand)","deviceZh":"心腸柔情與手掌嚴厲對比","excerptEn":"Oh, the tenderness of God’s heart, even when you feel the roughness of God’s hand!","effectZh":"並舉「神的心之溫柔」與「神的手之粗礪」，瞬間安撫受苦信徒誤以為神冷酷的懼怕。"},{"deviceEn":"Paradox of Divine Parental Love","deviceZh":"神聖父愛的內在張力","excerptEn":"doing despite to himself when he smites you; that, although his wisdom and his highest love appoint it, this tenderness of love would fain let you go unchastened","effectZh":"擬人化刻畫神的智慧與柔情：若非深愛看明兒女需要這份痛楚才能受益，天父本心恨不得免去鞭打。"},{"deviceEn":"Rhetorical Question \u0026 Parallel Sympathy","deviceZh":"反問提氣與雙平行體恤","excerptEn":"Could you want a better? In all your afflictions he is afflicted. He can sympathize with every pang that torments you, with every doubt that oppresses you.","effectZh":"以簡短反問鎖定視線，接著把「折磨人的每陣痛楚」與「壓迫人的每個疑慮」交給同受苦難的主耶穌。"}],"modernPacedEn":"Think about how **tender** God’s heart is, / even when his **hand** feels rough! // Christian, / believe that when God corrects you, / it is almost as if he is **hurting himself**. // His wisdom and highest **love** decide what you need; / yet that same tender love would gladly **spare** you, / if it did not know that this pain is truly for your **good**. // You already have an **Advocate** in your heavenly Father himself. // And beside him, / you have **another** Advocate whose very role is to speak up for you, / your blessed Lord **Jesus**. // Could you ask for anyone **better**? // In all your **suffering**, / he suffers **with** you. // He feels deep compassion for every **pain** that shakes you, / and every **doubt** that weighs you down.","modernPlainEn":"Think about how tender God’s heart is, even when his hand feels rough! Christian, believe that when God corrects you, it is almost as if he is hurting himself. His wisdom and highest love decide what you need; yet that same tender love would gladly spare you, if it did not know that this pain is truly for your good. You already have an Advocate in your heavenly Father himself. And beside him, you have another Advocate whose very role is to speak up for you, your blessed Lord Jesus. Could you ask for anyone better? In all your suffering, he suffers with you. He feels deep compassion for every pain that shakes you, and every doubt that weighs you down.","backTranslationCues":[{"zhCue":"思想神的心是何等溫柔，即使你正感覺他的手相當嚴厲","keywordsEn":["tender God\u0027s heart","even when","hand feels rough"]},{"zhCue":"神管教我們彷彿是在委屈自己；若非智慧之愛看明有益，他的柔情早想免去你的苦","keywordsEn":["hurting himself","wisdom and highest love","gladly spare you","truly for your good"]},{"zhCue":"你在天父裡面已有一位中保，身旁還有一位專職為你說話的主耶穌","keywordsEn":["Advocate","heavenly Father himself","speak up for you","blessed Lord Jesus"]},{"zhCue":"你還能找到更好的嗎？在你一切的苦難中，他也同受苦難","keywordsEn":["anyone better","In all your suffering","suffers with you"]},{"zhCue":"撼動你的每陣痛楚、壓沉你的每個疑慮，他全都深切體恤","keywordsEn":["deep compassion","every pain","every doubt","weighs you down"]}]},{"id":"D3","slotZh":"呼召收尾","titleZh":"趁恩典之門尚開，從永恆黑夜邊緣逃向耶穌","paragraph":"P35","targetSeconds":55,"originalMarkedEn":"Happily, the, day of grace is not over yet, the day of mercy is not yet past, the long eternal night has not yet set in! Hasten, sinner! There is a home for thee if thou hast grace to knock at this door. The door is Mercy; to knock is Prayer, to step across the threshold is Faith. Trust the Lord Jesus, and thou needest not fear, though all thy life long thou should be tried. Thou needest not fear the accumulated terrors of the latter days, whatever they may be, nor fear the dread trump of judgment, nor the last tremendous day. Fly to Jesus! Fly to Jesus! Fly to Jesus now! May his spirit draw you this night! Amen.","rhetoricTags":[{"deviceEn":"Tricolon of Urgency","deviceZh":"三疊緊迫宣告","excerptEn":"the, day of grace is not over yet, the day of mercy is not yet past, the long eternal night has not yet set in!","effectZh":"連用三個「尚未結束／過去／降臨」句型，在極度沈重的審判警訊後瞬間打開一線急迫盼望。"},{"deviceEn":"Triadic Gospel Metaphor","deviceZh":"三段門檻隱喻公式","excerptEn":"The door is Mercy; to knock is Prayer, to step across the threshold is Faith.","effectZh":"把救恩精煉為門、叩門、跨檻三個具體動作，讓未信者一聽就明白如何回應福音。"},{"deviceEn":"Epizeuxis (Tripled Imperative)","deviceZh":"三疊緊迫呼召","excerptEn":"Fly to Jesus! Fly to Jesus! Fly to Jesus now!","effectZh":"三次重複命令句並於終點落重音於「now」，以最快心跳節奏結束全篇講道。"}],"modernPacedEn":"Thankfully, / the day of **grace** is not over yet! // The day of **mercy** has not passed! // The long, eternal **night** has not fallen yet! // Hurry, friend! // There is a **home** waiting for you, / if you will only knock at this door. // The door is **Mercy**; / to knock is **Prayer**; / to step across the threshold is **Faith**. // Trust the Lord **Jesus**, / and you do not need to be **afraid**, / even if you face trials all your life long. // You need not fear the gathering **terrors** of the last days, / nor the dread **trumpet** of judgment, / nor that final, awesome day of reckoning. // **Fly** to Jesus! / **Fly** to Jesus! / **Fly** to Jesus **now**! // May his Spirit draw you to himself tonight. // Amen.","modernPlainEn":"Thankfully, the day of grace is not over yet! The day of mercy has not passed! The long, eternal night has not fallen yet! Hurry, friend! There is a home waiting for you, if you will only knock at this door. The door is Mercy; to knock is Prayer; to step across the threshold is Faith. Trust the Lord Jesus, and you do not need to be afraid, even if you face trials all your life long. You need not fear the gathering terrors of the last days, nor the dread trumpet of judgment, nor that final, awesome day of reckoning. Fly to Jesus! Fly to Jesus! Fly to Jesus now! May his Spirit draw you to himself tonight. Amen.","backTranslationCues":[{"zhCue":"幸好恩典之日還未結束、憐憫之日尚未過去、永恆長夜還沒降臨","keywordsEn":["day of grace","day of mercy","eternal night","fallen yet"]},{"zhCue":"快把握機會！只要你肯前來叩這扇門，裡面就有為你預備的家","keywordsEn":["Hurry, friend","home waiting for you","knock at this door"]},{"zhCue":"這扇門是憐憫，敲門是禱告，跨進門檻就是信心","keywordsEn":["door is Mercy","knock is Prayer","step across the threshold","Faith"]},{"zhCue":"信靠主耶穌，即使一輩子都會經過試煉，也不用害怕末後的驚駭與審判號角","keywordsEn":["Trust the Lord Jesus","trials all your life","trumpet of judgment","day of reckoning"]},{"zhCue":"快逃向耶穌，現在就逃向耶穌！願聖靈今晚吸引你歸向他","keywordsEn":["Fly to Jesus","now","Spirit draw you","tonight"]}]}],"weeklyChecklist":[{"day":"Day 1","minutes":15,"taskZh":"通讀雙語全文 [P01]–[P19]，配合古英語濾網標出 dock/flock、loyal/legal、winks at、bowels 等講台須替換字詞，並朗讀「刑罰 vs. 管教」關鍵段 [P16]。"},{"day":"Day 2","minutes":20,"taskZh":"專練口說腳本 D1（[P13] 破題立論）與 D2（[P21] 修辭高潮）：先以 0.9x TTS 跟讀 / 與 // 停頓，再依計時器於 65 秒與 60 秒內完成口頭復述。"},{"day":"Day 3","minutes":15,"taskZh":"精讀 [P20]–[P33]（中保與盼望），套用句型庫第 4–6 式造出三個現代講台句子，並嘗試用 60 秒英文復述大衛與亞比該的例證 [P24]。"},{"day":"Day 4","minutes":20,"taskZh":"在雙語閱讀器開啟「遮蔽英文（回譯）」，對照 [P13]、[P21]、[P35] 口頭回譯，接著用計時器 55 秒完整演練 D3 雪夜福音呼召。"},{"day":"Day 5","minutes":20,"taskZh":"不看講稿用白話英文說明 chastisement、providence、advocate 與 sanctify the rod，並就第四部分思考題寫下一份 5 分鐘現代主日改編試講綱要。"}]}}</script>
+  <script>
+  (function () {
+    "use strict";
+
+    var dataEl = document.getElementById("sermon-data");
+    var PAYLOAD = JSON.parse(dataEl.textContent || "{}");
+    var META = PAYLOAD.meta || {};
+    var STATS = PAYLOAD.stats || {};
+    var PARAS = PAYLOAD.paragraphs || [];
+    var STUDY = PAYLOAD.study || {};
+    var SLUG = META.slug || "sermon";
+
+    var paraMap = {};
+    for (var i = 0; i < PARAS.length; i++) {
+      paraMap[PARAS[i].id] = PARAS[i];
+    }
+
+    function lsGet(key, fallback) {
+      try {
+        var v = window.localStorage.getItem(key);
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    }
+    function lsSet(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+      } catch (e) {}
+    }
+
+    function esc(str) {
+      return String(str == null ? "" : str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatInlineMd(escapedText) {
+      var s = escapedText;
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, function (_m, label, url) {
+        return '<a href="' + url + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+      });
+      s = s.replace(/`([^`\n]+?)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*\*([^*\n]+?)\*\*\*/g, '<strong><em>$1</em></strong>');
+      s = s.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*\n]+?)\*/g, '<em>$1</em>');
+      return s;
+    }
+
+    function renderMarkdown(rawText) {
+      var escaped = esc(rawText);
+      var lines = escaped.split(/\r?\n/);
+      var out = [];
+      var inList = false;
+      function closeList() {
+        if (inList) { out.push("</ul>"); inList = false; }
+      }
+      for (var idx = 0; idx < lines.length; idx++) {
+        var line = lines[idx];
+        var hMatch = line.match(/^(#{1,6})\s+(.*)$/);
+        if (hMatch) {
+          closeList();
+          var lvl = Math.min(6, Math.max(2, hMatch[1].length + 1));
+          out.push("<h" + lvl + ' style="margin:6px 0;">' + formatInlineMd(hMatch[2]) + "</h" + lvl + ">");
+          continue;
+        }
+        var qMatch = line.match(/^&gt;\s?(.*)$/);
+        if (qMatch) {
+          closeList();
+          out.push('<blockquote style="margin:6px 0;padding-left:12px;border-left:3px solid var(--gold);">' + formatInlineMd(qMatch[1]) + "</blockquote>");
+          continue;
+        }
+        var lMatch = line.match(/^-\s+(.*)$/);
+        if (lMatch) {
+          if (!inList) { out.push('<ul style="margin:6px 0;padding-left:20px;">'); inList = true; }
+          out.push("<li>" + formatInlineMd(lMatch[1]) + "</li>");
+          continue;
+        }
+        closeList();
+        if (line.trim() === "") {
+          out.push("<br>");
+        } else {
+          out.push("<span>" + formatInlineMd(line) + "</span>" + (idx < lines.length - 1 ? "<br>" : ""));
+        }
+      }
+      closeList();
+      return out.join("");
+    }
+
+    function renderPacedText(rawText) {
+      var s = esc(rawText);
+      s = s.replace(/(^|\s)\/\/(?=\s|$|[,.!?;:])/g, '$1<span class="pause-long" title="強調停頓">//</span>');
+      s = s.replace(/(^|\s)\/(?=\s|$|[,.!?;:])/g, '$1<span class="pause-short" title="短換氣">/</span>');
+      s = s.replace(/\*\*([^*]+?)\*\*/g, '<strong class="stress">$1</strong>');
+      return s;
+    }
+
+    function pChipHtml(pid) {
+      if (!pid) return "";
+      return '<button type="button" class="p-chip" data-jump-para="' + esc(pid) + '">[' + esc(pid) + "]</button>";
+    }
+    function pChipsHtml(arr) {
+      if (!arr || !arr.length) return "";
+      var h = "";
+      for (var k = 0; k < arr.length; k++) h += pChipHtml(arr[k]);
+      return h;
+    }
+
+    /* Theme & Font State */
+    var savedTheme = lsGet("spurgeon_study_theme", "light");
+    var savedFont = lsGet("spurgeon_study_font", "md");
+    document.documentElement.setAttribute("data-theme", savedTheme);
+    document.documentElement.setAttribute("data-font", savedFont);
+
+    var themeBtn = document.getElementById("themeToggleBtn");
+    function syncThemeBtn() {
+      var cur = document.documentElement.getAttribute("data-theme");
+      themeBtn.textContent = cur === "dark" ? "淺色" : "深色";
+    }
+    syncThemeBtn();
+    themeBtn.addEventListener("click", function () {
+      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      lsSet("spurgeon_study_theme", next);
+      syncThemeBtn();
+    });
+
+    var fontBtns = document.querySelectorAll("[data-font-opt]");
+    function syncFontBtns() {
+      var cur = document.documentElement.getAttribute("data-font");
+      for (var i = 0; i < fontBtns.length; i++) {
+        fontBtns[i].classList.toggle("active", fontBtns[i].getAttribute("data-font-opt") === cur);
+      }
+    }
+    syncFontBtns();
+    for (var fi = 0; fi < fontBtns.length; fi++) {
+      fontBtns[fi].addEventListener("click", function () {
+        var opt = this.getAttribute("data-font-opt");
+        document.documentElement.setAttribute("data-font", opt);
+        lsSet("spurgeon_study_font", opt);
+        syncFontBtns();
+      });
+    }
+
+    /* Header Title */
+    document.getElementById("headerTitle").textContent =
+      (META.titleZh || META.titleEn || SLUG) + (META.sermonNumber ? " (#" + META.sermonNumber + ")" : "");
+
+    /* Reading Progress & Container Width */
+    var mainContainerEl = document.getElementById("mainContainer");
+    var progressBar = document.getElementById("readProgressBar");
+    function updateProgress() {
+      var doc = document.documentElement;
+      var scrollTop = window.scrollY || doc.scrollTop || 0;
+      var maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+      var pct = maxScroll > 0 ? Math.min(100, Math.round((scrollTop / maxScroll) * 100)) : 0;
+      if (progressBar) progressBar.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+
+    /* Tab Switching & Jump Back */
+    var activeTab = "overview";
+    var readerMode = "bilingual";
+    var prevReturnState = null;
+    var tabBtns = document.querySelectorAll(".tab-btn");
+    var tabPanels = document.querySelectorAll(".tab-panel");
+    var returnPrevBtn = document.getElementById("returnPrevBtn");
+
+    function syncContainerWidth() {
+      if (!mainContainerEl) return;
+      mainContainerEl.classList.toggle("wide-reader", activeTab === "reader" && readerMode === "side");
+    }
+
+    function switchTab(tabName, keepReturn) {
+      activeTab = tabName;
+      for (var i = 0; i < tabBtns.length; i++) {
+        var isTarget = tabBtns[i].getAttribute("data-tab") === tabName;
+        tabBtns[i].setAttribute("aria-selected", isTarget ? "true" : "false");
+      }
+      for (var j = 0; j < tabPanels.length; j++) {
+        tabPanels[j].classList.toggle("active", tabPanels[j].id === "panel-" + tabName);
+      }
+      if (!keepReturn) {
+        returnPrevBtn.classList.remove("visible");
+      }
+      syncContainerWidth();
+      updateProgress();
+    }
+
+    for (var ti = 0; ti < tabBtns.length; ti++) {
+      tabBtns[ti].addEventListener("click", function () {
+        switchTab(this.getAttribute("data-tab"), false);
+        try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    returnPrevBtn.addEventListener("click", function () {
+      if (!prevReturnState) return;
+      switchTab(prevReturnState.tab, false);
+      try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch (e) {}
+      var targetY = prevReturnState.scrollY || 0;
+      prevReturnState = null;
+      setTimeout(function () {
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }, 40);
+    });
+
+    /* Render Module 0: Hero Card */
+    function renderHero() {
+      var themesHtml = "";
+      var themes = META.themesZh || [];
+      for (var i = 0; i < themes.length; i++) {
+        themesHtml += '<span class="pill">' + esc(themes[i]) + "</span>";
+      }
+      var html = "";
+      html += '<div class="hero-kicker">';
+      if (META.sermonNumber) html += '<span class="pill accent">No. ' + esc(META.sermonNumber) + "</span>";
+      if (META.weekKey) html += '<span class="pill">週次 ' + esc(META.weekKey) + "</span>";
+      if (META.sermonTypeZh) html += '<span class="pill gold">' + esc(META.sermonTypeZh) + "</span>";
+      html += themesHtml + "</div>";
+      html += '<h1 class="hero-title-zh">' + esc(META.titleZh || "") + "</h1>";
+      html += '<div class="hero-title-en">' + esc(META.titleEn || "") + "</div>";
+      html += '<div class="section-sub">' + esc(META.dateInfoZh || "") + "</div>";
+      html += '<div class="meta-links">';
+      html += '<button type="button" data-open-reader-mode="zh">純繁中順讀</button>';
+      html += '<button type="button" data-open-reader-mode="bilingual">英中對照閱讀</button>';
+      html += '<button type="button" data-open-reader-mode="side">並排對照</button>';
+      if (META.url) html += '<a href="' + esc(META.url) + '" target="_blank" rel="noopener noreferrer">原文講道網頁 &nearr;</a>';
+      html += "</div>";
+      html += '<div class="scripture-box">';
+      html += '<div style="font-weight:700;margin-bottom:6px;">主題經文：' + esc(META.scriptureRefZh || "") + " / " + esc(META.scriptureRefEn || "") + "</div>";
+      if (META.scriptureTextEn) html += '<p class="scripture-en">“' + esc(META.scriptureTextEn) + '”</p>';
+      if (META.scriptureTextZh) html += '<p class="scripture-zh">' + esc(META.scriptureTextZh) + "</p>";
+      if (META.scriptureNoteZh) html += '<p class="scripture-note">經文提示：' + esc(META.scriptureNoteZh) + "</p>";
+      html += "</div>";
+      html += '<div class="stats-grid">';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.bodyEnWords || 0) + '</div><div class="stat-lbl">正文英文詞數 (含標題共 ' + esc(STATS.totalEnWords || 0) + ")</div></div>";
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.bodyZhChars || 0) + '</div><div class="stat-lbl">正文中文總字數</div></div>';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.estMinutesMin || 0) + "–" + esc(STATS.estMinutesMax || 0) + ' 分</div><div class="stat-lbl">英文講台預估時長 (120–140 WPM)</div></div>';
+      html += '<div class="stat-box"><div class="stat-val">' + esc(STATS.totalRows || PARAS.length) + ' 段</div><div class="stat-lbl">原文分段數 (P01–P' + esc(String(PARAS.length).padStart(2, "0")) + ")</div></div>";
+      html += "</div>";
+      html += '<div class="big-idea-grid">';
+      html += '<div class="big-idea-card"><h3>核心命題 Big Idea（中文）</h3><p>' + esc(META.bigIdeaZh || "") + "</p></div>";
+      html += '<div class="big-idea-card"><h3>核心命題 Big Idea（現代講台英文）</h3><p>' + esc(META.bigIdeaEnModern || "") + "</p></div>";
+      html += "</div>";
+      document.getElementById("heroCard").innerHTML = html;
+    }
+
+    /* Render Module 1: Outline & Proportional Share */
+    function renderOutline() {
+      var items = STUDY.outline || [];
+      var bodyWords = STATS.bodyEnWords || 1;
+      var html = '<div class="section-head"><h2>一、講章結構藍圖與篇幅佔比</h2><span class="section-sub">點擊 [Pxx] 直接跳轉雙語原文對應段落</span></div>';
+      html += '<div class="outline-list">';
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var pids = it.paragraphs || [];
+        var wCount = 0;
+        for (var j = 0; j < pids.length; j++) {
+          if (paraMap[pids[j]]) wCount += (paraMap[pids[j]].enWords || 0);
+        }
+        var pct = Math.min(100, Math.round((wCount / bodyWords) * 1000) / 10);
+        var lvlClass = it.level === 2 ? "lvl-2" : "lvl-1";
+        html += '<div class="outline-item ' + lvlClass + '">';
+        html += '<div class="outline-top"><div>';
+        html += '<span class="pill accent" style="margin-right:6px;">' + esc(it.role || "") + "</span>";
+        if (it.sharedParagraph) {
+          html += '<span class="pill warn" style="margin-right:6px;">共用段</span>';
+        }
+        html += '<span class="outline-title">' + esc(it.labelZh || "") + "</span>";
+        if (it.labelEn) html += '<div class="outline-title-en">' + esc(it.labelEn) + "</div>";
+        html += "</div><div>" + pChipsHtml(pids) + "</div></div>";
+        if (it.summaryZh) html += '<p class="outline-summary">' + esc(it.summaryZh) + "</p>";
+        if (it.highlightQuoteEn) html += '<div class="outline-quote">“' + esc(it.highlightQuoteEn) + '”</div>';
+        html += '<div class="share-bar-row">';
+        html += '<div class="share-track"><div class="share-fill" style="width:' + pct + '%;"></div></div>';
+        if (it.sharedParagraph) {
+          html += "<span>共用段落約 " + wCount + " 英文詞（未重複計入比例）</span>";
+        } else {
+          html += "<span>" + wCount + " 英文詞（佔正文 " + pct + "%）</span>";
+        }
+        html += "</div></div>";
+      }
+      html += "</div>";
+      document.getElementById("outlineCard").innerHTML = html;
+    }
+
+    /* Render Module 2: Exegesis & Homiletic Evaluation */
+    function renderExegesis() {
+      var ex = STUDY.exegesis || {};
+      var strengths = ex.strengths || [];
+      var cautions = ex.cautions || [];
+      var html = '<div class="section-head"><h2>二、解經與神學評析</h2><span class="section-sub">辨識講章推進脈絡、值得效法與宜謹慎之處</span></div>';
+      html += '<div style="margin-bottom:14px;">';
+      html += '<p><strong>講道類型與釋經進路：</strong>' + esc(ex.typeAnalysisZh || "") + "</p>";
+      html += '<p><strong>接回基督與福音轉折：</strong>' + esc(ex.christCenteredMoveZh || "") + "</p>";
+      html += "</div>";
+      html += '<div class="two-col">';
+      html += '<div class="subcard strengths"><h3>可借鏡（值得效法的講道手法）</h3>';
+      for (var i = 0; i < strengths.length; i++) {
+        html += '<div class="point-item"><strong>' + esc(strengths[i].titleZh || "") + "</strong> " + pChipsHtml(strengths[i].paragraphs) + "<p style=\"margin:6px 0 0;\">" + esc(strengths[i].detailZh || "") + "</p></div>";
+      }
+      html += "</div>";
+      html += '<div class="subcard cautions"><h3>宜謹慎（時代處境與釋經邊界）</h3>';
+      for (var j = 0; j < cautions.length; j++) {
+        html += '<div class="point-item"><strong>' + esc(cautions[j].titleZh || "") + "</strong> " + pChipsHtml(cautions[j].paragraphs) + "<p style=\"margin:6px 0 0;\">" + esc(cautions[j].detailZh || "") + "</p></div>";
+      }
+      html += "</div></div>";
+      document.getElementById("exegesisCard").innerHTML = html;
+    }
+
+    /* Render Module 3: Illustrations & Audience Engagement */
+    function renderIllustrationsAndEngagement() {
+      var ill = STUDY.illustrations || [];
+      var iHtml = '<div class="section-head"><h2>三、例證、意象與轉場拆解</h2><span class="section-sub">觀察司布真如何從故事切入並拉回真理</span></div>';
+      iHtml += '<div class="table-wrap"><table><thead><tr><th>類型與例證</th><th>段落</th><th>切入與鋪陳方式</th><th>拉回真理的轉折原句</th></tr></thead><tbody>';
+      for (var i = 0; i < ill.length; i++) {
+        var row = ill[i];
+        iHtml += "<tr>";
+        iHtml += '<td><span class="pill gold" style="margin-bottom:4px;">' + esc(row.categoryZh || "") + "</span><br><strong>" + esc(row.titleZh || "") + "</strong></td>";
+        iHtml += "<td>" + pChipHtml(row.paragraph) + "</td>";
+        iHtml += "<td>" + esc(row.entryAndDevelopmentZh || "") + "</td>";
+        iHtml += '<td><div class="prose-en" style="font-size:0.92rem;font-style:italic;">“' + esc(row.pivotQuoteEn || "") + '”</div><div style="color:var(--muted);font-size:0.86rem;margin-top:4px;">' + esc(row.pivotQuoteZh || "") + "</div></td>";
+        iHtml += "</tr>";
+      }
+      iHtml += "</tbody></table></div>";
+      document.getElementById("illustrationsCard").innerHTML = iHtml;
+
+      var eng = STUDY.audienceEngagement || [];
+      var eHtml = '<div class="section-head"><h2>聽眾互動與牧養張力手法</h2><span class="section-sub">設問、反詰、牧者同理與呼召張力</span></div>';
+      eHtml += '<div class="table-wrap"><table><thead><tr><th>修辭／牧養手法</th><th>段落</th><th>原文示範</th><th>功能解析</th></tr></thead><tbody>';
+      for (var j = 0; j < eng.length; j++) {
+        var e = eng[j];
+        eHtml += "<tr>";
+        eHtml += '<td><span class="pill accent">' + esc(e.techniqueZh || "") + "</span></td>";
+        eHtml += "<td>" + pChipHtml(e.paragraph) + "</td>";
+        eHtml += '<td class="prose-en" style="font-size:0.92rem;font-style:italic;">“' + esc(e.quoteEn || "") + '”</td>';
+        eHtml += "<td>" + esc(e.analysisZh || "") + "</td>";
+        eHtml += "</tr>";
+      }
+      eHtml += "</tbody></table></div>";
+      document.getElementById("engagementCard").innerHTML = eHtml;
+    }
+
+    /* Render Module 4: Reflection Questions with LocalStorage Notes */
+    function renderReflections() {
+      var qs = STUDY.reflectionQuestions || [];
+      var html = '<div class="section-head"><h2>四、今日講台改編思考題（可儲存筆記）</h2><span class="section-sub">筆記自動儲存在此瀏覽器的本機空間</span></div>';
+      for (var i = 0; i < qs.length; i++) {
+        var q = qs[i];
+        var noteKey = "spurgeon_notes_" + SLUG + "_" + i;
+        var savedNote = lsGet(noteKey, "");
+        html += '<div class="subcard" style="margin-bottom:12px;">';
+        html += '<span class="pill gold" style="margin-bottom:6px;">' + esc(q.focusZh || "") + "</span>";
+        html += '<div style="font-weight:700;margin-top:4px;">' + esc((i + 1) + ". " + (q.questionZh || "")) + "</div>";
+        html += '<textarea data-note-key="' + esc(noteKey) + '" placeholder="在此記下你的現代講台改編構想...">' + esc(savedNote) + "</textarea>";
+        html += "</div>";
+      }
+      document.getElementById("reflectionCard").innerHTML = html;
+
+      var tas = document.querySelectorAll("textarea[data-note-key]");
+      for (var j = 0; j < tas.length; j++) {
+        tas[j].addEventListener("input", function () {
+          lsSet(this.getAttribute("data-note-key"), this.value);
+        });
+      }
+    }
+
+    /* Render Module 5: Anti-Archaism Filter Table */
+    var currentActionFilter = "all";
+    var currentArchSearch = "";
+    function renderAntiArchaism() {
+      var items = STUDY.antiArchaism || [];
+      var html = '<div class="section-head"><h2>五、古英語 &rarr; 現代講台用語濾網</h2><span class="section-sub">避免把 19 世紀或 KJV 過時說法直接帶上現代講台</span></div>';
+      html += '<div class="filter-bar">';
+      html += '<button type="button" class="' + (currentActionFilter === "all" ? "active" : "") + '" data-arch-filter="all">全部 (' + items.length + ")</button>";
+      html += '<button type="button" class="' + (currentActionFilter === "replace" ? "active" : "") + '" data-arch-filter="replace">必須替換</button>';
+      html += '<button type="button" class="' + (currentActionFilter === "adapt" ? "active" : "") + '" data-arch-filter="adapt">可保留修辭感</button>';
+      html += '<button type="button" class="' + (currentActionFilter === "read-only" ? "active" : "") + '" data-arch-filter="read-only">僅供閱讀理解</button>';
+      html += '<input type="search" id="archSearchInput" value="' + esc(currentArchSearch) + '" placeholder="篩選古英語、現代替換或說明...">';
+      html += "</div>";
+      html += '<div class="table-wrap"><table><thead><tr><th>原文 [Pxx]</th><th>建議現代講台說法</th><th>處理建議</th><th>說明</th></tr></thead><tbody>';
+      var shown = 0;
+      var q = currentArchSearch.trim().toLowerCase();
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (currentActionFilter !== "all" && it.action !== currentActionFilter) continue;
+        if (q) {
+          var hay = ((it.archaicEn || "") + " " + (it.modernEn || "") + " " + (it.noteZh || "")).toLowerCase();
+          if (hay.indexOf(q) === -1) continue;
+        }
+        shown++;
+        var badgeClass = it.action === "replace" ? "warn" : (it.action === "adapt" ? "gold" : "ok");
+        html += "<tr>";
+        html += '<td class="prose-en" style="font-size:0.94rem;"><strong>' + esc(it.archaicEn || "") + "</strong><br>" + pChipHtml(it.paragraph) + "</td>";
+        html += '<td class="prose-en" style="font-size:0.94rem;">' + esc(it.modernEn || "") + "</td>";
+        html += '<td><span class="pill ' + badgeClass + '">' + esc(it.actionLabelZh || it.action || "") + "</span></td>";
+        html += "<td>" + esc(it.noteZh || "") + "</td>";
+        html += "</tr>";
+      }
+      if (shown === 0) {
+        html += '<tr><td colspan="4" style="text-align:center;color:var(--muted);">沒有符合篩選條件的詞條。</td></tr>';
+      }
+      html += "</tbody></table></div>";
+      document.getElementById("antiArchaismCard").innerHTML = html;
+
+      var fBtns = document.querySelectorAll("[data-arch-filter]");
+      for (var b = 0; b < fBtns.length; b++) {
+        fBtns[b].addEventListener("click", function () {
+          currentActionFilter = this.getAttribute("data-arch-filter");
+          renderAntiArchaism();
+        });
+      }
+      var sInp = document.getElementById("archSearchInput");
+      sInp.addEventListener("input", function () {
+        var pos = this.selectionStart;
+        currentArchSearch = this.value;
+        renderAntiArchaism();
+        var nextInp = document.getElementById("archSearchInput");
+        if (nextInp) {
+          nextInp.focus();
+          try { nextInp.setSelectionRange(pos, pos); } catch (e) {}
+        }
+      });
+    }
+
+    /* Render Module 6: Sentence Patterns */
+    function renderPatterns() {
+      var list = STUDY.sentencePatterns || [];
+      var html = '<div class="section-head"><h2>六、可遷移英文講台句型庫</h2><span class="section-sub">區分司布真原文與現代講台訓練改寫句</span></div>';
+      for (var i = 0; i < list.length; i++) {
+        var p = list[i];
+        html += '<div class="pattern-card">';
+        html += '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">';
+        html += '<span class="pill accent">' + esc(p.functionZh || "") + "</span>" + pChipHtml(p.paragraph);
+        html += "</div>";
+        html += '<div class="pattern-orig"><span class="section-sub">司布真原句：</span>' + formatInlineMd(esc(p.originalEn || "")) + "</div>";
+        html += '<div class="pattern-template"><strong>句型骨架：</strong>' + esc(p.templateEn || "") + "</div>";
+        html += '<div class="training-demo">';
+        html += '<span class="pill gold" style="margin-bottom:6px;">訓練示範句（非司布真原文）</span>';
+        html += '<div class="prose-en" style="margin-top:4px;">' + esc(p.modernExampleEn || "") + "</div>";
+        html += '<div style="color:var(--muted);margin-top:4px;">' + esc(p.modernExampleZh || "") + "</div>";
+        html += "</div>";
+        if (p.tipZh) html += '<div class="section-sub" style="margin-top:6px;">口說提示：' + esc(p.tipZh) + "</div>";
+        html += "</div>";
+      }
+      document.getElementById("patternsCard").innerHTML = html;
+    }
+
+    /* Render Module 7: Vocabulary & Scripture Index */
+    function renderVocabularyAndScripture() {
+      var vocs = STUDY.vocabulary || [];
+      var vHtml = '<div class="section-head"><h2>七、神學關鍵詞與白話講台釋義</h2><span class="section-sub">訓練用淺白英文向會眾與慕道友解釋核心教義</span></div>';
+      vHtml += '<div class="vocab-grid">';
+      for (var i = 0; i < vocs.length; i++) {
+        var v = vocs[i];
+        vHtml += '<div class="vocab-card">';
+        vHtml += '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">';
+        vHtml += '<div><strong style="font-size:1.08rem;color:var(--accent);">' + esc(v.termEn || "") + '</strong> <span style="font-weight:700;">' + esc(v.termZh || "") + "</span>";
+        if (v.ipaOrStress) vHtml += '<div class="section-sub" style="font-family:var(--font-mono);">' + esc(v.ipaOrStress) + "</div>";
+        vHtml += "</div><div>" + pChipsHtml(v.paragraphs) + "</div></div>";
+        if (v.collocations && v.collocations.length) {
+          vHtml += '<div class="colloc-list">';
+          for (var c = 0; c < v.collocations.length; c++) {
+            vHtml += '<span class="colloc-pill">' + esc(v.collocations[c]) + "</span>";
+          }
+          vHtml += "</div>";
+        }
+        vHtml += '<p style="margin:8px 0 4px;"><strong>白話講台英文定義：</strong><span class="prose-en" style="font-size:0.94rem;">' + esc(v.plainEnglishDef || "") + "</span></p>";
+        if (v.usageNoteZh) vHtml += '<p class="section-sub" style="margin:4px 0 0;">' + esc(v.usageNoteZh) + "</p>";
+        vHtml += "</div>";
+      }
+      vHtml += "</div>";
+      document.getElementById("vocabularyCard").innerHTML = vHtml;
+
+      var refs = STUDY.scriptureIndex || [];
+      var sHtml = '<div class="section-head"><h2>經文與詩歌引用索引</h2><span class="section-sub">中文經文嚴格核對《和合本2010》，英文僅列本篇講道原句</span></div>';
+      sHtml += '<div class="table-wrap"><table><thead><tr><th>出處</th><th>性質</th><th>段落</th><th>和合本 2010</th><th>講道原句與說明</th></tr></thead><tbody>';
+      for (var j = 0; j < refs.length; j++) {
+        var r = refs[j];
+        var kindClass = r.kind === "明引" ? "accent" : (r.kind === "暗引" ? "gold" : "ok");
+        var rcuvDisplay = (r.rcuvZh && r.rcuvZh.trim() !== "") ? esc(r.rcuvZh) : '<span style="color:var(--muted);">—</span>';
+        sHtml += "<tr>";
+        sHtml += "<td><strong>" + esc(r.refZh || "") + '</strong><br><span class="section-sub">' + esc(r.refEn || "") + "</span></td>";
+        sHtml += '<td><span class="pill ' + kindClass + '">' + esc(r.kind || "") + "</span></td>";
+        sHtml += "<td>" + pChipsHtml(r.paragraphs) + "</td>";
+        sHtml += '<td class="prose-zh" style="font-size:0.92rem;">' + rcuvDisplay + "</td>";
+        sHtml += '<td><div class="prose-en" style="font-size:0.92rem;font-style:italic;">' + (r.spurgeonExcerptEn ? "“" + esc(r.spurgeonExcerptEn) + "”" : "—") + "</div>";
+        if (r.noteZh) sHtml += '<div class="section-sub" style="margin-top:4px;">' + esc(r.noteZh) + "</div>";
+        sHtml += "</td></tr>";
+      }
+      sHtml += "</tbody></table></div>";
+      document.getElementById("scriptureIndexCard").innerHTML = sHtml;
+    }
+
+    /* Render Module 8 & 9: Oral Drills + TTS + Weekly Checklist */
+    var ttsSupported = ("speechSynthesis" in window) && ("SpeechSynthesisUtterance" in window);
+    var activeTtsId = null;
+
+    function stopTts() {
+      if (!ttsSupported) return;
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      activeTtsId = null;
+      var stNodes = document.querySelectorAll("[data-tts-status]");
+      for (var i = 0; i < stNodes.length; i++) {
+        stNodes[i].textContent = "待命（朗讀現代口說版英文）";
+      }
+    }
+
+    function pickEnglishVoice() {
+      if (!ttsSupported) return null;
+      var voices = window.speechSynthesis.getVoices() || [];
+      for (var i = 0; i < voices.length; i++) {
+        if (voices[i].lang && voices[i].lang.toLowerCase().indexOf("en") === 0) return voices[i];
+      }
+      return null;
+    }
+
+    function renderDrills() {
+      var drills = STUDY.oralDrills || [];
+      var html = '<div class="section-head"><h2>八、精華選段「口說演練腳本」</h2><span class="section-sub">先看修辭、再跟讀現代口語節奏，最後遮住英文練習口頭回譯</span></div>';
+      for (var i = 0; i < drills.length; i++) {
+        var d = drills[i];
+        var did = d.id || ("D" + (i + 1));
+        var tags = d.rhetoricTags || [];
+        var cues = d.backTranslationCues || [];
+        html += '<div class="drill-card">';
+        html += '<div class="drill-head"><div>';
+        html += '<span class="pill accent" style="margin-right:6px;">' + esc(did) + " · " + esc(d.slotZh || "") + "</span>";
+        html += '<strong style="font-size:1.08rem;">' + esc(d.titleZh || "") + "</strong> ";
+        html += pChipHtml(d.paragraph);
+        html += '</div><button type="button" class="primary" data-launch-timer="' + esc(d.targetSeconds || 60) + '" data-timer-label="' + esc((d.slotZh || did) + " 試講") + '">啟動計時 (' + esc(d.targetSeconds || 60) + " 秒)</button></div>";
+
+        html += '<div class="drill-panels">';
+        // Panel A: Original + Rhetoric
+        html += '<div class="drill-panel"><h4>A. 原文修辭標註版（司布真原句）</h4>';
+        html += '<div class="prose-en">' + esc(d.originalMarkedEn || "") + "</div>";
+        if (tags.length) {
+          html += '<div style="margin-top:10px;display:flex;flex-direction:column;gap:6px;">';
+          for (var t = 0; t < tags.length; t++) {
+            html += '<div style="font-size:0.88rem;background:var(--soft);padding:6px 10px;border-radius:8px;">';
+            html += '<span class="pill gold" style="margin-right:6px;">' + esc(tags[t].deviceZh || tags[t].deviceEn || "") + "</span>";
+            html += '<em>“' + esc(tags[t].excerptEn || "") + '”</em> &mdash; ' + esc(tags[t].effectZh || "");
+            html += "</div>";
+          }
+          html += "</div>";
+        }
+        html += "</div>";
+
+        // Panel B: Modern Paced + TTS
+        html += '<div class="drill-panel"><h4>B. 現代化口說節奏版（演練講稿，非司布真原文）</h4>';
+        html += '<div class="section-sub" style="margin-bottom:8px;">記號說明：<span class="pause-short">/</span> 短換氣　<span class="pause-long">//</span> 強調停頓　<strong class="stress">粗底線</strong> 句中重音</div>';
+        html += '<div class="prose-en">' + renderPacedText(d.modernPacedEn || "") + "</div>";
+        html += '<div class="tts-bar">';
+        if (ttsSupported) {
+          html += '<button type="button" data-tts-play="' + esc(did) + '" class="primary">朗讀現代英文</button>';
+          html += '<button type="button" data-tts-pause="' + esc(did) + '">暫停/繼續</button>';
+          html += '<button type="button" data-tts-stop="' + esc(did) + '">停止</button>';
+          html += '<label style="font-size:0.86rem;">語速 <select data-tts-rate="' + esc(did) + '"><option value="0.75">0.75x</option><option value="0.9" selected>0.9x</option><option value="1">1.0x</option><option value="1.15">1.15x</option></select></label>';
+          html += '<span class="tts-status" data-tts-status="' + esc(did) + '">待命（朗讀現代口說版英文）</span>';
+        } else {
+          html += '<button type="button" disabled>語音朗讀不可用</button>';
+          html += '<span class="tts-status">此瀏覽器不支援 Web Speech API 語音朗讀，請直接依節奏記號開口跟讀。</span>';
+        }
+        html += "</div></div>";
+
+        // Panel C: Back-translation Cues
+        html += '<details class="cue-box"><summary>C. 中 &rarr; 英回譯提示卡（先遮住上方英文，看意群與骨架詞開口講）</summary>';
+        for (var c = 0; c < cues.length; c++) {
+          html += '<div class="cue-row"><div><strong>' + esc((c + 1) + ". " + (cues[c].zhCue || "")) + "</strong></div>";
+          html += '<div class="colloc-list" style="margin-top:4px;">';
+          var kws = cues[c].keywordsEn || [];
+          for (var k = 0; k < kws.length; k++) {
+            html += '<span class="colloc-pill">' + esc(kws[k]) + "</span>";
+          }
+          html += "</div></div>";
+        }
+        html += '<details style="margin-top:10px;background:var(--soft);padding:8px 12px;border-radius:8px;">';
+        html += '<summary style="cursor:pointer;font-weight:600;">展開對照現代口說純英文答案</summary>';
+        html += '<p class="prose-en" style="margin:8px 0 0;">' + esc(d.modernPlainEn || "") + "</p>";
+        html += "</details></details>";
+
+        html += "</div></div>";
+      }
+      document.getElementById("drillsCard").innerHTML = html;
+
+      var timerLaunchers = document.querySelectorAll("[data-launch-timer]");
+      for (var tl = 0; tl < timerLaunchers.length; tl++) {
+        timerLaunchers[tl].addEventListener("click", function () {
+          var sec = parseInt(this.getAttribute("data-launch-timer"), 10) || 60;
+          var lbl = this.getAttribute("data-timer-label") || "練習計時器";
+          launchTimerWithSeconds(sec, lbl);
+        });
+      }
+
+      if (ttsSupported) {
+        var playBtns = document.querySelectorAll("[data-tts-play]");
+        for (var pb = 0; pb < playBtns.length; pb++) {
+          playBtns[pb].addEventListener("click", function () {
+            var id = this.getAttribute("data-tts-play");
+            var drillObj = null;
+            for (var x = 0; x < drills.length; x++) {
+              if ((drills[x].id || ("D" + (x + 1))) === id) { drillObj = drills[x]; break; }
+            }
+            if (!drillObj) return;
+            stopTts();
+            var rateEl = document.querySelector('[data-tts-rate="' + id + '"]');
+            var rate = rateEl ? parseFloat(rateEl.value) : 0.9;
+            var utter = new SpeechSynthesisUtterance(drillObj.modernPlainEn || "");
+            utter.lang = "en-US";
+            utter.rate = isNaN(rate) ? 0.9 : rate;
+            var enVoice = pickEnglishVoice();
+            if (enVoice) utter.voice = enVoice;
+            activeTtsId = id;
+            var statusNode = document.querySelector('[data-tts-status="' + id + '"]');
+            if (statusNode) statusNode.textContent = "朗讀中 (" + utter.rate + "x)...";
+            utter.onend = function () {
+              if (statusNode) statusNode.textContent = "朗讀完成";
+              activeTtsId = null;
+            };
+            utter.onerror = function () {
+              if (statusNode) statusNode.textContent = "語音播放失敗，請直接跟讀文字。";
+              activeTtsId = null;
+            };
+            window.speechSynthesis.speak(utter);
+          });
+        }
+        var pauseBtns = document.querySelectorAll("[data-tts-pause]");
+        for (var pa = 0; pa < pauseBtns.length; pa++) {
+          pauseBtns[pa].addEventListener("click", function () {
+            var id = this.getAttribute("data-tts-pause");
+            var statusNode = document.querySelector('[data-tts-status="' + id + '"]');
+            if (window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+              if (statusNode) statusNode.textContent = "繼續朗讀中...";
+            } else if (window.speechSynthesis.speaking) {
+              window.speechSynthesis.pause();
+              if (statusNode) statusNode.textContent = "已暫停";
+            }
+          });
+        }
+        var stopBtns = document.querySelectorAll("[data-tts-stop]");
+        for (var sb = 0; sb < stopBtns.length; sb++) {
+          stopBtns[sb].addEventListener("click", stopTts);
+        }
+      }
+    }
+
+    function renderChecklist() {
+      var list = STUDY.weeklyChecklist || [];
+      var stateKey = "spurgeon_checklist_" + SLUG;
+      var checkedMap = {};
+      try {
+        checkedMap = JSON.parse(lsGet(stateKey, "{}"));
+      } catch (e) { checkedMap = {}; }
+
+      function draw() {
+        var doneCount = 0;
+        for (var i = 0; i < list.length; i++) {
+          if (checkedMap[String(i)]) doneCount++;
+        }
+        var html = '<div class="section-head"><h2>九、每週微練習清單</h2><span class="section-sub">進度：已完成 ' + doneCount + " / " + list.length + " 日（自動儲存於本機）</span></div>";
+        for (var j = 0; j < list.length; j++) {
+          var item = list[j];
+          var isDone = !!checkedMap[String(j)];
+          html += '<label class="check-item ' + (isDone ? "done" : "") + '">';
+          html += '<input type="checkbox" data-chk-idx="' + j + '"' + (isDone ? " checked" : "") + ">";
+          html += '<div class="check-text"><span class="pill gold" style="margin-right:6px;">' + esc(item.day || "") + " · " + esc(item.minutes || 15) + " 分鐘</span>" + esc(item.taskZh || "") + "</div>";
+          html += "</label>";
+        }
+        document.getElementById("checklistCard").innerHTML = html;
+        var inputs = document.querySelectorAll("[data-chk-idx]");
+        for (var k = 0; k < inputs.length; k++) {
+          inputs[k].addEventListener("change", function () {
+            var idx = this.getAttribute("data-chk-idx");
+            checkedMap[idx] = this.checked;
+            lsSet(stateKey, JSON.stringify(checkedMap));
+            draw();
+          });
+        }
+      }
+      draw();
+    }
+
+    /* Render Tab 4: Bilingual Full Reader */
+    var readerSearch = "";
+    var revealedMap = {};
+    var allRevealed = false;
+    var showZhPids = false;
+
+    function highlightHtml(htmlStr, query) {
+      if (!query) return htmlStr;
+      var qEsc = esc(query).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (!qEsc) return htmlStr;
+      var re = new RegExp("(" + qEsc + ")", "gi");
+      return htmlStr.replace(/(<[^>]+>)|([^<]+)/g, function (_m, tag, text) {
+        if (tag) return tag;
+        return text.replace(re, '<mark class="hit">$1</mark>');
+      });
+    }
+
+    function renderQuickJump() {
+      var outline = STUDY.outline || [];
+      var h = "";
+      for (var i = 0; i < outline.length; i++) {
+        var o = outline[i];
+        var firstP = (o.paragraphs && o.paragraphs.length) ? o.paragraphs[0] : "";
+        if (!firstP) continue;
+        h += '<button type="button" data-jump-para="' + esc(firstP) + '" style="min-height:34px;font-size:0.82rem;">' + esc(firstP) + " · " + esc(o.labelZh || "") + "</button>";
+      }
+      document.getElementById("quickJumpList").innerHTML = h;
+    }
+
+    function renderReader() {
+      var q = readerSearch.trim();
+      var qLower = q.toLowerCase();
+      var shown = 0;
+      var out = [];
+      for (var i = 0; i < PARAS.length; i++) {
+        var p = PARAS[i];
+        if (readerMode === "zh" && (!p.zh || !p.zh.trim())) continue;
+        if (qLower) {
+          var hay = ((p.en || "") + " " + (p.zh || "") + " " + p.id).toLowerCase();
+          if (hay.indexOf(qLower) === -1) continue;
+        }
+        shown++;
+        var modeClass = "";
+        if (readerMode === "zh") modeClass = "zh-only";
+        if (readerMode === "en") modeClass = "en-only";
+        var metaClass = p.kind === "meta" ? "is-meta" : "";
+        var enHtml = highlightHtml(renderMarkdown(p.en || ""), q);
+        var zhHtml = highlightHtml(renderMarkdown(p.zh || ""), q);
+
+        var html = '<article id="para-' + esc(p.id) + '" class="para-block ' + modeClass + " " + metaClass + '">';
+        html += '<div class="para-meta">';
+        html += '<div><button type="button" class="p-chip" data-bookmark-para="' + esc(p.id) + '">[' + esc(p.id) + "]</button>";
+        if (p.kind === "meta") html += ' <span class="pill" style="margin-left:4px;">講道資訊</span>';
+        html += "</div>";
+        html += "<span>" + esc(p.enWords || 0) + " EN words / " + esc(p.zhChars || 0) + " 字</span>";
+        html += "</div>";
+
+        html += '<div class="para-body-grid">';
+        if (readerMode === "mask-en") {
+          var isShown = allRevealed || !!revealedMap[p.id];
+          if (!isShown) {
+            html += '<div class="mask-curtain"><span>英文原文已遮蔽，請先依中文嘗試口頭回譯</span>';
+            html += '<button type="button" data-reveal-para="' + esc(p.id) + '">顯示本段英文</button></div>';
+          } else {
+            html += '<div class="para-en prose-en">' + enHtml + "</div>";
+          }
+        } else {
+          html += '<div class="para-en prose-en">' + enHtml + "</div>";
+        }
+        html += '<div class="para-zh prose-zh">' + zhHtml + "</div>";
+        html += "</div></article>";
+        out.push(html);
+      }
+
+      document.getElementById("readerCountInfo").textContent = "顯示 " + shown + " / " + PARAS.length + " 段";
+      document.getElementById("toggleAllMaskBtn").style.display = readerMode === "mask-en" ? "inline-flex" : "none";
+      document.getElementById("toggleAllMaskBtn").textContent = allRevealed ? "全部遮蔽" : "全部展開";
+
+      var toggleZhPidsBtn = document.getElementById("toggleZhPidsBtn");
+      toggleZhPidsBtn.style.display = readerMode === "zh" ? "inline-flex" : "none";
+      toggleZhPidsBtn.classList.toggle("active", showZhPids);
+      toggleZhPidsBtn.textContent = showZhPids ? "隱藏段落編號" : "顯示段落編號";
+
+      var rpEl = document.getElementById("readerParagraphs");
+      rpEl.classList.toggle("is-side", readerMode === "side");
+      rpEl.classList.toggle("zh-paper-mode", readerMode === "zh");
+      rpEl.classList.toggle("show-pids", readerMode === "zh" && showZhPids);
+      rpEl.innerHTML = out.length ? out.join("") : '<p style="color:var(--muted);">找不到符合關鍵字的段落。</p>';
+
+      var revBtns = document.querySelectorAll("[data-reveal-para]");
+      for (var r = 0; r < revBtns.length; r++) {
+        revBtns[r].addEventListener("click", function () {
+          revealedMap[this.getAttribute("data-reveal-para")] = true;
+          renderReader();
+        });
+      }
+      updateProgress();
+    }
+
+    var modeBtns = document.querySelectorAll("[data-reader-mode]");
+    function setReaderMode(nextMode) {
+      readerMode = nextMode || "bilingual";
+      for (var k = 0; k < modeBtns.length; k++) {
+        modeBtns[k].classList.toggle("active", modeBtns[k].getAttribute("data-reader-mode") === readerMode);
+      }
+      syncContainerWidth();
+      renderReader();
+    }
+
+    for (var m = 0; m < modeBtns.length; m++) {
+      modeBtns[m].addEventListener("click", function () {
+        setReaderMode(this.getAttribute("data-reader-mode"));
+      });
+    }
+    document.getElementById("toggleAllMaskBtn").addEventListener("click", function () {
+      allRevealed = !allRevealed;
+      if (!allRevealed) revealedMap = {};
+      renderReader();
+    });
+    document.getElementById("toggleZhPidsBtn").addEventListener("click", function () {
+      showZhPids = !showZhPids;
+      renderReader();
+    });
+    document.getElementById("readerSearchInput").addEventListener("input", function () {
+      readerSearch = this.value;
+      renderReader();
+    });
+    document.getElementById("readerSearchClearBtn").addEventListener("click", function () {
+      readerSearch = "";
+      document.getElementById("readerSearchInput").value = "";
+      renderReader();
+    });
+
+    function applyHashRoute(rawHash) {
+      var h = String(rawHash || "").replace(/^#/, "").trim();
+      if (!h) return;
+      if (h === "reader" || h === "reader-bilingual") {
+        setReaderMode("bilingual");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-side") {
+        setReaderMode("side");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-zh") {
+        setReaderMode("zh");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-en") {
+        setReaderMode("en");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (h === "reader-mask") {
+        setReaderMode("mask-en");
+        switchTab("reader", false);
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (/^P\d+$/i.test(h)) {
+        var pid = h.toUpperCase();
+        if (!paraMap[pid]) return;
+        if (readerSearch.trim() !== "") {
+          readerSearch = "";
+          document.getElementById("readerSearchInput").value = "";
+        }
+        if (readerMode === "mask-en") {
+          revealedMap[pid] = true;
+        }
+        if (readerMode === "zh") {
+          setReaderMode("bilingual");
+        } else {
+          renderReader();
+        }
+        switchTab("reader", false);
+        setTimeout(function () {
+          var el = document.getElementById("para-" + pid);
+          if (!el) return;
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.classList.add("highlight-jump");
+          setTimeout(function () { el.classList.remove("highlight-jump"); }, 2200);
+        }, 50);
+      }
+    }
+
+    window.addEventListener("hashchange", function () {
+      applyHashRoute(window.location.hash);
+    });
+
+    /* Global Delegated Click for Hero Quick Modes, Bookmarking, and [Pxx] Jumps */
+    document.addEventListener("click", function (ev) {
+      var quickBtn = ev.target && ev.target.closest ? ev.target.closest("[data-open-reader-mode]") : null;
+      if (quickBtn) {
+        var nextM = quickBtn.getAttribute("data-open-reader-mode") || "bilingual";
+        if (activeTab !== "reader") {
+          prevReturnState = { tab: activeTab, scrollY: window.scrollY || window.pageYOffset || 0 };
+          returnPrevBtn.classList.add("visible");
+        }
+        setReaderMode(nextM);
+        switchTab("reader", true);
+        var hashMap = { zh: "#reader-zh", bilingual: "#reader-bilingual", side: "#reader-side" };
+        try { window.history.replaceState(null, "", hashMap[nextM] || "#reader"); } catch (e) {}
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      var bmBtn = ev.target && ev.target.closest ? ev.target.closest("[data-bookmark-para]") : null;
+      if (bmBtn) {
+        var bPid = bmBtn.getAttribute("data-bookmark-para");
+        if (bPid) {
+          try { window.history.replaceState(null, "", "#" + bPid); } catch (e) { window.location.hash = bPid; }
+          var bEl = document.getElementById("para-" + bPid);
+          if (bEl) {
+            bEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            bEl.classList.add("highlight-jump");
+            setTimeout(function () { bEl.classList.remove("highlight-jump"); }, 2200);
+          }
+        }
+        return;
+      }
+
+      var btn = ev.target && ev.target.closest ? ev.target.closest("[data-jump-para]") : null;
+      if (!btn) return;
+      var pid = btn.getAttribute("data-jump-para");
+      if (!pid) return;
+
+      var wasOutsideReader = activeTab !== "reader";
+      if (wasOutsideReader) {
+        prevReturnState = { tab: activeTab, scrollY: window.scrollY || window.pageYOffset || 0 };
+        returnPrevBtn.classList.add("visible");
+      }
+
+      if (readerSearch.trim() !== "") {
+        readerSearch = "";
+        document.getElementById("readerSearchInput").value = "";
+      }
+      if (readerMode === "mask-en") {
+        revealedMap[pid] = true;
+      }
+      if (wasOutsideReader && readerMode === "zh") {
+        setReaderMode("bilingual");
+      } else {
+        renderReader();
+      }
+      switchTab("reader", wasOutsideReader || !!prevReturnState);
+
+      setTimeout(function () {
+        var el = document.getElementById("para-" + pid);
+        if (!el) return;
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+        el.classList.add("highlight-jump");
+        setTimeout(function () { el.classList.remove("highlight-jump"); }, 2200);
+      }, 40);
+    });
+
+    /* Floating Practice Timer */
+    var timerDrawer = document.getElementById("timerDrawer");
+    var timerToggleBtn = document.getElementById("timerToggleBtn");
+    var timerCloseBtn = document.getElementById("timerCloseBtn");
+    var timerDisplay = document.getElementById("timerDisplay");
+    var timerSub = document.getElementById("timerSub");
+    var timerLabel = document.getElementById("timerLabel");
+    var timerStartBtn = document.getElementById("timerStartBtn");
+    var timerPauseBtn = document.getElementById("timerPauseBtn");
+    var timerResetBtn = document.getElementById("timerResetBtn");
+
+    var timerTargetSec = 180;
+    var timerRemainingSec = 180;
+    var timerElapsedSec = 0;
+    var timerHandle = null;
+
+    function fmtSec(sec) {
+      var abs = Math.max(0, Math.floor(sec));
+      var mm = String(Math.floor(abs / 60)).padStart(2, "0");
+      var ss = String(abs % 60).padStart(2, "0");
+      return mm + ":" + ss;
+    }
+
+    function updateTimerUi() {
+      timerDisplay.textContent = fmtSec(timerRemainingSec);
+      timerSub.textContent = "目標 " + fmtSec(timerTargetSec) + " ｜ 已經過 " + fmtSec(timerElapsedSec) + (timerRemainingSec === 0 ? "（時間到！）" : "");
+      timerDrawer.classList.toggle("alarm", timerRemainingSec === 0);
+    }
+
+    function pauseTimer() {
+      if (timerHandle !== null) {
+        clearInterval(timerHandle);
+        timerHandle = null;
+      }
+      timerStartBtn.textContent = timerElapsedSec > 0 && timerRemainingSec > 0 ? "繼續" : "開始";
+    }
+
+    function startTimer() {
+      if (timerHandle !== null) return;
+      if (timerRemainingSec <= 0) {
+        timerRemainingSec = timerTargetSec;
+        timerElapsedSec = 0;
+      }
+      timerStartBtn.textContent = "計時中";
+      timerHandle = setInterval(function () {
+        if (timerRemainingSec > 0) {
+          timerRemainingSec--;
+          timerElapsedSec++;
+          updateTimerUi();
+          if (timerRemainingSec === 0) {
+            pauseTimer();
+          }
+        }
+      }, 1000);
+    }
+
+    function setTimerPreset(sec, labelText) {
+      pauseTimer();
+      timerTargetSec = sec;
+      timerRemainingSec = sec;
+      timerElapsedSec = 0;
+      if (labelText) timerLabel.textContent = labelText;
+      updateTimerUi();
+    }
+
+    function launchTimerWithSeconds(sec, labelText) {
+      timerDrawer.classList.add("open");
+      setTimerPreset(sec, labelText || "試講計時器");
+      startTimer();
+    }
+
+    timerToggleBtn.addEventListener("click", function () {
+      timerDrawer.classList.toggle("open");
+    });
+    timerCloseBtn.addEventListener("click", function () {
+      timerDrawer.classList.remove("open");
+    });
+    var presetBtns = document.querySelectorAll("[data-preset]");
+    for (var pb = 0; pb < presetBtns.length; pb++) {
+      presetBtns[pb].addEventListener("click", function () {
+        setTimerPreset(parseInt(this.getAttribute("data-preset"), 10) || 180, "練習計時器");
+      });
+    }
+    timerStartBtn.addEventListener("click", startTimer);
+    timerPauseBtn.addEventListener("click", pauseTimer);
+    timerResetBtn.addEventListener("click", function () {
+      setTimerPreset(timerTargetSec, timerLabel.textContent);
+    });
+
+    /* Initial Render */
+    renderHero();
+    renderOutline();
+    renderExegesis();
+    renderIllustrationsAndEngagement();
+    renderReflections();
+    renderAntiArchaism();
+    renderPatterns();
+    renderVocabularyAndScripture();
+    renderDrills();
+    renderChecklist();
+    renderQuickJump();
+    renderReader();
+    if (window.location.hash) {
+      applyHashRoute(window.location.hash);
+    }
+    updateProgress();
+    updateTimerUi();
+  })();
+  </script>
+</body>
+</html>
