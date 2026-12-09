@@ -42,41 +42,41 @@
     border: 1px solid var(--border); border-radius: 10px;
     background: var(--bg); color: var(--ink); font-size: 0.95rem;
   }
-  button {
-    min-height: 42px; padding: 8px 14px; border-radius: 10px;
-    border: 1px solid var(--border); background: var(--soft); color: var(--ink);
-    cursor: pointer; font-weight: 600;
+  button, .ghost-btn {
+    min-height: 40px; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--border); background: transparent; color: var(--muted);
+    cursor: pointer; font-weight: 600; font-size: 0.88rem;
   }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; }
+  button:hover, .ghost-btn:hover { color: var(--ink); background: var(--soft); }
+  .count-note { font-size: 0.88rem; color: var(--muted); white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 16px; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 14px;
     padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between;
   }
-  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-  .pill {
-    display: inline-flex; align-items: center; padding: 2px 10px;
-    border-radius: 999px; font-size: 0.8rem; font-weight: 600;
-    background: var(--soft); border: 1px solid var(--border);
-  }
-  .pill.accent { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
-  .pill.gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold); }
+  .meta-line { font-size: 0.83rem; color: var(--muted); margin-bottom: 6px; }
   .card h2 {
-    margin: 4px 0 2px; font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
+    margin: 2px 0 4px; font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
     font-size: 1.32rem; line-height: 1.35;
   }
+  .card-title-link { color: var(--ink); text-decoration: none; }
+  .card-title-link:hover { color: var(--accent); text-decoration: underline; }
   .en-title { color: var(--muted); font-family: Georgia, serif; font-size: 0.98rem; margin-bottom: 8px; }
+  .themes-line { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 0.82rem; color: var(--muted); }
   .big-idea {
     background: var(--soft); border-left: 3px solid var(--gold);
-    padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.92rem; margin: 10px 0;
+    padding: 8px 12px; border-radius: 0 8px 8px 0; font-size: 0.92rem; margin: 12px 0;
   }
   .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
   .btn-link {
-    display: inline-flex; align-items: center; min-height: 38px;
-    padding: 4px 12px; border-radius: 8px; background: var(--soft);
-    border: 1px solid var(--border); font-size: 0.86rem; font-weight: 600;
+    display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
+    padding: 6px 14px; border-radius: 8px; background: var(--soft);
+    border: 1px solid var(--border); font-size: 0.88rem; font-weight: 600;
   }
   .btn-link.primary { background: var(--accent); color: #ffffff; border-color: var(--accent); }
   html[data-theme="dark"] .btn-link.primary { color: #171614; }
+  .btn-link.ghost { background: transparent; color: var(--muted); }
+  .btn-link.ghost:hover { color: var(--accent); background: var(--soft); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -87,16 +87,16 @@
           <h1>司布真講道每週研習索引</h1>
           <p class="sub">收錄每週翻譯、聽覺改寫與講道訓練之司布真講道，提供純繁體中文順讀、英中對照稿與互動式研習手冊。</p>
         </div>
-        <button type="button" id="themeBtn">深色</button>
+        <button type="button" id="themeBtn" class="ghost-btn">深色</button>
       </div>
       <div class="controls">
         <input type="search" id="searchInput" placeholder="搜尋講題、經文、主題標籤或核心命題...">
-        <span id="countBadge" class="pill accent"></span>
+        <span id="countBadge" class="count-note"></span>
       </div>
     </section>
     <section id="cardsGrid" class="grid"></section>
   </main>
-  <script id="index-data" type="application/json">{"generatedAt":"2026-12-09T18:29:14.8318840+08:00","sermons":[{"slug":"with-golden-band-girded","weekKey":"2026-12-03","sermonNumber":"3555","titleEn":"With Golden Band Girded","titleZh":"束著金帶","url":"https://www.spurgeon.org/sermons/with-golden-band-girded","scriptureRefZh":"啟示錄 1:13","scriptureRefEn":"Revelation 1:13 (KJV)","sermonTypeZh":"單節經文意象主題式講道","themesZh":["基督位格","基督三重職分","萬有主權","永不止息的愛","靈命富足","福音呼召"],"bigIdeaZh":"基督教的力量不在於信奉抽象教條，而在於緊緊跟隨那位胸間束著金帶、集五重榮美於一身的活救主——我們當欽佩祂、信靠祂、效法祂、愛祂並因祂喜樂，免得在拒絕祂信實警戒中滅亡。","bodyEnWords":4718,"estMinutesMin":34,"estMinutesMax":39,"studyHtmlRel":"./with-golden-band-girded_study.html","hasStudyHtml":true},{"slug":"woe-and-weal","weekKey":"2026-11-26","sermonNumber":"3239","titleEn":"Woe and Weal","titleZh":"患難與福祉","url":"https://www.spurgeon.org/sermons/woe-and-weal","scriptureRefZh":"彌迦書 7:9","scriptureRefEn":"Micah 7:9 (KJV)","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bodyEnWords":4980,"estMinutesMin":36,"estMinutesMax":42,"studyHtmlRel":"./woe-and-weal_study.html","hasStudyHtml":true},{"slug":"the-touch-2","weekKey":"2026-11-21","sermonNumber":"1382","titleEn":"The Touch","titleZh":"這輕輕一摸","url":"https://www.spurgeon.org/sermons/the-touch-2","scriptureRefZh":"馬可福音 5:28","scriptureRefEn":"Mark 5:28","sermonTypeZh":"敘事人物與單節經文信念剖析講道","themesZh":["因信得救","基督的大能與慈愛","唯獨仰望基督","公開認信與聖靈印證","信徒靈性復興","福音呼召"],"bigIdeaZh":"救恩與復興不在於人的功德、感受或信心有多完美，而在於主動放下自己、憑最微弱卻真實的信心伸手接觸活著的基督；凡與主接通的人，必在瞬間得著祂完全的醫治與拯救。","bodyEnWords":7096,"estMinutesMin":51,"estMinutesMax":59,"studyHtmlRel":"./the-touch-2_study.html","hasStudyHtml":true}]}</script>
+  <script id="index-data" type="application/json">{"generatedAt":"2026-12-10T02:29:19.7877665+08:00","sermons":[{"slug":"with-golden-band-girded","weekKey":"2026-12-03","sermonNumber":"3555","titleEn":"With Golden Band Girded","titleZh":"束著金帶","url":"https://www.spurgeon.org/sermons/with-golden-band-girded","scriptureRefZh":"啟示錄 1:13","scriptureRefEn":"Revelation 1:13 (KJV)","sermonTypeZh":"單節經文意象主題式講道","themesZh":["基督位格","基督三重職分","萬有主權","永不止息的愛","靈命富足","福音呼召"],"bigIdeaZh":"基督教的力量不在於信奉抽象教條，而在於緊緊跟隨那位胸間束著金帶、集五重榮美於一身的活救主——我們當欽佩祂、信靠祂、效法祂、愛祂並因祂喜樂，免得在拒絕祂信實警戒中滅亡。","bodyEnWords":4718,"estMinutesMin":34,"estMinutesMax":39,"studyHtmlRel":"./with-golden-band-girded_study.html","hasStudyHtml":true},{"slug":"woe-and-weal","weekKey":"2026-11-26","sermonNumber":"3239","titleEn":"Woe and Weal","titleZh":"患難與福祉","url":"https://www.spurgeon.org/sermons/woe-and-weal","scriptureRefZh":"彌迦書 7:9","scriptureRefEn":"Micah 7:9 (KJV)","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bodyEnWords":4980,"estMinutesMin":36,"estMinutesMax":42,"studyHtmlRel":"./woe-and-weal_study.html","hasStudyHtml":true},{"slug":"the-touch-2","weekKey":"2026-11-21","sermonNumber":"1382","titleEn":"The Touch","titleZh":"這輕輕一摸","url":"https://www.spurgeon.org/sermons/the-touch-2","scriptureRefZh":"馬可福音 5:28","scriptureRefEn":"Mark 5:28","sermonTypeZh":"敘事人物與單節經文信念剖析講道","themesZh":["因信得救","基督的大能與慈愛","唯獨仰望基督","公開認信與聖靈印證","信徒靈性復興","福音呼召"],"bigIdeaZh":"救恩與復興不在於人的功德、感受或信心有多完美，而在於主動放下自己、憑最微弱卻真實的信心伸手接觸活著的基督；凡與主接通的人，必在瞬間得著祂完全的醫治與拯救。","bodyEnWords":7096,"estMinutesMin":51,"estMinutesMax":59,"studyHtmlRel":"./the-touch-2_study.html","hasStudyHtml":true}]}</script>
   <script>
   (function () {
     "use strict";
@@ -133,29 +133,33 @@
         if (q && hay.indexOf(q) === -1) continue;
         shown++;
         var h = '<article class="card"><div>';
-        h += '<div class="pills">';
-        if (s.sermonNumber) h += '<span class="pill accent">No. ' + esc(s.sermonNumber) + '</span>';
-        if (s.weekKey) h += '<span class="pill">' + esc(s.weekKey) + '</span>';
-        if (s.sermonTypeZh) h += '<span class="pill gold">' + esc(s.sermonTypeZh) + '</span>';
-        h += '</div>';
-        h += '<h2>' + esc(s.titleZh || s.titleEn || s.slug) + '</h2>';
+        var metaParts = [];
+        if (s.sermonNumber) metaParts.push("No. " + esc(s.sermonNumber));
+        if (s.weekKey) metaParts.push(esc(s.weekKey));
+        if (s.sermonTypeZh) metaParts.push(esc(s.sermonTypeZh));
+        if (metaParts.length) h += '<div class="meta-line">' + metaParts.join(" &middot; ") + '</div>';
+        var titleTxt = esc(s.titleZh || s.titleEn || s.slug);
+        if (s.hasStudyHtml) {
+          h += '<h2><a class="card-title-link" href="' + esc(s.studyHtmlRel) + '">' + titleTxt + '</a></h2>';
+        } else {
+          h += '<h2>' + titleTxt + '</h2>';
+        }
         if (s.titleEn) h += '<div class="en-title">' + esc(s.titleEn) + '</div>';
         var sc = [s.scriptureRefZh, s.scriptureRefEn].filter(Boolean).join(" / ");
         if (sc) h += '<div style="font-size:0.9rem;font-weight:600;">' + esc(sc) + '</div>';
         if (s.bodyEnWords) h += '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">' + esc(s.bodyEnWords) + ' EN words (~' + esc(s.estMinutesMin) + '-' + esc(s.estMinutesMax) + ' min)</div>';
         if (s.themesZh && s.themesZh.length) {
-          h += '<div class="pills" style="margin-top:8px;">';
-          for (var t = 0; t < s.themesZh.length; t++) h += '<span class="pill">' + esc(s.themesZh[t]) + '</span>';
+          h += '<div class="themes-line">';
+          var maxThemes = Math.min(3, s.themesZh.length);
+          for (var t = 0; t < maxThemes; t++) h += '<span>#' + esc(s.themesZh[t]) + '</span>';
           h += '</div>';
         }
         if (s.bigIdeaZh) h += '<div class="big-idea">' + esc(s.bigIdeaZh) + '</div>';
         h += '</div><div class="links">';
         if (s.hasStudyHtml) {
-          h += '<a class="btn-link primary" href="' + esc(s.studyHtmlRel) + '">互動研習手冊</a>';
-          h += '<a class="btn-link" href="' + esc(s.studyHtmlRel) + '#reader-bilingual">英中對照</a>';
-          h += '<a class="btn-link" href="' + esc(s.studyHtmlRel) + '#reader-zh">純中文</a>';
+          h += '<a class="btn-link primary" href="' + esc(s.studyHtmlRel) + '">研習</a>';
         }
-        if (s.url) h += '<a class="btn-link" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">原文網頁 &nearr;</a>';
+        if (s.url) h += '<a class="btn-link ghost" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">原文 &nearr;</a>';
         h += '</div></article>';
         html.push(h);
       }
