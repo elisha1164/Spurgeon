@@ -509,6 +509,7 @@
     color: var(--muted);
   }
   .share-track {
+    position: relative;
     flex: 1;
     height: 8px;
     background: var(--soft-2);
@@ -517,9 +518,17 @@
     min-width: 80px;
   }
   .share-fill {
-    height: 100%;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    min-width: 2px;
     background: linear-gradient(90deg, var(--accent), var(--gold));
     border-radius: 999px;
+  }
+  .share-label {
+    flex: 0 0 20.5em;
+    text-align: right;
+    white-space: nowrap;
   }
 
   /* Two-column Comparison */
@@ -982,6 +991,9 @@
     .topbar { position: sticky; top: 0; }
     .para-block { scroll-margin-top: 84px; }
     .zh-paper-mode { padding: 16px 14px; }
+    .share-bar-row { flex-direction: column; align-items: stretch; gap: 4px; }
+    .share-track { flex: none; width: 100%; }
+    .share-label { flex: none; text-align: right; white-space: normal; }
   }
 
   body.state-pending .tabs-wrap,
@@ -1444,18 +1456,65 @@
       document.getElementById("heroCard").innerHTML = html;
     }
 
-    /* Render Module 1: Outline & Proportional Share */
+    /* Render Module 1: Outline & Cumulative Position */
     function renderOutline() {
       var items = STUDY.outline || [];
-      var bodyWords = STATS.bodyEnWords || 1;
-      var html = '<div class="section-head"><h2>一、講章結構藍圖與篇幅佔比</h2><span class="section-sub">點擊 Pxx &nearr; 可跳轉原文段落</span></div>';
+      var paraSpanMap = {};
+      var runningWords = 0;
+      for (var p = 0; p < PARAS.length; p++) {
+        var para = PARAS[p];
+        if (para.kind === "body") {
+          var pw = para.enWords || 0;
+          paraSpanMap[para.id] = { start: runningWords, end: runningWords + pw };
+          runningWords += pw;
+        }
+      }
+      var bodyWords = runningWords > 0 ? runningWords : (STATS.bodyEnWords || 1);
+      var html = '<div class="section-head"><h2>一、講章結構藍圖與篇幅佔比</h2><span class="section-sub">色條對應區段在正文中的累積位置，點擊 Pxx &nearr; 可跳轉原文段落</span></div>';
       html += '<div class="outline-list">';
       for (var i = 0; i < items.length; i++) {
         var it = items[i];
         var pids = it.paragraphs || [];
+        var seen = {};
         var wCount = 0;
+        var rawSpans = [];
         for (var j = 0; j < pids.length; j++) {
-          if (paraMap[pids[j]]) wCount += (paraMap[pids[j]].enWords || 0);
+          var pid = pids[j];
+          if (!pid || seen[pid]) continue;
+          seen[pid] = true;
+          if (paraMap[pid]) wCount += (paraMap[pid].enWords || 0);
+          if (paraSpanMap[pid]) {
+            rawSpans.push({ start: paraSpanMap[pid].start, end: paraSpanMap[pid].end });
+          }
+        }
+        rawSpans.sort(function (a, b) {
+          return a.start !== b.start ? a.start - b.start : a.end - b.end;
+        });
+        var mergedSpans = [];
+        for (var s = 0; s < rawSpans.length; s++) {
+          var cur = rawSpans[s];
+          if (!mergedSpans.length) {
+            mergedSpans.push({ start: cur.start, end: cur.end });
+          } else {
+            var last = mergedSpans[mergedSpans.length - 1];
+            if (cur.start <= last.end) {
+              if (cur.end > last.end) last.end = cur.end;
+            } else {
+              mergedSpans.push({ start: cur.start, end: cur.end });
+            }
+          }
+        }
+        var fillsHtml = "";
+        var rangeLabels = [];
+        for (var m = 0; m < mergedSpans.length; m++) {
+          var seg = mergedSpans[m];
+          var leftPct = Math.max(0, Math.min(100, (seg.start / bodyWords) * 100));
+          var endPct = Math.max(leftPct, Math.min(100, (seg.end / bodyWords) * 100));
+          var widthPct = endPct - leftPct;
+          if (widthPct > 0) {
+            fillsHtml += '<div class="share-fill" style="left:' + leftPct.toFixed(2) + '%;width:' + widthPct.toFixed(2) + '%;"></div>';
+            rangeLabels.push((Math.round(leftPct * 10) / 10) + "%\u2013" + (Math.round(endPct * 10) / 10) + "%");
+          }
         }
         var pct = Math.min(100, Math.round((wCount / bodyWords) * 1000) / 10);
         var lvlClass = it.level === 2 ? "lvl-2" : "lvl-1";
@@ -1470,12 +1529,13 @@
         html += "</div><div>" + pChipsHtml(pids) + "</div></div>";
         if (it.summaryZh) html += '<p class="outline-summary">' + esc(it.summaryZh) + "</p>";
         if (it.highlightQuoteEn) html += '<div class="outline-quote">“' + esc(it.highlightQuoteEn) + '”</div>';
+        var trackTitle = rangeLabels.length ? (' title="位於正文 ' + esc(rangeLabels.join("、")) + '"') : "";
         html += '<div class="share-bar-row">';
-        html += '<div class="share-track"><div class="share-fill" style="width:' + pct + '%;"></div></div>';
+        html += '<div class="share-track"' + trackTitle + ">" + fillsHtml + "</div>";
         if (it.sharedParagraph) {
-          html += "<span>共用段落約 " + wCount + " 英文詞（未重複計入比例）</span>";
+          html += '<span class="share-label">共用段落約 ' + wCount + " 英文詞（未重複計入比例）</span>";
         } else {
-          html += "<span>" + wCount + " 英文詞（佔正文 " + pct + "%）</span>";
+          html += '<span class="share-label">' + wCount + " 英文詞（佔正文 " + pct + "%）</span>";
         }
         html += "</div></div>";
       }
