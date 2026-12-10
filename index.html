@@ -96,12 +96,14 @@
     </section>
     <section id="cardsGrid" class="grid"></section>
   </main>
-  <script id="index-data" type="application/json">{"generatedAt":"2026-12-10T03:05:43.8818267+08:00","sermons":[{"slug":"with-golden-band-girded","weekKey":"2026-12-03","sermonNumber":"3555","titleEn":"With Golden Band Girded","titleZh":"束著金帶","url":"https://www.spurgeon.org/sermons/with-golden-band-girded","scriptureRefZh":"啟示錄 1:13","scriptureRefEn":"Revelation 1:13 (KJV)","sermonTypeZh":"單節經文意象主題式講道","themesZh":["基督位格","基督三重職分","萬有主權","永不止息的愛","靈命富足","福音呼召"],"bigIdeaZh":"基督教的力量不在於信奉抽象教條，而在於緊緊跟隨那位胸間束著金帶、集五重榮美於一身的活救主——我們當欽佩祂、信靠祂、效法祂、愛祂並因祂喜樂，免得在拒絕祂信實警戒中滅亡。","bodyEnWords":4718,"estMinutesMin":34,"estMinutesMax":39,"studyUrl":"./study.html?s=with-golden-band-girded","hasStudyData":true},{"slug":"woe-and-weal","weekKey":"2026-11-26","sermonNumber":"3239","titleEn":"Woe and Weal","titleZh":"患難與福祉","url":"https://www.spurgeon.org/sermons/woe-and-weal","scriptureRefZh":"彌迦書 7:9","scriptureRefEn":"Micah 7:9 (KJV)","sermonTypeZh":"舊約先知書逐句分段釋經式講道","themesZh":["天父管教","基督代求","受苦中的忍耐","神聖護理","因信得救的盼望","福音呼召"],"bigIdeaZh":"受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。","bodyEnWords":4980,"estMinutesMin":36,"estMinutesMax":42,"studyUrl":"./study.html?s=woe-and-weal","hasStudyData":true},{"slug":"the-touch-2","weekKey":"2026-11-21","sermonNumber":"1382","titleEn":"The Touch","titleZh":"這輕輕一摸","url":"https://www.spurgeon.org/sermons/the-touch-2","scriptureRefZh":"馬可福音 5:28","scriptureRefEn":"Mark 5:28","sermonTypeZh":"敘事人物與單節經文信念剖析講道","themesZh":["因信得救","基督的大能與慈愛","唯獨仰望基督","公開認信與聖靈印證","信徒靈性復興","福音呼召"],"bigIdeaZh":"救恩與復興不在於人的功德、感受或信心有多完美，而在於主動放下自己、憑最微弱卻真實的信心伸手接觸活著的基督；凡與主接通的人，必在瞬間得著祂完全的醫治與拯救。","bodyEnWords":7096,"estMinutesMin":51,"estMinutesMax":59,"studyUrl":"./study.html?s=the-touch-2","hasStudyData":true}]}</script>
   <script>
   (function () {
     "use strict";
-    var DATA = JSON.parse(document.getElementById("index-data").textContent || "{}");
-    var SERMONS = DATA.sermons || [];
+    var SERMONS = [];
+    var isLoaded = false;
+    var searchInput = document.getElementById("searchInput");
+    var countBadge = document.getElementById("countBadge");
+    var cardsGrid = document.getElementById("cardsGrid");
     function lsGet(k, d) { try { var v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } }
     function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function esc(s) {
@@ -139,8 +141,9 @@
         if (s.sermonTypeZh) metaParts.push(esc(s.sermonTypeZh));
         if (metaParts.length) h += '<div class="meta-line">' + metaParts.join(" &middot; ") + '</div>';
         var titleTxt = esc(s.titleZh || s.titleEn || s.slug);
-        if (s.hasStudyData) {
-          h += '<h2><a class="card-title-link" href="' + esc(s.studyUrl) + '">' + titleTxt + '</a></h2>';
+        var href = s.studyUrl || (s.slug ? "./study.html?s=" + encodeURIComponent(s.slug) : "");
+        if (href) {
+          h += '<h2><a class="card-title-link" href="' + esc(href) + '">' + titleTxt + '</a></h2>';
         } else {
           h += '<h2>' + titleTxt + '</h2>';
         }
@@ -156,21 +159,56 @@
         }
         if (s.bigIdeaZh) h += '<div class="big-idea">' + esc(s.bigIdeaZh) + '</div>';
         h += '</div><div class="links">';
-        if (s.hasStudyData) {
-          h += '<a class="btn-link primary" href="' + esc(s.studyUrl) + '">研習</a>';
+        if (href) {
+          h += '<a class="btn-link primary" href="' + esc(href) + '">研習</a>';
         }
         if (s.url) h += '<a class="btn-link ghost" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">原文 &nearr;</a>';
         h += '</div></article>';
         html.push(h);
       }
-      document.getElementById("countBadge").textContent = "共收錄 " + shown + " 篇講道";
-      document.getElementById("cardsGrid").innerHTML = html.length ? html.join("") : '<p style="color:var(--muted);">找不到符合條件的講道。</p>';
+      countBadge.textContent = "共收錄 " + shown + " 篇講道";
+      cardsGrid.innerHTML = html.length ? html.join("") : '<p style="color:var(--muted);grid-column:1 / -1;">找不到符合條件的講道。</p>';
     }
 
-    draw("");
-    document.getElementById("searchInput").addEventListener("input", function () {
-      draw(this.value);
+    function showIndexError(titleText, detailText) {
+      countBadge.textContent = "";
+      cardsGrid.innerHTML =
+        '<article class="card" role="alert" style="grid-column:1 / -1;text-align:center;padding:28px 20px;">' +
+        '<h2 style="margin:0 0 8px;">' + esc(titleText) + "</h2>" +
+        '<p style="color:var(--muted);margin:0;">' + esc(detailText) + "</p>" +
+        "</article>";
+    }
+
+    searchInput.addEventListener("input", function () {
+      if (isLoaded) draw(this.value);
     });
+
+    if (window.location.protocol === "file:") {
+      showIndexError("需要透過 HTTP/HTTPS 開啟", "本頁採用共用外殼動態載入 data/index.json，瀏覽器會阻擋本機 file:// 讀取。請透過 HTTP/HTTPS 網站伺服器開啟。");
+      return;
+    }
+
+    cardsGrid.innerHTML = '<p style="color:var(--muted);grid-column:1 / -1;text-align:center;">載入講道索引中...</p>';
+    fetch("./data/index.json")
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        if (!data || typeof data !== "object" || !Array.isArray(data.sermons)) {
+          throw new Error("INVALID_PAYLOAD");
+        }
+        SERMONS = data.sermons;
+        isLoaded = true;
+        draw(searchInput.value);
+      })
+      .catch(function (err) {
+        var code = err && err.message ? err.message : "";
+        var msg = code === "HTTP 404"
+          ? "找不到索引資料檔：data/index.json。"
+          : ("讀取 data/index.json 失敗" + (code ? "（" + code + "）" : "") + "。請確認此頁透過 HTTP/HTTPS 開啟且資料檔有效。");
+        showIndexError("無法載入講道索引", msg);
+      });
   })();
   </script>
 </body>

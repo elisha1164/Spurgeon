@@ -1,0 +1,101 @@
+{
+  "generatedAt": "2026-12-10T16:39:16.1283374+08:00",
+  "sermons": [
+    {
+      "slug": "why-men-cannot-believe-in-christ",
+      "weekKey": "2026-12-10",
+      "sermonNumber": "1244-5",
+      "titleEn": "Why Men Cannot Believe in Christ",
+      "titleZh": "世人為什麼不能信基督",
+      "url": "https://www.spurgeon.org/sermons/why-men-cannot-believe-in-christ",
+      "scriptureRefZh": "約翰福音 5:44",
+      "scriptureRefEn": "John 5:44 (KJV)",
+      "sermonTypeZh": "單節經文剖析與福音護教講道",
+      "themesZh": [
+        "信心與不信的本質",
+        "人的榮耀與驕傲",
+        "宗教虛偽與懼怕人",
+        "認罪悔改",
+        "道德攔阻與良心自檢",
+        "福音呼召"
+      ],
+      "bigIdeaZh": "世人推託「不能信基督」，並非因為福音真理荒謬或頭腦理解力不足，而是出於貪愛人的榮耀、驕傲自負、怕人嘲笑與貪戀罪中之樂等道德攔阻——「不能」的真相其實是「不肯」，唯有放下藉口與隱藏的罪，單單信靠為罪人受死的基督，才得赦罪與永生。",
+      "bodyEnWords": 6843,
+      "estMinutesMin": 49,
+      "estMinutesMax": 57,
+      "studyUrl": "./study.html?s=why-men-cannot-believe-in-christ"
+    },
+    {
+      "slug": "with-golden-band-girded",
+      "weekKey": "2026-12-03",
+      "sermonNumber": "3555",
+      "titleEn": "With Golden Band Girded",
+      "titleZh": "束著金帶",
+      "url": "https://www.spurgeon.org/sermons/with-golden-band-girded",
+      "scriptureRefZh": "啟示錄 1:13",
+      "scriptureRefEn": "Revelation 1:13 (KJV)",
+      "sermonTypeZh": "單節經文意象主題式講道",
+      "themesZh": [
+        "基督位格",
+        "基督三重職分",
+        "萬有主權",
+        "永不止息的愛",
+        "靈命富足",
+        "福音呼召"
+      ],
+      "bigIdeaZh": "基督教的力量不在於信奉抽象教條，而在於緊緊跟隨那位胸間束著金帶、集五重榮美於一身的活救主——我們當欽佩祂、信靠祂、效法祂、愛祂並因祂喜樂，免得在拒絕祂信實警戒中滅亡。",
+      "bodyEnWords": 4718,
+      "estMinutesMin": 34,
+      "estMinutesMax": 39,
+      "studyUrl": "./study.html?s=with-golden-band-girded"
+    },
+    {
+      "slug": "woe-and-weal",
+      "weekKey": "2026-11-26",
+      "sermonNumber": "3239",
+      "titleEn": "Woe and Weal",
+      "titleZh": "患難與福祉",
+      "url": "https://www.spurgeon.org/sermons/woe-and-weal",
+      "scriptureRefZh": "彌迦書 7:9",
+      "scriptureRefEn": "Micah 7:9 (KJV)",
+      "sermonTypeZh": "舊約先知書逐句分段釋經式講道",
+      "themesZh": [
+        "天父管教",
+        "基督代求",
+        "受苦中的忍耐",
+        "神聖護理",
+        "因信得救的盼望",
+        "福音呼召"
+      ],
+      "bigIdeaZh": "受管教的信徒不必硬撐麻木，也不必急於替自己伸冤；當認罪降服在天父慈愛的手下，信靠基督在天上的代求與神在地上的公道，盼望神必領我們進入光明並得見他的公義；而尚未信靠神的人，更當趁恩典之門尚開時立刻逃向耶穌。",
+      "bodyEnWords": 4980,
+      "estMinutesMin": 36,
+      "estMinutesMax": 42,
+      "studyUrl": "./study.html?s=woe-and-weal"
+    },
+    {
+      "slug": "the-touch-2",
+      "weekKey": "2026-11-21",
+      "sermonNumber": "1382",
+      "titleEn": "The Touch",
+      "titleZh": "這輕輕一摸",
+      "url": "https://www.spurgeon.org/sermons/the-touch-2",
+      "scriptureRefZh": "馬可福音 5:28",
+      "scriptureRefEn": "Mark 5:28",
+      "sermonTypeZh": "敘事人物與單節經文信念剖析講道",
+      "themesZh": [
+        "因信得救",
+        "基督的大能與慈愛",
+        "唯獨仰望基督",
+        "公開認信與聖靈印證",
+        "信徒靈性復興",
+        "福音呼召"
+      ],
+      "bigIdeaZh": "救恩與復興不在於人的功德、感受或信心有多完美，而在於主動放下自己、憑最微弱卻真實的信心伸手接觸活著的基督；凡與主接通的人，必在瞬間得著祂完全的醫治與拯救。",
+      "bodyEnWords": 7096,
+      "estMinutesMin": 51,
+      "estMinutesMax": 59,
+      "studyUrl": "./study.html?s=the-touch-2"
+    }
+  ]
+}
