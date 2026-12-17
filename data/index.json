@@ -1,6 +1,30 @@
 {
-  "generatedAt": "2026-12-10T16:39:16.1283374+08:00",
+  "generatedAt": "2026-12-17T09:35:17.2577994+08:00",
   "sermons": [
+    {
+      "slug": "why-christ-is-esteemed",
+      "weekKey": "2026-12-17",
+      "sermonNumber": "3033",
+      "titleEn": "Why Christ Is Esteemed",
+      "titleZh": "為何基督受人尊崇",
+      "url": "https://www.spurgeon.org/sermons/why-christ-is-esteemed",
+      "scriptureRefZh": "以賽亞書 53:3",
+      "scriptureRefEn": "Isaiah 53:3 (KJV)",
+      "sermonTypeZh": "單節經文剖析與牧養培靈／福音佈道講道",
+      "themesZh": [
+        "基督受藐視與尊崇",
+        "人之自義與驕傲",
+        "屬靈死亡與重生",
+        "悔改痛心與救恩喜樂",
+        "主權的恩典",
+        "向極惡罪人傳福音"
+      ],
+      "bigIdeaZh": "全人類——包括如今最聖潔的聖徒——都曾因自視甚高、貪戀世界、不真認識基督，以及最深層的靈性死亡而不尊重耶穌；深刻回想這個事實，應當在信徒心中生出真誠的悔改痛心、對神主權救恩的喜樂頌讚，以及帶著盼望走向世上最敗壞罪人的福音行動。",
+      "bodyEnWords": 5251,
+      "estMinutesMin": 38,
+      "estMinutesMax": 44,
+      "studyUrl": "./study.html?s=why-christ-is-esteemed"
+    },
     {
       "slug": "why-men-cannot-believe-in-christ",
       "weekKey": "2026-12-10",
