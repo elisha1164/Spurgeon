@@ -1,6 +1,29 @@
 {
-  "generatedAt": "2026-12-17T09:35:17.2577994+08:00",
+  "generatedAt": "2026-12-24T09:16:29.5804909+08:00",
   "sermons": [
+    {
+      "slug": "what-was-become-of-peter",
+      "weekKey": "2026-12-24",
+      "sermonNumber": "3118",
+      "titleEn": "What was Become of Peter?",
+      "titleZh": "彼得到哪裏去了？",
+      "url": "https://www.spurgeon.org/sermons/what-was-become-of-peter",
+      "scriptureRefZh": "使徒行傳 12:18",
+      "scriptureRefEn": "Acts 12:18 (KJV)",
+      "sermonTypeZh": "敘事寓喻主題式講道",
+      "themesZh": [
+        "主權救贖",
+        "重生歸信",
+        "屬靈爭戰",
+        "教會代禱",
+        "見證與傳道"
+      ],
+      "bigIdeaZh": "神在人看來完全不可能的絕境中，以主權恩典拯救最剛硬的罪人，必在損友、魔鬼、旁觀宗教徒與教會中掀起「他怎麼了」的騷動，而蒙恩者必以愛禱告、委身肢體與見證傳道靜定回應。",
+      "bodyEnWords": 4993,
+      "estMinutesMin": 36,
+      "estMinutesMax": 42,
+      "studyUrl": "./study.html?s=what-was-become-of-peter"
+    },
     {
       "slug": "why-christ-is-esteemed",
       "weekKey": "2026-12-17",
