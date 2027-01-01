@@ -1,6 +1,29 @@
 {
-  "generatedAt": "2026-12-25T23:54:24.1555708+08:00",
+  "generatedAt": "2026-12-31T14:49:43.5365196+08:00",
   "sermons": [
+    {
+      "slug": "christ-crucified-2",
+      "weekKey": "2026-12-31",
+      "sermonNumber": "2673",
+      "titleEn": "Christ Crucified",
+      "titleZh": "釘十字架的基督",
+      "url": "https://www.spurgeon.org/sermons/christ-crucified-2",
+      "scriptureRefZh": "哥林多前書 2:2",
+      "scriptureRefEn": "1 Corinthians 2:2 (KJV)",
+      "sermonTypeZh": "單節經文立志應用式講道（主餐前勉勵）",
+      "themesZh": [
+        "十架中心論",
+        "講台專一性",
+        "分辨教義與經歷失衡",
+        "唯獨基督與信心",
+        "聖餐前省察立志"
+      ],
+      "bigIdeaZh": "無論傳道人或平信徒，在所信的教義、所走的屬靈經歷與所倚靠的得救信心上，都當刻意放下人的口才、世俗議題、無基督的空洞教條與自我功德，單單定意認識並倚靠耶穌基督並祂釘十字架。",
+      "bodyEnWords": 5102,
+      "estMinutesMin": 36,
+      "estMinutesMax": 43,
+      "studyUrl": "./study.html?s=christ-crucified-2"
+    },
     {
       "slug": "what-was-become-of-peter",
       "weekKey": "2026-12-24",
